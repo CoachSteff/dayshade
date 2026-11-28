@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New licences: the code moves from the GNU GPL to the GNU Affero GPL, version 3 or later; the documentation, website and images are now under CC BY-SA 4.0.
+- A one-page website in `website/`, for dayshade.coachsteff.live.
 - The menu bar icon is now a sun on the horizon instead of the figure from The House of Coaching logo.
 - New app icon: a sun on the horizon over a dusk gradient. Dayshade no longer presents itself as a House of Coaching app.
 - The CoachSteff logo is the default logo for new installs. The House of Coaching logo stays available under Logos › Add, and existing settings keep the logos they have.

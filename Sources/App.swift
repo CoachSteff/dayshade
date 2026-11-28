@@ -209,11 +209,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let credits = NSAttributedString(string: """
             A living wallpaper: soft gradients that follow the sun and your light or dark mode.
 
-            Made by Steff Vanhaverbeke.
+            Designed by CoachSteff. © 2026 Steff Vanhaverbeke.
 
-            Copyleft: free software under the GNU General Public License, version 3 or later. You may use, study, share and change it, as long as what you share stays under the same licence.
+            Copyleft: the code is free software under the GNU Affero General Public License, version 3 or later; the documentation and images under CC BY-SA 4.0. You may use, study, share and change them, as long as what you share stays under the same licence.
 
-            The CoachSteff and The House of Coaching logos are not covered by this licence.
+            The CoachSteff and The House of Coaching logos are not covered by these licences.
+
+            Website: dayshade.coachsteff.live
 
             Source code: github.com/CoachSteff/dayshade
             """, attributes: [.font: body, .foregroundColor: NSColor.secondaryLabelColor, .paragraphStyle: para])

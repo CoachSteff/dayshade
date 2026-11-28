@@ -113,10 +113,15 @@ Settings are stored in the user defaults domain `io.github.coachsteff.dayshade`.
 
 ## Licence
 
-Dayshade is copyleft free software, released under the **GNU General Public License, version 3 or later**. You may use, study, share and change it, as long as anything you distribute stays under the same licence and keeps its source open. See [LICENSE](LICENSE).
+Copyright © 2026 Steff Vanhaverbeke. Dayshade is free software, with two licences:
 
-**The built-in logos are not covered by the GPL.** The CoachSteff logo in `Resources/coachsteff.svg` belongs to Steff Vanhaverbeke, The House of Coaching logo in `Resources/thoc.svg` to The House of Coaching. If you build your own version, replace them with your own.
+- **The code** is released under the **GNU Affero General Public License, version 3 or later**. You may use, study, share and change it, as long as anything you distribute, or offer to others over a network, stays under the same licence and keeps its source open. See [LICENSE](LICENSE).
+- **The documentation, the website and the images** (this README, everything in `docs/` and `website/`, the renders and the app icon) are released under **Creative Commons Attribution-ShareAlike 4.0 International**. You may share and adapt them, as long as you credit Steff Vanhaverbeke and share your version under the same licence. See [LICENSE-DOCS](LICENSE-DOCS).
+
+**The built-in logos are covered by neither licence.** The CoachSteff logo in `Resources/coachsteff.svg` belongs to Steff Vanhaverbeke, The House of Coaching logo in `Resources/thoc.svg` to The House of Coaching. If you build your own version, replace them with your own.
+
+Versions up to and including 1.2.0 were released under the GNU GPL, version 3 or later.
 
 ## Author
 
-Made by Steff Vanhaverbeke. The original gradients were sampled from The House of Coaching's wallpaper set.
+Designed by CoachSteff (Steff Vanhaverbeke). Website: [dayshade.coachsteff.live](https://dayshade.coachsteff.live). The original gradients were sampled from The House of Coaching's wallpaper set.
