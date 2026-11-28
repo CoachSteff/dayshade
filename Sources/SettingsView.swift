@@ -73,7 +73,20 @@ struct SettingsView: View {
             .navigationTitle(pane.title)
         }
         .tint(.thocViolet)
-        .toggleStyle(.switch)
+        .toggleStyle(TrailingSwitch())
+    }
+}
+
+/// Label on the left, switch on the right edge, the way System Settings lays out its rows.
+struct TrailingSwitch: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack {
+            configuration.label
+            Spacer(minLength: 12)
+            Toggle(isOn: configuration.$isOn) { EmptyView() }
+                .toggleStyle(.switch)
+                .labelsHidden()
+        }
     }
 }
 
@@ -482,7 +495,7 @@ struct ItemRow<Thumb: View>: View {
                 Text(detail).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
-            Toggle("", isOn: $enabled).labelsHidden()
+            Toggle("", isOn: $enabled).toggleStyle(.switch).labelsHidden()
             Button(action: onDelete) { Image(systemName: "trash") }.buttonStyle(.borderless)
         }
         .padding(8)
