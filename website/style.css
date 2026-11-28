@@ -253,3 +253,12 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
 }
 .footer p { margin: 0; }
+
+/* ---------- Top bar and tip (presenter messaging, 28 Nov 2026) ---------- */
+
+.topbar { display: flex; justify-content: flex-end; margin-top: -56px; margin-bottom: 32px; }
+.topbar a { color: var(--text); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); }
+.topbar a:hover { text-decoration: underline; }
+
+.tip { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; color: var(--muted); font-size: 1rem; }
+.tip strong { color: var(--text); }
