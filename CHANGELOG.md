@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Presenting mode: *Hide Desktop Icons* in the menu bar and in Settings › General covers the desktop icons on every display with the wallpaper, for meetings and screen sharing. The menu bar sun turns solid while it's on. An optional shortcut, ⌃⌥⌘P, toggles it from anywhere. No Finder restart, no changed macOS settings, no new permissions; quitting always brings the icons back.
 - New licences: the code moves from the GNU GPL to the GNU Affero GPL, version 3 or later; the documentation, website and images are now under CC BY-SA 4.0.
 - A one-page website in `website/`, for dayshade.coachsteff.live.
 - The menu bar icon is now a sun on the horizon instead of the figure from The House of Coaching logo.

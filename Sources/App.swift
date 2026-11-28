@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import SwiftUI
 
 @MainActor
@@ -11,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var appearanceObservation: NSKeyValueObservation?
     private var syncTimer: Timer?
     private lazy var location = LocationService(state: state)
+    private lazy var hotKey = HotKey { [weak self] in self?.state.presenting.toggle() }
 
     func applicationDidFinishLaunching(_ note: Notification) {
         applyAppearance(animated: false)
@@ -38,6 +40,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         buildWindows()
         buildMenu()
         state.onSettingsChange = { [weak self] in self?.applySettings() }
+        state.onPresentingChange = { [weak self] in self?.applyPresenting() }
+        // Testing aid: `-presenting YES` starts with the desktop icons covered.
+        state.presenting = UserDefaults.standard.bool(forKey: "presenting")
         applySettings()
 
         let nc = NotificationCenter.default
@@ -78,6 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func applySettings() {
         statusItem?.isVisible = state.settings.showMenuIcon
+        if state.settings.presentingShortcut { hotKey.register() } else { hotKey.unregister() }
         let login = [state.settings.loginScreenLogos, state.settings.loginScreenBars]
         if state.settings.syncSystemWallpaper {
             if syncTimer == nil {
@@ -95,16 +101,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
 
-    // One borderless window per display, sitting at desktop level: below the desktop icons, above the system wallpaper.
+    // One borderless window per display. Normally it sits at desktop level: below the desktop icons, above the
+    // system wallpaper, and clicks pass through. In presenting mode it moves just above the icons and takes the
+    // clicks, so the hidden files can't be selected. It's a non-activating panel, so a click doesn't take focus.
+    private func place(_ win: NSWindow) {
+        let key: CGWindowLevelKey = state.presenting ? .desktopIconWindow : .desktopWindow
+        win.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(key)) + (state.presenting ? 1 : 0))
+        win.ignoresMouseEvents = !state.presenting
+    }
+
+    private func applyPresenting() {
+        windows.forEach { place($0.0) }
+        statusItem?.button?.image = NSImage(systemSymbolName: state.presenting ? "sun.horizon.fill" : "sun.horizon",
+                                            accessibilityDescription: "Dayshade")
+    }
+
     private func buildWindows() {
         windows.forEach { $0.0.orderOut(nil) }
         previewWindow.update(from: NSScreen.screens.first ?? NSScreen.main!)
         windows = NSScreen.screens.map { screen in
-            let win = NSWindow(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
+            let win = NSPanel(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel],
+                              backing: .buffered, defer: false)
+            win.hidesOnDeactivate = false
             win.setFrame(screen.frame, display: false)
-            win.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)))
             win.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenNone]
-            win.ignoresMouseEvents = true
+            place(win)
             win.isOpaque = true
             win.hasShadow = false
             win.backgroundColor = .black
@@ -122,9 +143,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func buildMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "sun.horizon", accessibilityDescription: "Dayshade")
         statusItem.menu = NSMenu()
         statusItem.menu?.delegate = self
+        applyPresenting()
     }
 
     // MARK: Settings window
@@ -223,6 +244,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationName: "Dayshade"])
     }
 
+    @objc private func togglePresenting() { state.presenting.toggle() }
     @objc private func togglePause() { state.userPaused.toggle() }
     @objc private func toggleOverlays() { state.settings.overlaysHidden.toggle() }
     @objc private func previewDay() { state.playDay() }
@@ -250,6 +272,11 @@ extension AppDelegate: NSMenuDelegate {
         menu.addItem(info)
         menu.addItem(.separator())
 
+        let hide = item("Hide Desktop Icons", #selector(togglePresenting), on: state.presenting,
+                        key: state.settings.presentingShortcut ? "p" : "")
+        hide.keyEquivalentModifierMask = [.control, .option, .command]
+        menu.addItem(.separator())
+
         let schemes = NSMenu()
         for (id, name) in [("cycle", "Day Cycle")] + state.settings.schemes.map({ ($0.id, $0.name) }) {
             item(name, #selector(pickScheme(_:)), on: state.settings.scheme == id, to: schemes).representedObject = id
@@ -263,5 +290,35 @@ extension AppDelegate: NSMenuDelegate {
         menu.addItem(.separator())
         _ = item("Settings…", #selector(openSettings), key: ",")
         menu.addItem(NSMenuItem(title: "Quit Dayshade", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+    }
+}
+
+/// A system-wide shortcut through Carbon's hot key API, which needs no Accessibility permission.
+@MainActor
+final class HotKey {
+    private var ref: EventHotKeyRef?
+    private var handler: EventHandlerRef?
+    private let action: () -> Void
+
+    init(action: @escaping () -> Void) { self.action = action }
+
+    func register() {
+        guard ref == nil else { return }
+        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, me in
+            // Carbon delivers hot keys on the main run loop.
+            MainActor.assumeIsolated { Unmanaged<HotKey>.fromOpaque(me!).takeUnretainedValue().action() }
+            return noErr
+        }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handler)
+        let id = EventHotKeyID(signature: OSType(0x4459_5348), id: 1)  // "DYSH"
+        RegisterEventHotKey(UInt32(kVK_ANSI_P), UInt32(controlKey | optionKey | cmdKey), id,
+                            GetApplicationEventTarget(), 0, &ref)
+    }
+
+    func unregister() {
+        if let ref { UnregisterEventHotKey(ref) }
+        if let handler { RemoveEventHandler(handler) }
+        ref = nil
+        handler = nil
     }
 }

@@ -724,6 +724,13 @@ struct GeneralPane: View {
             }
         }
 
+        Card(title: "Presenting") {
+            Toggle("Hide desktop icons", isOn: $state.presenting)
+            Toggle("Keyboard shortcut ⌃⌥⌘P", isOn: $state.settings.presentingShortcut)
+            Text("Covers the files on your desktop with the plain wallpaper, logos and bars, on every display, for meetings and screen sharing. Windows, the menu bar and the Dock stay on top. Quitting Dayshade always brings the icons back.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+
         Card(title: "Animation") {
             Toggle("Pause animation", isOn: $state.userPaused)
             Toggle("Hide logos and bars", isOn: $state.settings.overlaysHidden)

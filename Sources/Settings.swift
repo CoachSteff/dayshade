@@ -108,6 +108,7 @@ struct WallSettings: Codable, Equatable {
     var bars: [BarItem] = []
     var overlaysHidden = false
     var showMenuIcon = true
+    var presentingShortcut = false   // ⌃⌥⌘P toggles presenting mode from anywhere
     var syncSystemWallpaper = false
     var loginScreenLogos = false     // only used by the system wallpaper sync
     var loginScreenBars = false

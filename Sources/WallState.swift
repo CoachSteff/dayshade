@@ -11,7 +11,12 @@ final class WallState {
     var systemAsleep = false
     var previewStart: Date?
     var scrubHour: Double?           // set while scrubbing the time slider in Settings
+    /// Presenting mode: the wallpaper covers the desktop icons. Never saved, so a relaunch starts with it off.
+    var presenting = false {
+        didSet { if presenting != oldValue { onPresentingChange?() } }
+    }
     @ObservationIgnored var onSettingsChange: (() -> Void)?
+    @ObservationIgnored var onPresentingChange: (() -> Void)?
     @ObservationIgnored var persist = true
 
     // For testing: `-simulatedHour 19.5` on the command line pins the clock.

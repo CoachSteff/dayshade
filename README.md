@@ -15,9 +15,10 @@ Dayshade (formerly THOC Wall) is a living desktop wallpaper for macOS. Soft mesh
 - **Your colour schemes.** Edit the built-in schemes, add as many of your own as you like, and share them as small JSON files.
 - **Logos.** The CoachSteff logo is in by default, and The House of Coaching logo is one click away. Add your own marks (SVG, PDF or PNG) and place each one on a grid.
 - **Bars and shelves.** Glassy panels on the wallpaper: a strip under the menu bar, a shelf behind the Dock, or zones for files on your desktop.
+- **A clean screen for presenting.** One click hides the desktop icons on every display, so a screen share or a projector shows the wallpaper and your logos instead of forty files and a folder called *temp*.
 - **Light on your Mac.** It draws nothing while the screen sleeps or a full-screen app covers it, and slows down in Low Power Mode. Typical use is around 5 to 8% of one CPU core.
 
-It runs as a small menu bar app. It sits at desktop level, so your desktop icons, Finder and every window stay on top, and clicks go straight through to the desktop.
+It runs as a small menu bar app. It sits at desktop level, so your desktop icons, Finder and every window stay on top, and clicks go straight through to the desktop. Turn on *Hide Desktop Icons* and it covers the icons too, until you turn it off or quit.
 
 ## Requirements
 
@@ -44,6 +45,7 @@ Click the sun-on-the-horizon icon in the menu bar for:
 
 - **About Dayshade**: version, author and licence
 - today's sunrise and sunset, and where the sun is now
+- **Hide Desktop Icons**: presenting mode. The wallpaper, logos and bars cover the files on your desktop, on every display, including one you plug in while it's on. Clicks on the desktop do nothing, so the hidden files can't be opened by accident; windows, the menu bar and the Dock work as usual. The menu bar sun turns solid while it's on. Turn it off, or quit Dayshade, and the icons are back. It never touches Finder or your macOS settings, and it always starts off.
 - **Colour Scheme**: switch schemes without opening Settings
 - **Pause Animation**, **Show Logos and Bars**
 - **Preview a Whole Day**: 24 hours of colour in one minute
@@ -72,7 +74,7 @@ Every item is a zone on a 24 × 16 grid that stands for your main screen. Violet
 Menu bar strips and Dock shelves follow the real menu bar and Dock, so they can be selected but not moved. A Dock shelf hides while the Dock hides itself.
 
 **General**
-Open at login, menu bar icon, pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
+Open at login, menu bar icon, *Hide desktop icons* with an optional global shortcut (⌃⌥⌘P, off by default, no extra permissions needed), pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
 
 ### Colour scheme files
 
@@ -103,6 +105,7 @@ Add `--dark` for dark mode. It uses your saved settings. Two more options help w
 |---|---|
 | `-simulatedHour 19.5` | Pins the clock to that hour |
 | `-forceAppearance dark` | Ignores the system appearance |
+| `-presenting YES` | Starts with the desktop icons hidden |
 | `-snapshotSettings out.png -settingsPane logos` | Saves a picture of a Settings pane and quits |
 
 ## Building and changing it
