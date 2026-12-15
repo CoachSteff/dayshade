@@ -1,4 +1,27 @@
-# Dayshade
+<p align="center">
+  <img src="Resources/icon-1024.png" alt="Dayshade icon: a sun on the horizon over a dusk gradient" width="128">
+</p>
+
+<h1 align="center">Dayshade</h1>
+
+<p align="center">
+  A living desktop wallpaper for macOS. By Steff Vanhaverbeke, <a href="https://coachsteff.live">CoachSteff.live</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CoachSteff/dayshade/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CoachSteff/dayshade?label=release"></a>
+  <a href="LICENSE"><img alt="Code licence: AGPL-3.0-or-later" src="https://img.shields.io/badge/code-AGPL--3.0--or--later-blue"></a>
+  <a href="LICENSE-DOCS"><img alt="Docs licence: CC BY-SA 4.0" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey"></a>
+  <a href="TRADEMARKS.md"><img alt="Brand: all rights reserved" src="https://img.shields.io/badge/brand-all%20rights%20reserved-393939"></a>
+  <a href="CONTRIBUTING.md"><img alt="Purpose: educational example" src="https://img.shields.io/badge/purpose-educational%20example-393939"></a>
+  <a href="CONTRIBUTING.md"><img alt="Contributions: not accepted" src="https://img.shields.io/badge/contributions-not%20accepted-393939"></a>
+  <br>
+  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white">
+  <img alt="Swift and SwiftUI" src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white">
+  <a href="CHANGELOG.md"><img alt="Keep a Changelog" src="https://img.shields.io/badge/changelog-keep%20a%20changelog-393939"></a>
+</p>
+
+> **An educational example, not a project to contribute to.** Dayshade is published so you can read it, copy it and adapt it under its licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Please do not open issues or pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Dayshade (formerly THOC Wall) is a living desktop wallpaper for macOS. Soft mesh gradients drift slowly behind your desktop icons, their colours follow the sun where you are, and they deepen when your Mac switches to dark mode.
 

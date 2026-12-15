@@ -7,3 +7,5 @@ Pointers only; the substance lives in the documents below.
 - What changed per version: [CHANGELOG.md](CHANGELOG.md)
 - Build and install: `./build.sh` (add `install` to copy to ~/Applications and launch)
 - Visual checks without screen recording: `--render` and `-snapshotSettings`, both in the README
+- Changes ship as releases: BACKLOG.md, CHANGELOG.md, the release skill.
+- Brand, licences and what may be copied: [TRADEMARKS.md](TRADEMARKS.md), [CONTRIBUTING.md](CONTRIBUTING.md)
