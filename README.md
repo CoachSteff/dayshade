@@ -122,7 +122,7 @@ The app binary doubles as a renderer, handy for previews or a matching lock-scre
 "build/Dayshade.app/Contents/MacOS/Dayshade" --render out.png --hour 7.5 --size 3024x1964
 ```
 
-Add `--dark` for dark mode. It uses your saved settings. Two more options help when testing:
+Add `--dark` for dark mode. It uses your saved settings. `--size` takes `WIDTHxHEIGHT` (default `2560x1600`) and `--hour` takes a number. Bad input prints the problem and a usage line to standard error and exits with status 2. A path that cannot be written prints the path and the reason and exits with status 1. Two more options help when testing:
 
 | Option | Effect |
 |---|---|

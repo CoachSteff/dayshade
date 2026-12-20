@@ -15,6 +15,7 @@ func check(_ condition: @autoclosure () -> Bool, _ message: String,
 
 MainActor.assumeIsolated {
     smokeTests()
+    renderArgumentsTests()
 }
 
 print("\(passes) passed, \(failures) failed")
