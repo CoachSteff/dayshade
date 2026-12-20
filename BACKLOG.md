@@ -19,20 +19,6 @@ last_groomed: 2026-12-15
 - Started: 2026-12-20
 - Sprint: 261220-calm-glade · worker: 261220-nimble-jasper · attempt: 1 · model: claude-sonnet-5-5
 
-### B-005 Reject invalid colours instead of silently changing imported schemes  `P2`
-- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when (original): imports accept exactly nine six-digit hex colours with optional leading `#`, keep valid schemes in mixed batches, and report which files or entries were skipped and why. Verify valid single and list round trips, short and long palettes, and invalid hex.
-- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
-  1. An entry is valid when it is six hex digits with an optional leading `#`; a scheme is valid with exactly nine valid entries. Validation lives outside the views.
-  2. A mixed import adds every valid scheme and shows one message naming each skipped file or scheme (name or position) with the reason (count, or which entry is not a colour).
-  3. `./test.sh` covers: single and list files written by Export import back unchanged; 8 and 10 colours rejected; `GGGGGG`, `12345` and `#1234567` rejected; a mixed list imports only its valid schemes.
-  4. Export output and the loading of saved schemes are unchanged; the README import paragraph matches the behaviour.
-  5. `./build.sh` passes with no new warnings.
-- Notes: `Sources/SettingsView.swift` imports any non-empty colour array; `Sources/Palette.swift` silently pads or truncates it and substitutes grey for unparsable colours.
-- Promoted: 2026-12-20 · by: 261220-fluid-heron
-- Started: 2026-12-20
-- Sprint: 261220-calm-glade · worker: 261220-aware-gem · attempt: 1 · model: claude-sonnet-5-5
-
 ### B-006 Report render command errors without crashing or launching the app  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.
@@ -75,6 +61,20 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-005 Reject invalid colours instead of silently changing imported schemes  `P2`
+- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
+- Done when (original): imports accept exactly nine six-digit hex colours with optional leading `#`, keep valid schemes in mixed batches, and report which files or entries were skipped and why. Verify valid single and list round trips, short and long palettes, and invalid hex.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. An entry is valid when it is six hex digits with an optional leading `#`; a scheme is valid with exactly nine valid entries. Validation lives outside the views.
+  2. A mixed import adds every valid scheme and shows one message naming each skipped file or scheme (name or position) with the reason (count, or which entry is not a colour).
+  3. `./test.sh` covers: single and list files written by Export import back unchanged; 8 and 10 colours rejected; `GGGGGG`, `12345` and `#1234567` rejected; a mixed list imports only its valid schemes.
+  4. Export output and the loading of saved schemes are unchanged; the README import paragraph matches the behaviour.
+  5. `./build.sh` passes with no new warnings.
+- Notes: `Sources/SettingsView.swift` imports any non-empty colour array; `Sources/Palette.swift` silently pads or truncates it and substitutes grey for unparsable colours.
+- Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
+- Done: 2026-12-20 · evidence: (1) `Sources/SchemeImport.swift`, no UI; (2) `importSchemes` collects skips from every file and shows one alert with a line per skipped file or scheme (position, name, reason), invalid JSON and unreadable files included (read in the diff); (3) `./test.sh` 20 passed, 0 failed on main after merge, `Tests/ImportTests.swift` covers round trips, 8 and 10 colours, GGGGGG, 12345, #1234567, mixed list; (4) `Palette(hexStrings:)` and export untouched, README import paragraph updated; (5) `./build.sh` 2 warnings (baseline) · commit 8eed572, merge 4832250
+
 ### B-004 Make day preview stop when the user returns to Now or scrubs  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): while a day preview plays, Now is available and restores live colours immediately; moving the slider stops playback and shows the chosen time immediately. Verify on the desktop and in Settings with Day Cycle selected.
