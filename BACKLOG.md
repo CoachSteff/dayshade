@@ -1,43 +1,74 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 9
+next_id: 10
 last_groomed: 2026-12-15
 ---
 
 ## Doing
-
-## Ready
 ### B-002 Preserve the active wallpaper when a sync fails  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when: forcing a write or wallpaper-apply failure leaves that display’s active still and backing file intact and reports the failure; a successful retry switches to the new still before cleaning up the previous file.
+- Done when (original): forcing a write or wallpaper-apply failure leaves that display’s active still and backing file intact and reports the failure; a successful retry switches to the new still before cleaning up the previous file.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. The write-then-apply-then-clean-up logic lives outside `AppDelegate`, with the file write and the wallpaper apply injectable, and `syncSystemWallpaper` uses it.
+  2. `./test.sh` covers: a failed write leaves the previous still on disk and never calls apply; a failed apply leaves the previous still on disk and the display on it; a success applies the new still first and only then removes the previous one.
+  3. Each failure is logged once per display with `os.Logger` (subsystem `io.github.coachsteff.dayshade`, category `wallpaper`), with the display id and the error; no dialog.
+  4. `./build.sh` passes with no new warnings.
 - Notes: `Sources/App.swift`, `syncSystemWallpaper` removes old stills before writing or applying their replacement, and ignores apply errors.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
 
 ### B-003 Keep the selected location when an older request finishes  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when: delayed automatic fixes, reverse lookups, and errors cannot overwrite a manually chosen place or its UI state; with two overlapping searches only the newest updates results, the spinner, or the message. Verify with out-of-order callback tests.
+- Done when (original): delayed automatic fixes, reverse lookups, and errors cannot overwrite a manually chosen place or its UI state; with two overlapping searches only the newest updates results, the spinner, or the message. Verify with out-of-order callback tests.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. `LocationService` invalidates in-flight work on a mode change, a manual choice and every new search; a stale fix, reverse lookup, search result or error changes nothing (coordinate, place name, results, spinner, message).
+  2. Core Location and geocoding sit behind a seam, so `./test.sh` drives out-of-order callbacks: a fix after a manual choice, a reverse lookup after a manual choice, an error after a manual choice, and two overlapping searches where the first finishes last. Each keeps the manual place or the newest search only.
+  3. `TimeCard.modeBinding` switches through that invalidation.
+  4. `./build.sh` passes with no new warnings.
 - Notes: `Sources/Location.swift` and `TimeCard.modeBinding` do not invalidate in-flight work when the user changes modes or searches again.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
 
 ### B-004 Make day preview stop when the user returns to Now or scrubs  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when: while a day preview plays, Now is available and restores live colours immediately; moving the slider stops playback and shows the chosen time immediately. Verify on the desktop and in Settings with Day Cycle selected.
+- Done when (original): while a day preview plays, Now is available and restores live colours immediately; moving the slider stops playback and shows the chosen time immediately. Verify on the desktop and in Settings with Day Cycle selected.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. Moving the slider during a day preview stops playback and the shown time is the slider's hour at once; `./test.sh` checks `previewStart` is nil and the current date equals the scrubbed hour.
+  2. Now is enabled while a preview plays, and pressing it stops playback and returns to live time; `./test.sh` checks both state flags are cleared and the date is the real time.
+  3. Seen in the running app with Day Cycle selected, in Settings and on the desktop: both changes take effect immediately.
+  4. `./build.sh` passes with no new warnings.
 - Notes: `Sources/WallState.swift` checks playback before the scrubbed hour; `TimeCard` disables Now whenever no scrubbed hour is set.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
 
 ### B-005 Reject invalid colours instead of silently changing imported schemes  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when: imports accept exactly nine six-digit hex colours with optional leading `#`, keep valid schemes in mixed batches, and report which files or entries were skipped and why. Verify valid single and list round trips, short and long palettes, and invalid hex.
+- Done when (original): imports accept exactly nine six-digit hex colours with optional leading `#`, keep valid schemes in mixed batches, and report which files or entries were skipped and why. Verify valid single and list round trips, short and long palettes, and invalid hex.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. An entry is valid when it is six hex digits with an optional leading `#`; a scheme is valid with exactly nine valid entries. Validation lives outside the views.
+  2. A mixed import adds every valid scheme and shows one message naming each skipped file or scheme (name or position) with the reason (count, or which entry is not a colour).
+  3. `./test.sh` covers: single and list files written by Export import back unchanged; 8 and 10 colours rejected; `GGGGGG`, `12345` and `#1234567` rejected; a mixed list imports only its valid schemes.
+  4. Export output and the loading of saved schemes are unchanged; the README import paragraph matches the behaviour.
+  5. `./build.sh` passes with no new warnings.
 - Notes: `Sources/SettingsView.swift` imports any non-empty colour array; `Sources/Palette.swift` silently pads or truncates it and substitutes grey for unparsable colours.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
 
 ### B-006 Report render command errors without crashing or launching the app  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when: missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.
+- Done when (original): missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. `--render` with no path, or a path that is another flag, prints usage to stderr and exits 2 without opening a window.
+  2. `--size` values `abc`, `640`, `640x`, `0x400`, `-5x400` and `640x400x3` each print a clear stderr message and exit 2.
+  3. An unwritable destination (`/nonexistent/dir/out.png`) prints the path and error to stderr and exits 1, not a crash.
+  4. `--render /tmp/ds.png --size 640x400` exits 0 and `sips -g pixelWidth -g pixelHeight` reports 640 and 400.
+  5. Argument parsing lives outside `main.swift` and `./test.sh` covers the cases above; `./build.sh` passes with no new warnings.
 - Notes: `Sources/main.swift` falls through to normal launch if `--render` lacks a path, indexes dimensions unchecked, and force-tries the output write.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
 
+## Ready
 ### B-007 Make logo and bar placement usable without a mouse  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when: keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
@@ -55,6 +86,12 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-009 Add a test runner so logic can be checked from the command line  `P1`
+- Added: 2026-12-20 · source: sprint 261220-calm-glade (no tests existed; B-002 to B-006 need them)
+- Done when: `./test.sh` builds the sources without `main.swift` plus `Tests/*.swift` and exits 0 when all checks pass, non-zero when one fails; README and AGENTS.md point to it.
+- Done: 2026-12-20 · evidence: `./test.sh` prints "1 passed, 0 failed", exit 0; a forced failing check exits 1; README section and AGENTS.md line added.
+- Changelog: none, internal
+
 ### B-001 Bring the repo to the public-repo standard and switch to releases  `P2`
 - Added: 2026-12-13 · source: Steff, rule R27 and the public-repo standard (session 261213-ivory-flint)
 - Done when:

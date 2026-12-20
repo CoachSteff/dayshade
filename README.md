@@ -135,6 +135,8 @@ Add `--dark` for dark mode. It uses your saved settings. Two more options help w
 
 The code is plain Swift and SwiftUI with no packages, built by `swiftc` from `build.sh`. The version number lives in `build.sh`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together, and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
+`./test.sh` compiles the sources without `main.swift` together with `Tests/*.swift` and runs the checks; it exits non-zero when one fails. Each `Tests/<Area>Tests.swift` holds one function that calls `check`, listed in `Tests/main.swift`. Keep logic that can be tested out of the views and out of `main.swift`, so the tests reach it.
+
 Settings are stored in the user defaults domain `io.github.coachsteff.dayshade`. Logos you add are copied to `~/Library/Application Support/Dayshade/Logos`.
 
 ## Licence
