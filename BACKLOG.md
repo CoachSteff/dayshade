@@ -1,11 +1,12 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 11
+next_id: 12
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+
 ## Ready
 ### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-20 · source: Steff, session 261220-windy-puma
@@ -28,6 +29,12 @@ last_groomed: 2026-12-15
 - Done when: repeated display connect/disconnect and layout changes leave one occlusion observer per current wallpaper window and none for retired windows; current windows still pause and resume as visibility changes.
 - Notes: `Sources/App.swift`, `buildWindows` registers block-based occlusion observers that capture per-display state but discards the tokens when window sets are replaced.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+
+### B-011 Document how agents check the running app without a mouse  `P3`
+- Added: 2026-12-20 · source: sprint 261220-calm-glade (B-004's worker could not do its live check; the lead did it with UI scripting)
+- Done when: the README testing section describes, under the desktop lock with a `defaults export`/`import` round trip, how to (a) open Settings on a pane (`-openSettings YES -settingsPane colors`), (b) find and press Settings controls with System Events, (c) capture only Dayshade's windows with `screencapture -l <window id>`, never the full screen; and following it reproduces B-004's four checks (slider and Now, in Settings and on the desktop).
+- Notes: pick an hour in daylight for colour checks; in December 06:30 and 18:00 both render night colours. Accessibility names of SwiftUI buttons are empty, so controls are found by order.
+- Promoted: 2026-12-20 · by: 261220-calm-glade
 
 ## Open
 
