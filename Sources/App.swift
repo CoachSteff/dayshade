@@ -211,12 +211,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                   let png = renderStill(for: ws, scale: screen.backingScaleFactor,
                                         hideLogos: !state.settings.loginScreenLogos,
                                         hideBars: !state.settings.loginScreenBars) else { continue }
-            // A new file name each time, because macOS caches wallpapers by path.
-            let old = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
-            for f in old where f.hasPrefix("\(id)-") { try? FileManager.default.removeItem(at: dir.appendingPathComponent(f)) }
-            let url = dir.appendingPathComponent("\(id)-\(stamp).png")
-            guard (try? png.write(to: url)) != nil else { continue }
-            try? NSWorkspace.shared.setDesktopImageURL(url, for: screen, options: [:])
+            WallpaperSync(directory: dir).sync(png: png, displayId: id.uint32Value, stamp: stamp) {
+                try NSWorkspace.shared.setDesktopImageURL($0, for: screen, options: [:])
+            }
         }
     }
 
