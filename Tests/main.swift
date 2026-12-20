@@ -16,6 +16,7 @@ func check(_ condition: @autoclosure () -> Bool, _ message: String,
 MainActor.assumeIsolated {
     smokeTests()
     wallpaperSyncTests()
+    wallStateTests()
 }
 
 print("\(passes) passed, \(failures) failed")

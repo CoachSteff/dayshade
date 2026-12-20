@@ -66,6 +66,18 @@ final class WallState {
         }
     }
 
+    /// Moves to a chosen hour; a running day preview stops at once.
+    func scrub(to hour: Double) {
+        previewStart = nil
+        scrubHour = hour
+    }
+
+    /// Back to live time; stops a running day preview and any scrubbed hour.
+    func returnToNow() {
+        previewStart = nil
+        scrubHour = nil
+    }
+
     // MARK: Light and dark
 
     func setSystemDark(_ dark: Bool, animated: Bool) {
