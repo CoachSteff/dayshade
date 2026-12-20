@@ -459,8 +459,7 @@ struct TimeCard: View {
 
     private var modeBinding: Binding<LocationMode> {
         Binding(get: { state.settings.locationMode }, set: { mode in
-            state.settings.locationMode = mode
-            if mode == .auto { location.locate() }
+            location.setMode(mode)
         })
     }
 
