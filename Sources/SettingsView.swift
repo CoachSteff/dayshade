@@ -361,19 +361,25 @@ struct SchemesCard: View {
         panel.allowsMultipleSelection = true
         guard panel.runModal() == .OK else { return }
         var added = 0
+        var skips: [SchemeImport.Skip] = []
         for url in panel.urls {
-            guard let data = try? Data(contentsOf: url) else { continue }
-            let files = (try? JSONDecoder().decode([SchemeFile].self, from: data))
-                ?? (try? JSONDecoder().decode(SchemeFile.self, from: data)).map { [$0] } ?? []
-            for f in files where !f.colors.isEmpty {
-                add(ColorSchemeItem(id: UUID().uuidString, name: f.name, colors: Palette(hexStrings: f.colors).hexStrings))
+            guard let data = try? Data(contentsOf: url) else {
+                skips.append(.init(source: url.lastPathComponent, reason: "could not be read"))
+                continue
+            }
+            let result = SchemeImport.parse(data, fileName: url.lastPathComponent)
+            skips += result.skips
+            for f in result.schemes {
+                add(ColorSchemeItem(id: UUID().uuidString, name: f.name, colors: f.colors))
                 added += 1
             }
         }
-        if added == 0 {
+        if added == 0 || !skips.isEmpty {
             let alert = NSAlert()
-            alert.messageText = "No colour schemes found"
-            alert.informativeText = "A scheme file looks like {\"name\": \"Sea\", \"colors\": [\"00CABF\", … nine colours]}."
+            alert.messageText = added == 0 ? "No colour schemes imported" : "Imported \(added), skipped \(skips.count)"
+            let list = skips.map { "• " + $0.line }.joined(separator: "\n")
+            let format = "A scheme file looks like {\"name\": \"Sea\", \"colors\": [\"00CABF\", … nine colours]}."
+            alert.informativeText = skips.isEmpty ? format : list + (added == 0 ? "\n\n" + format : "")
             alert.runModal()
         }
     }

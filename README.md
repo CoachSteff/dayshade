@@ -112,7 +112,7 @@ Export and Import use plain JSON. One scheme:
 }
 ```
 
-or a list of them, as written by *Export All*. The nine colours are a 3 × 3 grid read row by row from the top left: the top row is the top edge of the screen, the middle colour sits behind the logo. A leading `#` is fine. Imported schemes are always added as new ones and never overwrite yours.
+or a list of them, as written by *Export All*. The nine colours are a 3 × 3 grid read row by row from the top left: the top row is the top edge of the screen, the middle colour sits behind the logo. Each colour is six hex digits (`00CABF`, upper or lower case) with an optional leading `#`; spaces are not trimmed. A scheme needs exactly nine colours. Anything else is skipped, not padded or corrected, and one message afterwards names each skipped file or scheme and why. Imported schemes are always added as new ones and never overwrite yours.
 
 ## Command line
 
