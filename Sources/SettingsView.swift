@@ -449,8 +449,8 @@ struct TimeCard: View {
                     Text(scrubLabel).monospacedDigit().foregroundStyle(.secondary)
                 }
                 HStack {
-                    Slider(value: Binding(get: { state.scrubHour ?? currentHour }, set: { state.scrubHour = $0 }), in: 0...24)
-                    Button("Now") { state.scrubHour = nil }.disabled(state.scrubHour == nil)
+                    Slider(value: Binding(get: { state.scrubHour ?? currentHour }, set: { state.scrub(to: $0) }), in: 0...24)
+                    Button("Now") { state.returnToNow() }.disabled(state.scrubHour == nil && state.previewStart == nil)
                     Button("Play a day") { state.playDay() }
                 }
             }
