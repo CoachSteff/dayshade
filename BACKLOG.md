@@ -17,6 +17,7 @@ last_groomed: 2026-12-15
 - Notes: `Sources/App.swift`, `syncSystemWallpaper` removes old stills before writing or applying their replacement, and ignores apply errors.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
+- Sprint: 261220-calm-glade · worker: 261220-fit-ripple · attempt: 1 · model: claude-sonnet-5-5
 
 ### B-003 Keep the selected location when an older request finishes  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -29,6 +30,7 @@ last_groomed: 2026-12-15
 - Notes: `Sources/Location.swift` and `TimeCard.modeBinding` do not invalidate in-flight work when the user changes modes or searches again.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
+- Sprint: 261220-calm-glade · worker: 261220-nimble-jasper · attempt: 1 · model: claude-sonnet-5-5
 
 ### B-004 Make day preview stop when the user returns to Now or scrubs  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -41,6 +43,7 @@ last_groomed: 2026-12-15
 - Notes: `Sources/WallState.swift` checks playback before the scrubbed hour; `TimeCard` disables Now whenever no scrubbed hour is set.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
+- Sprint: 261220-calm-glade · worker: 261220-vital-pearl · attempt: 1 · model: claude-sonnet-5-5
 
 ### B-005 Reject invalid colours instead of silently changing imported schemes  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -54,6 +57,7 @@ last_groomed: 2026-12-15
 - Notes: `Sources/SettingsView.swift` imports any non-empty colour array; `Sources/Palette.swift` silently pads or truncates it and substitutes grey for unparsable colours.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
+- Sprint: 261220-calm-glade · worker: 261220-aware-gem · attempt: 1 · model: claude-sonnet-5-5
 
 ### B-006 Report render command errors without crashing or launching the app  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -67,6 +71,7 @@ last_groomed: 2026-12-15
 - Notes: `Sources/main.swift` falls through to normal launch if `--render` lacks a path, indexes dimensions unchecked, and force-tries the output write.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
+- Sprint: 261220-calm-glade · worker: 261220-soft-sky · attempt: 1 · model: claude-haiku-5-5
 
 ## Ready
 ### B-007 Make logo and bar placement usable without a mouse  `P2`
