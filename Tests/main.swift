@@ -19,6 +19,7 @@ MainActor.assumeIsolated {
     wallStateTests()
     importTests()
     locationTests()
+    renderArgumentsTests()
 }
 
 print("\(passes) passed, \(failures) failed")
