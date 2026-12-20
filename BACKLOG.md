@@ -6,20 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-006 Report render command errors without crashing or launching the app  `P2`
-- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when (original): missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.
-- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
-  1. `--render` with no path, or a path that is another flag, prints usage to stderr and exits 2 without opening a window.
-  2. `--size` values `abc`, `640`, `640x`, `0x400`, `-5x400` and `640x400x3` each print a clear stderr message and exit 2.
-  3. An unwritable destination (`/nonexistent/dir/out.png`) prints the path and error to stderr and exits 1, not a crash.
-  4. `--render /tmp/ds.png --size 640x400` exits 0 and `sips -g pixelWidth -g pixelHeight` reports 640 and 400.
-  5. Argument parsing lives outside `main.swift` and `./test.sh` covers the cases above; `./build.sh` passes with no new warnings.
-- Notes: `Sources/main.swift` falls through to normal launch if `--render` lacks a path, indexes dimensions unchecked, and force-tries the output write.
-- Promoted: 2026-12-20 · by: 261220-fluid-heron
-- Started: 2026-12-20
-- Sprint: 261220-calm-glade · worker: 261220-soft-sky · attempt: 1 · model: claude-haiku-5-5
-
 ## Ready
 ### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-20 · source: Steff, session 261220-windy-puma
@@ -48,6 +34,20 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-006 Report render command errors without crashing or launching the app  `P2`
+- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
+- Done when (original): missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. `--render` with no path, or a path that is another flag, prints usage to stderr and exits 2 without opening a window.
+  2. `--size` values `abc`, `640`, `640x`, `0x400`, `-5x400` and `640x400x3` each print a clear stderr message and exit 2.
+  3. An unwritable destination (`/nonexistent/dir/out.png`) prints the path and error to stderr and exits 1, not a crash.
+  4. `--render /tmp/ds.png --size 640x400` exits 0 and `sips -g pixelWidth -g pixelHeight` reports 640 and 400.
+  5. Argument parsing lives outside `main.swift` and `./test.sh` covers the cases above; `./build.sh` passes with no new warnings.
+- Notes: `Sources/main.swift` falls through to normal launch if `--render` lacks a path, indexes dimensions unchecked, and force-tries the output write.
+- Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
+- Done: 2026-12-20 · evidence: lead ran each case on the b-006 build with a 5 s guard: (1) `--render` and `--render --dark` exit 2 with usage, no process left; (2) `--size` abc, 640, 640x, 0x400, -5x400, 640x400x3 each exit 2 with a message; (3) `/nonexistent/dir/out.png` exits 1 naming the path, no crash report; (4) `--size 640x400` exits 0, sips 640 × 400, rechecked on main after merge; (5) `Sources/RenderArguments.swift`, `./test.sh` 79 passed, 0 failed on main, `./build.sh` 0 warnings · commit c01231b, merge a68e520
+
 ### B-003 Keep the selected location when an older request finishes  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): delayed automatic fixes, reverse lookups, and errors cannot overwrite a manually chosen place or its UI state; with two overlapping searches only the newest updates results, the spinner, or the message. Verify with out-of-order callback tests.
