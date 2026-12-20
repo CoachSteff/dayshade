@@ -1,7 +1,7 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 10
+next_id: 11
 last_groomed: 2026-12-15
 ---
 
@@ -61,6 +61,16 @@ last_groomed: 2026-12-15
 - Sprint: 261220-calm-glade · worker: 261220-soft-sky · attempt: 1 · model: claude-haiku-5-5
 
 ## Ready
+### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
+- Added: 2026-12-20 · source: Steff, session 261220-windy-puma
+- Done when:
+  1. `Pane` gains an `about` case, last in the sidebar, with its own symbol and tint; selecting it shows the app name, icon, version and build read from the bundle (no hard-coded version).
+  2. The pane carries the same facts as `showAbout()` in `Sources/App.swift` (tagline, "Designed by CoachSteff", copyright, AGPL and CC BY-SA licences, logo exclusion, website and source links as clickable links) from one shared source, so the menu's About panel and the pane cannot drift.
+  3. Signature and layout follow the Swift/macOS guidance of designed-by-coachsteff (its B-019) once that exists; until then they match the footer of dayshade.coachsteff.live in wording and link targets.
+  4. `-snapshotSettings` renders the About pane in light and dark mode and the shots are checked.
+  5. `./build.sh` and `./test.sh` pass with no new warnings.
+- Notes: depends on designed-by-coachsteff B-019 for criterion 3; the menu's About panel already exists at `Sources/App.swift:222`.
+- Promoted: 2026-12-20 · by: 261220-windy-puma
 ### B-007 Make logo and bar placement usable without a mouse  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when: keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
