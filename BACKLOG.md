@@ -6,19 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-002 Preserve the active wallpaper when a sync fails  `P1`
-- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when (original): forcing a write or wallpaper-apply failure leaves that display’s active still and backing file intact and reports the failure; a successful retry switches to the new still before cleaning up the previous file.
-- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
-  1. The write-then-apply-then-clean-up logic lives outside `AppDelegate`, with the file write and the wallpaper apply injectable, and `syncSystemWallpaper` uses it.
-  2. `./test.sh` covers: a failed write leaves the previous still on disk and never calls apply; a failed apply leaves the previous still on disk and the display on it; a success applies the new still first and only then removes the previous one.
-  3. Each failure is logged once per display with `os.Logger` (subsystem `io.github.coachsteff.dayshade`, category `wallpaper`), with the display id and the error; no dialog.
-  4. `./build.sh` passes with no new warnings.
-- Notes: `Sources/App.swift`, `syncSystemWallpaper` removes old stills before writing or applying their replacement, and ignores apply errors.
-- Promoted: 2026-12-20 · by: 261220-fluid-heron
-- Started: 2026-12-20
-- Sprint: 261220-calm-glade · worker: 261220-fit-ripple · attempt: 1 · model: claude-sonnet-5-5
-
 ### B-003 Keep the selected location when an older request finishes  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): delayed automatic fixes, reverse lookups, and errors cannot overwrite a manually chosen place or its UI state; with two overlapping searches only the newest updates results, the spinner, or the message. Verify with out-of-order callback tests.
@@ -91,6 +78,19 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-002 Preserve the active wallpaper when a sync fails  `P1`
+- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
+- Done when (original): forcing a write or wallpaper-apply failure leaves that display’s active still and backing file intact and reports the failure; a successful retry switches to the new still before cleaning up the previous file.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. The write-then-apply-then-clean-up logic lives outside `AppDelegate`, with the file write and the wallpaper apply injectable, and `syncSystemWallpaper` uses it.
+  2. `./test.sh` covers: a failed write leaves the previous still on disk and never calls apply; a failed apply leaves the previous still on disk and the display on it; a success applies the new still first and only then removes the previous one.
+  3. Each failure is logged once per display with `os.Logger` (subsystem `io.github.coachsteff.dayshade`, category `wallpaper`), with the display id and the error; no dialog.
+  4. `./build.sh` passes with no new warnings.
+- Notes: `Sources/App.swift`, `syncSystemWallpaper` removes old stills before writing or applying their replacement, and ignores apply errors.
+- Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
+- Done: 2026-12-20 · evidence: (1) `Sources/WallpaperSync.swift`, called at `Sources/App.swift:214`; (2) `./test.sh` 10 passed, 0 failed on main after merge, covering write failure, apply failure, apply-before-cleanup; (3) `os.Logger` wallpaper category, one error per display, no dialog; (4) `./build.sh` 2 warnings (baseline) · commit 88ef19f, merge 7a57845
+
 ### B-009 Add a test runner so logic can be checked from the command line  `P1`
 - Added: 2026-12-20 · source: sprint 261220-calm-glade (no tests existed; B-002 to B-006 need them)
 - Done when: `./test.sh` builds the sources without `main.swift` plus `Tests/*.swift` and exits 0 when all checks pass, non-zero when one fails; README and AGENTS.md point to it.
