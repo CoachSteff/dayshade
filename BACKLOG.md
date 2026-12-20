@@ -19,19 +19,6 @@ last_groomed: 2026-12-15
 - Started: 2026-12-20
 - Sprint: 261220-calm-glade · worker: 261220-nimble-jasper · attempt: 1 · model: claude-sonnet-5-5
 
-### B-004 Make day preview stop when the user returns to Now or scrubs  `P2`
-- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when (original): while a day preview plays, Now is available and restores live colours immediately; moving the slider stops playback and shows the chosen time immediately. Verify on the desktop and in Settings with Day Cycle selected.
-- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
-  1. Moving the slider during a day preview stops playback and the shown time is the slider's hour at once; `./test.sh` checks `previewStart` is nil and the current date equals the scrubbed hour.
-  2. Now is enabled while a preview plays, and pressing it stops playback and returns to live time; `./test.sh` checks both state flags are cleared and the date is the real time.
-  3. Seen in the running app with Day Cycle selected, in Settings and on the desktop: both changes take effect immediately.
-  4. `./build.sh` passes with no new warnings.
-- Notes: `Sources/WallState.swift` checks playback before the scrubbed hour; `TimeCard` disables Now whenever no scrubbed hour is set.
-- Promoted: 2026-12-20 · by: 261220-fluid-heron
-- Started: 2026-12-20
-- Sprint: 261220-calm-glade · worker: 261220-vital-pearl · attempt: 1 · model: claude-sonnet-5-5
-
 ### B-005 Reject invalid colours instead of silently changing imported schemes  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): imports accept exactly nine six-digit hex colours with optional leading `#`, keep valid schemes in mixed batches, and report which files or entries were skipped and why. Verify valid single and list round trips, short and long palettes, and invalid hex.
@@ -88,6 +75,19 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-004 Make day preview stop when the user returns to Now or scrubs  `P2`
+- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
+- Done when (original): while a day preview plays, Now is available and restores live colours immediately; moving the slider stops playback and shows the chosen time immediately. Verify on the desktop and in Settings with Day Cycle selected.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. Moving the slider during a day preview stops playback and the shown time is the slider's hour at once; `./test.sh` checks `previewStart` is nil and the current date equals the scrubbed hour.
+  2. Now is enabled while a preview plays, and pressing it stops playback and returns to live time; `./test.sh` checks both state flags are cleared and the date is the real time.
+  3. Seen in the running app with Day Cycle selected, in Settings and on the desktop: both changes take effect immediately.
+  4. `./build.sh` passes with no new warnings.
+- Notes: `Sources/WallState.swift` checks playback before the scrubbed hour; `TimeCard` disables Now whenever no scrubbed hour is set.
+- Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
+- Done: 2026-12-20 · evidence: (1)(2) `./test.sh` 15 passed, 0 failed on main after merge (`Tests/WallStateTests.swift`); (3) lead's live check of the b-004 build under the desktop lock with settings backed up and restored, Day cycle selected, driven by UI scripting: during Play a day, Now is enabled and pressing it returns Settings preview and desktop window to the live night colours; moving the slider to 13:00 shows midday colours in both at once and they hold 4 s later; (4) `./build.sh` 2 warnings (baseline) · commit 59565ea, merge 003a340
+
 ### B-002 Preserve the active wallpaper when a sync fails  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): forcing a write or wallpaper-apply failure leaves that display’s active still and backing file intact and reports the failure; a successful retry switches to the new still before cleaning up the previous file.

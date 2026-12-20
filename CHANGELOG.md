@@ -9,6 +9,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 ### Fixed
 
 - A failed wallpaper sync no longer leaves the lock screen and Mission Control without a picture: the previous still stays until the new one is applied, and failures are logged (B-002).
+- While *Play a day* runs, Now is available and returns to live colours at once, and moving the time slider stops the preview and shows the chosen hour (B-004).
 
 ## [1.4.0] - 2026-12-15
 
