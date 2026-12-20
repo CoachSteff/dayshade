@@ -18,6 +18,7 @@ MainActor.assumeIsolated {
     wallpaperSyncTests()
     wallStateTests()
     importTests()
+    locationTests()
 }
 
 print("\(passes) passed, \(failures) failed")
