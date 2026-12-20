@@ -6,19 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-003 Keep the selected location when an older request finishes  `P1`
-- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when (original): delayed automatic fixes, reverse lookups, and errors cannot overwrite a manually chosen place or its UI state; with two overlapping searches only the newest updates results, the spinner, or the message. Verify with out-of-order callback tests.
-- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
-  1. `LocationService` invalidates in-flight work on a mode change, a manual choice and every new search; a stale fix, reverse lookup, search result or error changes nothing (coordinate, place name, results, spinner, message).
-  2. Core Location and geocoding sit behind a seam, so `./test.sh` drives out-of-order callbacks: a fix after a manual choice, a reverse lookup after a manual choice, an error after a manual choice, and two overlapping searches where the first finishes last. Each keeps the manual place or the newest search only.
-  3. `TimeCard.modeBinding` switches through that invalidation.
-  4. `./build.sh` passes with no new warnings.
-- Notes: `Sources/Location.swift` and `TimeCard.modeBinding` do not invalidate in-flight work when the user changes modes or searches again.
-- Promoted: 2026-12-20 · by: 261220-fluid-heron
-- Started: 2026-12-20
-- Sprint: 261220-calm-glade · worker: 261220-nimble-jasper · attempt: 1 · model: claude-sonnet-5-5
-
 ### B-006 Report render command errors without crashing or launching the app  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.
@@ -61,6 +48,19 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-003 Keep the selected location when an older request finishes  `P1`
+- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
+- Done when (original): delayed automatic fixes, reverse lookups, and errors cannot overwrite a manually chosen place or its UI state; with two overlapping searches only the newest updates results, the spinner, or the message. Verify with out-of-order callback tests.
+- Done when (sharpened 2026-12-20, sprint 261220-calm-glade):
+  1. `LocationService` invalidates in-flight work on a mode change, a manual choice and every new search; a stale fix, reverse lookup, search result or error changes nothing (coordinate, place name, results, spinner, message).
+  2. Core Location and geocoding sit behind a seam, so `./test.sh` drives out-of-order callbacks: a fix after a manual choice, a reverse lookup after a manual choice, an error after a manual choice, and two overlapping searches where the first finishes last. Each keeps the manual place or the newest search only.
+  3. `TimeCard.modeBinding` switches through that invalidation.
+  4. `./build.sh` passes with no new warnings.
+- Notes: `Sources/Location.swift` and `TimeCard.modeBinding` do not invalidate in-flight work when the user changes modes or searches again.
+- Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-20
+- Done: 2026-12-20 · evidence: (1) generation token in `LocationService`, bumped by `setMode`, `choose` and every `search`; stale fixes and errors gated by `wantsFix`; (2) `LocationBackend` seam, `Tests/LocationTests.swift` drives fix, reverse lookup and error after a manual choice and overlapping searches in both orders; `./test.sh` 50 passed, 0 failed on main after merge; (3) `TimeCard.modeBinding` calls `location.setMode`; (4) `./build.sh` 0 warnings (baseline 2, both were in the rewritten location code) · commit dc96f68, merge 9273c62
+
 ### B-005 Reject invalid colours instead of silently changing imported schemes  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): imports accept exactly nine six-digit hex colours with optional leading `#`, keep valid schemes in mixed batches, and report which files or entries were skipped and why. Verify valid single and list round trips, short and long palettes, and invalid hex.

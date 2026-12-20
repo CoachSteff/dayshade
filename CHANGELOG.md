@@ -8,6 +8,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Fixed
 
+- A place you choose by hand, or your newest search, is no longer overwritten by an older location fix, lookup, search or error that finishes late (B-003).
 - A failed wallpaper sync no longer leaves the lock screen and Mission Control without a picture: the previous still stays until the new one is applied, and failures are logged (B-002).
 - While *Play a day* runs, Now is available and returns to live colours at once, and moving the time slider stops the preview and shows the chosen hour (B-004).
 - Importing colour schemes accepts only schemes of exactly nine six-digit hex colours and lists every skipped file or scheme with the reason, instead of silently padding, cutting or greying them (B-005).
