@@ -6,6 +6,8 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-20
+
 ### Fixed
 
 - A place you choose by hand, or your newest search, is no longer overwritten by an older location fix, lookup, search or error that finishes late (B-003).
@@ -84,7 +86,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/CoachSteff/dayshade/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/CoachSteff/dayshade/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/CoachSteff/dayshade/releases/tag/v1.3.0
 [1.2.0]: https://github.com/CoachSteff/dayshade/commits/8e0808f

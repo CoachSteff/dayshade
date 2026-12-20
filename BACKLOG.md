@@ -54,6 +54,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
 - Done: 2026-12-20 · evidence: lead ran each case on the b-006 build with a 5 s guard: (1) `--render` and `--render --dark` exit 2 with usage, no process left; (2) `--size` abc, 640, 640x, 0x400, -5x400, 640x400x3 each exit 2 with a message; (3) `/nonexistent/dir/out.png` exits 1 naming the path, no crash report; (4) `--size 640x400` exits 0, sips 640 × 400, rechecked on main after merge; (5) `Sources/RenderArguments.swift`, `./test.sh` 79 passed, 0 failed on main, `./build.sh` 0 warnings · commit c01231b, merge a68e520
+- Released: v1.4.1
 
 ### B-003 Keep the selected location when an older request finishes  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -67,6 +68,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
 - Done: 2026-12-20 · evidence: (1) generation token in `LocationService`, bumped by `setMode`, `choose` and every `search`; stale fixes and errors gated by `wantsFix`; (2) `LocationBackend` seam, `Tests/LocationTests.swift` drives fix, reverse lookup and error after a manual choice and overlapping searches in both orders; `./test.sh` 50 passed, 0 failed on main after merge; (3) `TimeCard.modeBinding` calls `location.setMode`; (4) `./build.sh` 0 warnings (baseline 2, both were in the rewritten location code) · commit dc96f68, merge 9273c62
+- Released: v1.4.1
 
 ### B-005 Reject invalid colours instead of silently changing imported schemes  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -81,6 +83,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
 - Done: 2026-12-20 · evidence: (1) `Sources/SchemeImport.swift`, no UI; (2) `importSchemes` collects skips from every file and shows one alert with a line per skipped file or scheme (position, name, reason), invalid JSON and unreadable files included (read in the diff); (3) `./test.sh` 20 passed, 0 failed on main after merge, `Tests/ImportTests.swift` covers round trips, 8 and 10 colours, GGGGGG, 12345, #1234567, mixed list; (4) `Palette(hexStrings:)` and export untouched, README import paragraph updated; (5) `./build.sh` 2 warnings (baseline) · commit 8eed572, merge 4832250
+- Released: v1.4.1
 
 ### B-004 Make day preview stop when the user returns to Now or scrubs  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -94,6 +97,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
 - Done: 2026-12-20 · evidence: (1)(2) `./test.sh` 15 passed, 0 failed on main after merge (`Tests/WallStateTests.swift`); (3) lead's live check of the b-004 build under the desktop lock with settings backed up and restored, Day cycle selected, driven by UI scripting: during Play a day, Now is enabled and pressing it returns Settings preview and desktop window to the live night colours; moving the slider to 13:00 shows midday colours in both at once and they hold 4 s later; (4) `./build.sh` 2 warnings (baseline) · commit 59565ea, merge 003a340
+- Released: v1.4.1
 
 ### B-002 Preserve the active wallpaper when a sync fails  `P1`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
@@ -107,6 +111,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-20
 - Done: 2026-12-20 · evidence: (1) `Sources/WallpaperSync.swift`, called at `Sources/App.swift:214`; (2) `./test.sh` 10 passed, 0 failed on main after merge, covering write failure, apply failure, apply-before-cleanup; (3) `os.Logger` wallpaper category, one error per display, no dialog; (4) `./build.sh` 2 warnings (baseline) · commit 88ef19f, merge 7a57845
+- Released: v1.4.1
 
 ### B-009 Add a test runner so logic can be checked from the command line  `P1`
 - Added: 2026-12-20 · source: sprint 261220-calm-glade (no tests existed; B-002 to B-006 need them)
