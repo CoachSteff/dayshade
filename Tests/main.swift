@@ -17,6 +17,7 @@ MainActor.assumeIsolated {
     smokeTests()
     wallpaperSyncTests()
     wallStateTests()
+    importTests()
 }
 
 print("\(passes) passed, \(failures) failed")
