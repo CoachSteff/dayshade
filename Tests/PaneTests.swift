@@ -15,4 +15,9 @@ import Foundation
     let nav = SettingsNavigator(start: "colors")
     nav.show(.about)
     check(nav.pane == .about, "About Dayshade switches an open window to About")
+    check(nav.windowTitle == "About", "the window title follows About Dayshade")
+    for p in Pane.allCases {
+        check(SettingsNavigator(start: p.rawValue).windowTitle == p.title, "window opens titled \(p.title)")
+    }
+    check(SettingsNavigator(start: nil).windowTitle == "Colours", "a fresh window is titled Colours, not Dayshade")
 }

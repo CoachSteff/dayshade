@@ -12,4 +12,8 @@ final class SettingsNavigator {
     }
 
     func show(_ pane: Pane) { self.pane = pane }
+
+    /// The Settings window's title: the pane name, from the moment the window opens (B-031).
+    /// SwiftUI's `navigationTitle` only reaches the window after the first pane switch.
+    var windowTitle: String { pane.title }
 }

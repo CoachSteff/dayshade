@@ -16,6 +16,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 - The daily automatic update check is now opt-in and off by default; existing users are switched off once, and a choice to turn it on afterwards is kept (B-033)
 - *About Dayshade* in the menu opens Settings on its About pane, also when Settings is already open on another pane, instead of the standard About panel (B-038)
 
+### Fixed
+
+- The Settings window title shows the pane name, such as *Colours*, from the moment it opens instead of *Dayshade* until the first pane switch (B-031)
+
 ## [1.8.0] - 2026-12-21
 
 ### Added
