@@ -89,6 +89,23 @@ import Foundation
     check(dist(real, state.palette(at: later2.addingTimeInterval(3)).0) < 0.02 || state.simulatedHour != nil,
           "realTime colours equal the loop-off colours")
 
+    // Saved on at launch: the loop runs from the current hour (it once sat at midnight). The settings come in
+    // through the volatile argument domain, so nothing is written to disk.
+    let args = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+    var withLoop = args
+    withLoop["settings.v1"] = Data(#"{"dayCycle":true}"#.utf8)
+    UserDefaults.standard.setVolatileDomain(withLoop, forName: UserDefaults.argumentDomain)
+    let launched = WallState()
+    launched.persist = false
+    UserDefaults.standard.setVolatileDomain(args, forName: UserDefaults.argumentDomain)
+    check(launched.settings.dayCycle, "the saved loop loads on")
+    if let la = launched.cycleAnchor {
+        check(hourGap(hour(launched.clock(at: la)), hour(launched.clock(at: la, realTime: true))) < 0.01,
+              "launched with the loop on: it starts at the real hour")
+        check(hourGap(hour(launched.clock(at: la.addingTimeInterval(45))), hour(launched.clock(at: la))) > 3,
+              "launched with the loop on: it runs")
+    } else { check(false, "launched with the loop on: it has an anchor") }
+
     // Older settings load with the loop off.
     let old = WallSettings.decoded(from: Data(#"{"motion":2,"schemaVersion":1}"#.utf8))
     check(!old.dayCycle && old.dayCycleSpeed == .quick && old.motion == 2, "a blob without the option loads with it off")

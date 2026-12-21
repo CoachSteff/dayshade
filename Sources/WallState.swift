@@ -52,6 +52,8 @@ final class WallState {
         settings = WallSettings.load()
         let d = UserDefaults.standard
         simulatedHour = d.object(forKey: "simulatedHour") != nil ? d.double(forKey: "simulatedHour") : nil
+        // Saved on: the loop starts at the current hour, as when it is turned on.
+        if settings.dayCycle { cycleSettingsChanged(from: WallSettings(), at: Date()) }
     }
 
     var fps: Double {
