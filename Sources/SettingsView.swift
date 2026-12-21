@@ -133,11 +133,19 @@ struct SliderRow: View {
     let title: String
     @Binding var value: Double
     let range: ClosedRange<Double>
+    /// Bends only the knob's position: 1 is straight, 2 gives the low end more room. The value stays real.
+    var curve = 1.0
     var low = "", high = ""
     /// How the value reads; a percentage by default (1.0 = 100%).
     var format: (Double) -> String = { "\(Int(($0 * 100).rounded()))%" }
 
     @State private var editing = false
+
+    /// The knob's place along the track, 0...1.
+    private var position: Binding<Double> {
+        Binding(get: { pow(min(max((value - range.lowerBound) / max(0.0001, range.upperBound - range.lowerBound), 0), 1), 1 / curve) },
+                set: { value = range.lowerBound + (range.upperBound - range.lowerBound) * pow($0, curve) })
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -150,11 +158,11 @@ struct SliderRow: View {
             }
             HStack(spacing: 10) {
                 Text(low).font(.caption).foregroundStyle(.secondary).frame(width: 52, alignment: .trailing)
-                Slider(value: $value, in: range) { editing = $0 }
+                Slider(value: position, in: 0...1) { editing = $0 }
                     .overlay(alignment: .topLeading) {
                         // A bubble that rides above the knob while dragging.
                         GeometryReader { g in
-                            let f = (value - range.lowerBound) / max(0.0001, range.upperBound - range.lowerBound)
+                            let f = position.wrappedValue
                             Text(format(value))
                                 .font(.caption.weight(.semibold)).monospacedDigit()
                                 .foregroundStyle(.white)
@@ -188,7 +196,7 @@ struct PreviewCard: View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         // Setting changes show at once; the slow drift only needs a couple of frames a second here,
         // which keeps Settings light. Full speed while a day is playing.
-        WallpaperView(state: state, window: preview, maxFPS: state.previewStart == nil ? 2 : 15)
+        WallpaperView(state: state, window: preview, maxFPS: state.previewStart == nil && !state.settings.dayCycle ? 2 : 15)
             .aspectRatio(size.width / max(1, size.height), contentMode: .fit)
             .clipShape(shape)
             .overlay(shape.strokeBorder(.white.opacity(0.15)))
@@ -227,13 +235,32 @@ struct ColorsPane: View {
         SchemesCard(state: state)
 
         Card(title: "Feel") {
-            SliderRow(title: "Motion", value: $state.settings.motion, range: 0...3, low: "Still", high: "Lively")
+            SliderRow(title: "Motion", value: $state.settings.motion, range: 0...WallSettings.maxMotion, curve: 2, low: "Still", high: "Lively")
             SliderRow(title: "Vibrance", value: $state.settings.vibrance, range: 0.4...1.3, low: "Muted", high: "Vivid")
             SliderRow(title: "Dark mode depth", value: $state.settings.depth, range: 0.4...1.15, low: "Dusky", high: "Deep")
             SliderRow(title: "Grain", value: $state.settings.grain, range: 0...1, low: "Clean", high: "Paper")
+            DayCycleRow(state: state)
         }
 
         TimeCard(state: state, location: location)
+    }
+}
+
+/// "Cycle through the day" (B-041): the colours loop through a whole day, like the website.
+struct DayCycleRow: View {
+    @Bindable var state: WallState
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle("Cycle through the day", isOn: $state.settings.dayCycle)
+            Picker("Length of a day", selection: $state.settings.dayCycleSpeed) {
+                ForEach(DayCycleSpeed.allCases) { Text($0.label).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .disabled(!state.settings.dayCycle)
+            Text("Plays the colours through a whole day in a loop, lingering at dawn and dusk. Off returns to the real time of day; the system wallpaper always keeps the real time.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
     }
 }
 

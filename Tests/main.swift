@@ -26,8 +26,10 @@ MainActor.assumeIsolated {
     updateCheckTests()
     paneTests()
     zonePlaceTests()
+    motionTests()
     shortcutTests()
     vibrantSnapshotTests()
+    dayCycleTests()
     themeTests()
 }
 
