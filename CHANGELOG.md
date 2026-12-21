@@ -6,6 +6,8 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-21
+
 ### Added
 
 - On first launch Dayshade starts from the main city of your Mac's time zone instead of always Brussels, without the network or a location prompt (B-029)
@@ -133,7 +135,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/CoachSteff/dayshade/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/CoachSteff/dayshade/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/CoachSteff/dayshade/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/CoachSteff/dayshade/compare/v1.4.1...v1.5.0

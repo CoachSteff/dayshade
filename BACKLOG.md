@@ -58,6 +58,7 @@ last_groomed: 2026-12-15
 - Sharpened: 2026-12-21 by sprint 261221-broad-puma
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) `WallSettings.load()` uses `fresh(zone:)` only when `settings.v1` is absent (`Sources/Settings.swift:118-136`); lead saw the real window launched under `TZ=America/New_York` with an empty domain show "New York, United States 40.71°, -74.01°", sunrise 7:18 and sunset 16:32 (New York's for today); (2) tests keep a saved Ghent place and keep Brussels for an old blob without a place; Steff's own domain read back after the run as her own place, auto; (3) `Sources/ZonePlace.swift`, 243 zones, lead checked every coordinate falls in its region; tests cover the named zones, UTC, GMT, Etc and unknown; (4) no network or location API in the change, location and search tests unchanged; (5) snapshot and real-window pictures in sprint session data `b-029/`, README Time of day line; (6) after merge `./build.sh` 0 warnings, `./test.sh` 455/455 · commit 66606f2, merge 3fe407f
+- Released: v1.8.0
 
 ### B-027 Open each Settings pane at its top  `P2`
 - Added: 2026-12-21 · source: B-022 test on macOS 15
@@ -69,6 +70,7 @@ last_groomed: 2026-12-15
 - Sharpened: 2026-12-21 by sprint 261221-broad-puma
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) lead reviewed six real-window captures (worker run under the desktop lock): Colours, Logos and General scrolled down, then Logos, General and Colours each shown from the first card (Logos, Startup and menu bar, Appearance); (2) preview card in the same place in all six, sits outside the `.id(pane)` scope (`Sources/SettingsView.swift:83-85`), in-pane scroll read back 1; (3) after merge `./build.sh` 0 warnings, `./test.sh` 206/206 · commit d4a1a18, merge 371ac7f
+- Released: v1.8.0
 
 ### B-028 Spell the Colours pane the British way  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15
@@ -82,6 +84,7 @@ last_groomed: 2026-12-15
 - Sharpened: 2026-12-21 by sprint 261221-broad-puma
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) `Pane.title` gives "Colours" (`Sources/SettingsView.swift:9`), rawValue `colors`, test; (2) `Pane.parse` accepts `colours` (`:11-14`), `Tests/PaneTests.swift` 7 checks; lead snapshot with `-settingsPane colours` selects Colours; (3) grep leaves only `Color` type identifiers, README:179 "Colours pane"; (4) lead saw "Colours" in sidebar snapshots light and dark (selected-row black block is on main too, filed as B-030); (5) after merge `./build.sh` 0 warnings, `./test.sh` 206/206 · commit 4d26350, merge 11cbebe
+- Released: v1.8.0
 
 ### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
 - Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
