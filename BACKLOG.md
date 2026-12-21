@@ -13,6 +13,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
 - Done when (sharpened 2026-12-21): in a Tart VM of macOS 15 (ghcr.io/cirruslabs/macos-sequoia-vanilla, TART_HOME on Small Beast SSD) with no Dayshade settings: (1) `Dayshade.dmg` from `releases/latest/download` with quarantine set passes `spctl` and `stapler validate`, (2) opening the app from /Applications shows only the standard first-open confirmation (screenshot), (3) wallpaper draws and the menu bar icon shows (screenshot), (4) a manual place is chosen and shown, (5) Settings opens on every pane (one screenshot each), (6) location prompt behaviour noted (VM has no real location); findings filed as items; the lead reviews the screenshots on Opus; VM deleted after.
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 
 ## Ready
 ## Open
@@ -47,6 +48,7 @@ last_groomed: 2026-12-15
 - Changelog: none, internal
 - Promoted: 2026-12-21 · by: 261221-long-heron
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Sprint: 261221-sharp-gem · worker: 261221-wise-swan · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) cause: sidebar labels draw black and rely on the window server's `vibrantColorMatrix` filter, which `cacheDisplay` skips; `Sources/App.swift` snapshot branch applies each filter's matrix to the cached pixels; lead compared after-sidebar-dark with a `screencapture -l` of the real dark window on Opus: all names white, About selected blue with white text (real window adds a faint glass tint); (2) light sidebar byte-equal before and after (cmp, lead); (3) about and general page snapshots byte-equal in light and dark (cmp, lead); (4) after merge `./build.sh` 0 warnings, `./test.sh` 199/199, dark sidebar from main byte-equal to the worker's · commit acf22ee, merge on main
 - Released: v1.7.0
@@ -68,6 +70,7 @@ last_groomed: 2026-12-15
   7. `./build.sh` 0 warnings, `./test.sh` passes.
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Sprint: 261221-sharp-gem · worker: 261221-fleet-slate · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) `Sources/UpdateCheck.swift` (AppVersion, UpdateCheck.isDue, UpdateBackend seam), `Tests/UpdateCheckTests.swift`; (2) one GET with User-Agent and 15 s timeout, ephemeral session, failures give no notice (read in the diff); (3) lead saw the live-API menu capture with "Update to 1.6.0 available…" (run as 1.5.0) and the About card with View Release on Opus; (4) General "Check for updates automatically" on, `WallSettings.checkForUpdates` default true, old settings load with it on (tests); (5) README "Update check" section and the two launch arguments; (6) About light/dark with and without update, General light/dark, menu captures under the desktop lock, defaults restored; (7) after merge `./build.sh` 0 warnings, `./test.sh` 199/199 · commit f3990fb, merge on main
 - Notes: a manual "Check for Updates…" reports "Could not check" in an alert; only the automatic check is silent on failure (accepted by the lead).
@@ -89,6 +92,7 @@ last_groomed: 2026-12-15
 - Notes: rules in designed-by-coachsteff `ai-context/DESIGN_RULES.md` section 7; wordmark is `assets/brand/coachsteff-mark.svg` there. Copy the mark, never retype it.
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Sprint: 261221-sharp-gem · worker: 261221-focal-orbit · attempt: 1 · model: claude-sonnet-5-5
 - Review: 2026-12-21 lead checked (1)-(5): footer `.designed-by` last, svg path equal to the snippet; mark file byte-equal to designed-by-coachsteff; sentence and pill link; renders over http at 1280 light/dark and 390 show mark and wordmark in ink; no remote src/url(); `./test.sh` 134/134 after merge. (6) deployed under Steff's grant with `tools/deploy-website.sh`: live in step, live page has the `.designed-by` link, `img/coachsteff-mark.svg` 200.
 - Done: 2026-12-21 · evidence: see Review line · commit 4b2ee0b, merge b787e2f
@@ -133,6 +137,7 @@ last_groomed: 2026-12-15
   3. Rendered with Playwright `--color-scheme light` and `dark`, every section follows the scheme; the lead reviews both renders.
   4. The live files at dayshade.coachsteff.live equal `website/` (rsync checksum dry run lists nothing) and the page answers 200.
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) four WebP pictures from the 1.5.0 build at 2x (`-snapshotScale 2`), in `<picture>` with `prefers-color-scheme`; (2) feature card and Logos caption mention keyboard and VoiceOver placement; (3) lead reviewed Playwright renders with colour scheme light and dark, locally and live: header, hero, cards, Settings pictures, install and footer all follow the scheme; (4) deployed with rsync; checksum dry run lists nothing, `/` and the four pictures answer 200, the old pictures 404 · commit 70a51f5
 - Released: v1.6.0
 ### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
@@ -152,6 +157,7 @@ last_groomed: 2026-12-15
 - Notes: depends on designed-by-coachsteff B-019 for criterion 3; the menu's About panel already exists at `Sources/App.swift:222`.
 - Promoted: 2026-12-20 · by: 261220-windy-puma
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) `Pane.about` last, symbol info.circle.fill, amber tint; lead's capture of the real Settings window (`screencapture -l`, light) shows About last and "Version 1.4.1 (53)" read from the bundle; no version literal in `Sources/`; (2) `Sources/AboutInfo.swift` feeds `AboutPane` and `showAbout()` (credits text unchanged); `Tests/AboutTests.swift`; (3) links equal the website footer targets, asserted in the tests; (4) lead reviewed on Opus the about pane from main in light and dark (snapshot) and the real window in light: nothing clipped, links in link colour, readable; the new `-snapshotSidebar` capture is unreadable in dark, a capture fault, not the app (B-012); (5) `./test.sh` 134 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit 1226a4c, merge d2a9d37
 - Released: v1.5.0
 
@@ -166,6 +172,7 @@ last_groomed: 2026-12-15
 - Notes: pick an hour in daylight for colour checks; in December 06:30 and 18:00 both render night colours. Accessibility names of SwiftUI buttons are empty, so controls are found by order.
 - Promoted: 2026-12-20 · by: 261220-calm-glade
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) README 'Checking the running app without a mouse' (lock, export, `-openSettings` launch, System Events script, window-id finder and `screencapture -l`, quit, delete-then-import restore, parsed comparison, unlock) and the `-openSettings` row, read by the lead; (2) worker ran the README blocks literally under the lock; lead reviewed the four captures on Opus: Settings and wallpaper window only, dawn colours at Now and midday colours at 13:00 in both; the restore step was corrected after the lead found `defaults import` keeps added keys; (3) domain empty before and after, no instance left (worker), and the lead's own run with the same restore compared equal; (4) README only, `./test.sh` 111 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit c205c28, merge db2d853
 - Changelog: none, internal
 - Released: v1.5.0
@@ -184,6 +191,7 @@ last_groomed: 2026-12-15
 - Notes: `Sources/GridPicker.swift` provides drag gestures and snap presets but no equivalent precise move or resize control; Settings rows use tap gestures for selection.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) `Sources/GridPlacement.swift` used by drag, snap, keys and actions; `Tests/GridPlacementTests.swift` edges, resize limits, locked and ghost zones; (2)(3) lead's live check of the b-007 build under the desktop lock, defaults restored and compared equal: the grid exposes label "CoachSteff, placement grid", value "column 10, row 7, 6 by 4 cells" and 8 named actions; Move right action, then Right, Down, Left, Up each move one cell, Shift-arrows resize one cell, 30x Left/Up stop at column 1 and row 1, 30x Shift-Right stops at 24 wide and Shift-Left at 1; the row Button for Tab/Space and the locked bar's "follows the system" with no actions checked in code and unit test only (no bars in the saved settings); (4) drag and snap call the shared maths, earlier tests pass; (5) lead reviewed /tmp/b007-{logos,bars}-{light,dark}.png on Opus: grid, hint, selection visible, nothing clipped; (6) README.md:96; (7) `./test.sh` 111 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit 1f0829e, merge 50f319e
 - Released: v1.5.0
 
@@ -198,6 +206,7 @@ last_groomed: 2026-12-15
 - Notes: `Sources/App.swift`, `buildWindows` registers block-based occlusion observers that capture per-display state but discards the tokens when window sets are replaced.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) `Sources/WindowObservers.swift` keeps one token per window; `buildWindows` removes them and closes retired panels, `applicationWillTerminate` removes them (read in the diff); (2) `Tests/WindowObserversTests.swift` 2 -> 1 -> 3 -> 3 counts, retired windows get no delivery, current ones do; `./test.sh` 88 passed, 0 failed on main after merge; (3) `buildWindows` calls `occlusionObservers.observe` with the unchanged handler; (4) `./build.sh` 0 warnings · commit ee3da2a, merge 132236f
 - Released: v1.5.0
 
