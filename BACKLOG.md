@@ -20,6 +20,7 @@ last_groomed: 2026-12-15
 ### B-017 Show the README's badges as pills on the website, kept in step  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done: 2026-12-21 · evidence: (1) nine pills under the hero buttons with the README's links (GitHub URLs on the site), plain HTML/CSS with inline Simple Icons, no third-party requests; renders reviewed locally and live in light, dark and at 390 px; (2) `swift tools/badges.swift` regenerates the README block byte for byte and writes the site block, version from `build.sh`; (3) `./test.sh` 134/134 plus "Badges in step"; exits 1 with VERSION changed to 9.9.9; (4) rsync deploy, checksum dry run lists nothing, `/` and `style.css` answer 200, live page has 9 pills and v1.5.0 · commit 727a66d
+- Notes: restyled the same day at Steff's request into quiet outlined chips in the site's design language (commit 2ba6eea), redeployed, live matches `website/`, reviewed live in dark.
 
 ### B-015 Install Dayshade on the Mac Studio for human testing  `P2`
 - Added: 2026-12-21 · source: Steff
