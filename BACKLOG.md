@@ -1,22 +1,29 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 27
+next_id: 30
 last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
-- Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
-- Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
-- Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
-- Done when (sharpened 2026-12-21): in a Tart VM of macOS 15 (ghcr.io/cirruslabs/macos-sequoia-vanilla, TART_HOME on Small Beast SSD) with no Dayshade settings: (1) `Dayshade.dmg` from `releases/latest/download` with quarantine set passes `spctl` and `stapler validate`, (2) opening the app from /Applications shows only the standard first-open confirmation (screenshot), (3) wallpaper draws and the menu bar icon shows (screenshot), (4) a manual place is chosen and shown, (5) Settings opens on every pane (one screenshot each), (6) location prompt behaviour noted (VM has no real location); findings filed as items; the lead reviews the screenshots on Opus; VM deleted after.
-- Started: 2026-12-21
-- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
-
 ## Ready
+### B-027 Open each Settings pane at its top  `P2`
+- Added: 2026-12-21 · source: B-022 test on macOS 15
+- Done when: after scrolling any pane to the bottom, selecting another pane shows it from its first card; checked Colours->Logos, Logos->General, General->Colours on a real window capture; `./test.sh` passes.
+- Notes: `Sources/SettingsView.swift:64` shares one ScrollView across panes; `.id(pane)` or a scroll reset.
+
+### B-028 Spell the Colours pane the British way  `P3`
+- Added: 2026-12-21 · source: B-022 test on macOS 15
+- Done when: sidebar item and window title read "Colours"; `-settingsPane colors` still works; README pane names match; About and snapshots checked.
+- Notes: `SettingsPane.title` is `rawValue.capitalized`.
+
 ## Open
+### B-029 Pick the user's place on first launch instead of Brussels  `P3`
+- Added: 2026-12-21 · source: B-022 test on macOS 15
+- Done when: (not yet defined) needs Steff's choice: ask for location on first launch, derive a place from the time zone, or show a one-time note pointing to Time of day.
+- Notes: `Sources/Settings.swift:103-104` defaults to Brussels; automatic location untestable in a VM.
+- Checked: 2026-12-21
+
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
 - Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
@@ -36,6 +43,17 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
+- Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
+- Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
+- Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Done when (sharpened 2026-12-21): in a Tart VM of macOS 15 (ghcr.io/cirruslabs/macos-sequoia-vanilla, TART_HOME on Small Beast SSD) with no Dayshade settings: (1) `Dayshade.dmg` from `releases/latest/download` with quarantine set passes `spctl` and `stapler validate`, (2) opening the app from /Applications shows only the standard first-open confirmation (screenshot), (3) wallpaper draws and the menu bar icon shows (screenshot), (4) a manual place is chosen and shown, (5) Settings opens on every pane (one screenshot each), (6) location prompt behaviour noted (VM has no real location); findings filed as items; the lead reviews the screenshots on Opus; VM deleted after.
+- Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-sunny-robin · attempt: 1 · model: claude-opus-5-5
+- Done: 2026-12-21 · evidence: Tart VM macOS 15.7.7, clean: (1) quarantined DMG from `releases/latest/download` passes spctl "Notarized Developer ID" and stapler validate, app 1.7.0 (90); (2) lead saw on Opus the standard first-open dialog only ("Apple checked it…"; Gatekeeper re-enabled in the image first); (3) wallpaper with logo and sun icon in the menu bar; (4) manual place Ghent chosen and shown; automatic location reports Location Services off, as the VM has them off; (5) all five panes open, About 1.7.0; (6) findings filed as B-027, B-028, B-029; (7) clone deleted, base image kept on Small Beast SSD. Report and screenshots in session 261221-sharp-gem data/b-022 · commit none (test only)
+- Changelog: none, internal
+
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
 - Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
