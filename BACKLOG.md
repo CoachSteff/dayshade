@@ -1,12 +1,30 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 33
+next_id: 36
 last_groomed: 2026-12-15
 ---
 
 ## Doing
 ## Ready
+### B-033 Make the automatic update check opt-in, off by default  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) `WallSettings.checkForUpdates` defaults to false, for fresh installs and for saved settings without the key; a test covers both; (2) with it off, a launch sends no request to api.github.com (checked with `-simulatedLatestVersion` absent and the network seam in a test); "Check for Updates…" still works; (3) README's Settings and "Update check" sections say off by default; CHANGELOG notes the change; (4) `./test.sh` passes.
+- Notes: Dayshade never installs anything; "automatic updates" here is the daily check from B-020. Open question for the worker: saved settings that already hold `true` (the old default, never touched) stay on unless Steff says otherwise.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
+### B-034 Offer Dayshade through Homebrew  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) a public tap `CoachSteff/homebrew-tap` holds `Casks/dayshade.rb` pointing at the release's `Dayshade-<v>.dmg` with its sha256; (2) on a Mac without Dayshade, `brew install --cask coachsteff/tap/dayshade` installs a notarized app that opens (Gatekeeper on), and `brew upgrade --cask dayshade` moves it to a newer release; (3) `brew audit --cask --strict coachsteff/tap/dayshade` passes; (4) `./build.sh release` (or the release skill) bumps version and sha256 in the tap, so a release cannot ship without it; (5) README has an Install with Homebrew section.
+- Notes: own tap first; the official homebrew/cask has notability rules (stars, forks) a young self-submitted app may not meet. Creating the public tap repo is outward-facing: confirm with Steff when the item starts. Consider whether the in-app update notice should say `brew upgrade --cask dayshade` for brew installs.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
+### B-035 Update the website for opt-in update checks and Homebrew  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) the download section shows the `brew install --cask coachsteff/tap/dayshade` command beside the DMG download, with a copy button; (2) any text about update checks says they are off by default and opt-in; (3) `tools/deploy-website.sh` succeeds and `--check` confirms live equals `website/`, checked in light and dark.
+- Notes: after B-033 and B-034; the brew line must not go live before the tap works.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
 ## Open
 ### B-032 Let Reset All Settings start from the time-zone place too  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
