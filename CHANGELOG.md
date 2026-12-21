@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Added
+
+- Install and upgrade with Homebrew from the CoachSteff tap: `brew install --cask coachsteff/tap/dayshade`; `./build.sh release` keeps the tap's cask in step (B-034)
+
 ### Changed
 
 - The daily automatic update check is now opt-in and off by default; existing users are switched off once, and a choice to turn it on afterwards is kept (B-033)

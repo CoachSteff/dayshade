@@ -3,6 +3,8 @@
 #   ./build.sh install           also copy it to ~/Applications and launch it
 #   ./build.sh release           sign with Developer ID, notarize and staple; makes build/Dayshade-<version>.dmg and .zip
 #   ./build.sh release install   both
+# A release also records its version and DMG checksum in the Homebrew tap checkout (../homebrew-tap, or
+# DAYSHADE_TAP_DIR) and commits it there; it never pushes. See tools/update-tap.sh.
 # Release needs the Developer ID identity in the keychain and a notarytool profile (see README, "Release build").
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -19,6 +21,8 @@ SIGN_IDENTITY="${DAYSHADE_SIGN_IDENTITY:-Developer ID Application: CS Workx (BE)
 NOTARY_PROFILE="${DAYSHADE_NOTARY_PROFILE:-cs-workx-notary}"
 
 VERSION="1.8.0"
+# Fail before the slow signing and notarization when the tap checkout is not there.
+if [[ $RELEASE == 1 ]]; then tools/update-tap.sh --check; fi
 BUILD="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 APP="build/Dayshade.app"
 rm -rf "$APP"
@@ -91,6 +95,8 @@ if [[ $RELEASE == 1 ]]; then
   xcrun stapler staple "$DMG"
   xcrun stapler validate "$DMG"
   spctl --assess --type open --context context:primary-signature -vv "$DMG"
+  # Record the release in the Homebrew tap; a failure here fails the release.
+  tools/update-tap.sh "$VERSION" "$DMG"
   echo "Built, notarized and stapled $APP; release files $DMG and $ZIP"
 else
   codesign --force --sign - "$APP"

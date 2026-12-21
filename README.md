@@ -54,6 +54,18 @@ It runs as a small menu bar app. It sits at desktop level, so your desktop icons
 
 **[Download Dayshade for Mac](https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg)** (always the latest version, signed and notarized by Apple). Open `Dayshade.dmg`, drag Dayshade onto Applications and open it from there. The first time, macOS asks whether to open an app downloaded from the internet; click **Open**. Older versions are on the [releases page](https://github.com/CoachSteff/dayshade/releases).
 
+### Install with Homebrew
+
+```bash
+brew tap coachsteff/tap
+```
+
+```bash
+brew install --cask coachsteff/tap/dayshade
+```
+
+Later, `brew upgrade --cask dayshade` moves you to the newest release. It installs the same signed and notarized app as the download above, on macOS 15 or later with Apple silicon. `brew uninstall --cask --zap dayshade` also removes its settings and logos.
+
 ### Build it yourself
 
 ```bash
@@ -274,10 +286,13 @@ It needs two things in the keychain of the Mac that builds:
 
 `DAYSHADE_SIGN_IDENTITY` and `DAYSHADE_NOTARY_PROFILE` override both names. `Resources/Dayshade.entitlements` grants the hardened runtime access to Location Services; without it the location prompt never appears. To check a result: `spctl --assess --type execute -vv build/Dayshade.app` says `source=Notarized Developer ID`, and `xcrun stapler validate build/Dayshade.app` passes.
 
+`./build.sh release` also writes the new version and the DMG's sha256 into `Casks/dayshade.rb` of the Homebrew tap and commits it there (`tools/update-tap.sh`). The tap is the checkout of `CoachSteff/homebrew-tap` next to this repository (`../homebrew-tap`; `DAYSHADE_TAP_DIR` overrides it). The release fails early when that checkout is missing and fails at the end when the update fails; it never pushes.
+
 Publishing a release, after the release skill's tag:
 
 1. `gh release create vX.Y.Z` with three files: `Dayshade.dmg` (exactly this name: the website's and README's download link, `releases/latest/download/Dayshade.dmg`, depends on it), `Dayshade-X.Y.Z.dmg` and `Dayshade-X.Y.Z.zip`.
-2. `tools/deploy-website.sh` publishes `website/` and checks that the live site matches it, shows the new version and has the download link. `tools/deploy-website.sh --check` only checks.
+2. `git -C ../homebrew-tap push`, after the release is public: the cask points at the release's DMG, so the tap must not go live first.
+3. `tools/deploy-website.sh` publishes `website/` and checks that the live site matches it, shows the new version and has the download link. `tools/deploy-website.sh --check` only checks.
 
 Settings are stored in the user defaults domain `io.github.coachsteff.dayshade`. Logos you add are copied to `~/Library/Application Support/Dayshade/Logos`.
 
