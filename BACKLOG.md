@@ -27,13 +27,6 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 - Sprint: 261221-strong-cherry · worker: 261221-eager-deer · attempt: 1 · model: claude-opus-5-5 · branch b-031
 
-### B-032 Let Reset All Settings start from the time-zone place too  `P3`
-- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
-- Done when: after Settings › General › Reset All Settings, the place is `ZonePlace.forZone(TimeZone.current.identifier)` as on a fresh install, not always Brussels; a test covers it; `./test.sh` passes.
-- Notes: B-029 limited the time-zone place to fresh installs; Reset still uses `WallSettings()` (Brussels).
-- Checked: 2026-12-21
-- Sprint: 261221-strong-cherry · worker: 261221-high-leaf · attempt: 1 · model: claude-sonnet-5-5 · branch b-032
-
 ## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
@@ -73,6 +66,14 @@ last_groomed: 2026-12-15
 - Blocked: (4) waits on Steff publishing the tap (B-034) and the v1.9.0 release; then run `tools/deploy-website.sh`. Do not deploy before the tap is public.
 
 ## Done
+### B-032 Let Reset All Settings start from the time-zone place too  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
+- Done when: after Settings › General › Reset All Settings, the place is `ZonePlace.forZone(TimeZone.current.identifier)` as on a fresh install, not always Brussels; a test covers it; `./test.sh` passes.
+- Notes: B-029 limited the time-zone place to fresh installs; Reset still uses `WallSettings()` (Brussels).
+- Checked: 2026-12-21
+- Sprint: 261221-strong-cherry · worker: 261221-high-leaf · attempt: 1 · model: claude-sonnet-5-5 · branch b-032
+- Done: 2026-12-21 · evidence: Reset uses `WallSettings.fresh(zone: TimeZone.current.identifier)` (`Sources/SettingsView.swift:878`), the fresh-install path; tests in `Tests/ZonePlaceTests.swift` (current zone, New York, UTC gives Brussels); CHANGELOG Fixed line; merged b-032 (51398b6), `./test.sh` 505 passed. Not clicked live (one-line view change).
+
 ### B-038 Open Settings › About from "About Dayshade" instead of the standard About panel  `P3`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) the menu's "About Dayshade" opens the Settings window on the About pane and brings it to front, also when Settings was already open on another pane, and selects About in the sidebar; (2) `NSApp.orderFrontStandardAboutPanel` is no longer called (`grep -r orderFrontStandardAboutPanel Sources` empty); version, credits and copyright the standard panel showed are in the About pane; (3) a `screencapture -l` under the desktop lock shows the About pane after clicking the menu item, once from closed and once from Settings open on Colours; README menu list updated; `./test.sh` passes.

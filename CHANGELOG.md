@@ -6,10 +6,6 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
-### Fixed
-
-- *Reset All Settings* starts from the place of your Mac's time zone, as a fresh install does, instead of always Brussels (B-032)
-
 ### Added
 
 - Install and upgrade with Homebrew from the CoachSteff tap: `brew install --cask coachsteff/tap/dayshade`; `./build.sh release` keeps the tap's cask in step (B-034)
@@ -19,6 +15,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 - The daily automatic update check is now opt-in and off by default; existing users are switched off once, and a choice to turn it on afterwards is kept (B-033)
 - *About Dayshade* in the menu opens Settings on its About pane, also when Settings is already open on another pane, instead of the standard About panel (B-038)
+
+### Fixed
+
+- *Reset All Settings* starts from the place of your Mac's time zone, as a fresh install does, instead of always Brussels (B-032)
 
 ## [1.8.0] - 2026-12-21
 
