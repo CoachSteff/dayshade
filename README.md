@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <!-- badges:start -->
   <a href="https://github.com/CoachSteff/dayshade/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CoachSteff/dayshade?label=release"></a>
   <a href="LICENSE"><img alt="Code licence: AGPL-3.0-or-later" src="https://img.shields.io/badge/code-AGPL--3.0--or--later-blue"></a>
   <a href="LICENSE-DOCS"><img alt="Docs licence: CC BY-SA 4.0" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey"></a>
@@ -19,6 +20,7 @@
   <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white">
   <img alt="Swift and SwiftUI" src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white">
   <a href="CHANGELOG.md"><img alt="Keep a Changelog" src="https://img.shields.io/badge/changelog-keep%20a%20changelog-393939"></a>
+  <!-- badges:end -->
 </p>
 
 > **An educational example, not a project to contribute to.** Dayshade is published so you can read it, copy it and adapt it under its licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Please do not open issues or pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -241,6 +243,8 @@ You need: a build (`./build.sh`), Accessibility permission for the app that runs
 ## Building and changing it
 
 The code is plain Swift and SwiftUI with no packages, built by `swiftc` from `build.sh`. The version number lives in `build.sh`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together, and [CHANGELOG.md](CHANGELOG.md) for what changed.
+
+The badges at the top of this README and the pills on the website come from one list in `tools/badges.swift`; the release pill takes its version from `build.sh`. After changing either, run `swift tools/badges.swift`. `./test.sh` fails while they are out of step.
 
 `./test.sh` compiles the sources without `main.swift` together with `Tests/*.swift` and runs the checks; it exits non-zero when one fails. Each `Tests/<Area>Tests.swift` holds one function that calls `check`, listed in `Tests/main.swift`. Keep logic that can be tested out of the views and out of `main.swift`, so the tests reach it.
 

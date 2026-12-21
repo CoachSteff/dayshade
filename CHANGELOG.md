@@ -12,6 +12,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Changed
 
+- The website shows the same pills as the README (release, licences, brand, purpose, platform, changelog), kept in step by `tools/badges.swift` and checked by `./test.sh` (B-017).
 - The website shows its Settings pictures in light or dark to match your system, taken from version 1.5.0, and mentions moving logos with the keyboard (B-013).
 
 ## [1.5.0] - 2026-12-21
