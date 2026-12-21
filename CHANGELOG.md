@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Added
+
+- Settings › Feel can *Cycle through the day*: the wallpaper's colours loop through a whole day in 90 s, 10 min or 1 hour, slowing at dawn and dusk like the website; off by default, off fades back to the real time, and the system wallpaper still keeps the real time of day (B-041)
+
 ### Changed
 
 - The website's hero now shows Dayshade simply running: the wallpaper drifts slowly through a day in about 90 seconds, drawn in the browser from the app's own colour schemes, still with reduced motion, with a pause button; a short Hide Desktop Icons demo sits in "The moment everyone knows" (B-039, B-040)

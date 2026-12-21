@@ -7,7 +7,9 @@ final class WallState {
     var settings: WallSettings {
         didSet { settingsChanged(from: oldValue) }
     }
-    var userPaused = false
+    var userPaused = false {
+        didSet { if userPaused != oldValue { holdCycle(userPaused, at: Date()) } }
+    }
     var systemAsleep = false
     var previewStart: Date?
     var scrubHour: Double?           // set while scrubbing the time slider in Settings
@@ -41,6 +43,10 @@ final class WallState {
     private var phaseAnchorTime = Date()
     private var fromPalette: (Palette, Double)?
     private var paletteChanged = Date.distantPast
+    /// "Cycle through the day": progress through the cycled day at `cycleAnchor`, which is nil while paused.
+    private var cycleProgress = 0.0
+    private(set) var cycleAnchor: Date?
+    private var pace: (key: PaceKey, pace: DayPace)?
 
     init() {
         settings = WallSettings.load()
@@ -58,7 +64,11 @@ final class WallState {
             phaseAnchor += now.timeIntervalSince(phaseAnchorTime) * old.motion
             phaseAnchorTime = now
         }
-        if old.scheme != settings.scheme || old.latitude != settings.latitude || old.longitude != settings.longitude {
+        if old.dayCycle != settings.dayCycle || old.dayCycleSpeed != settings.dayCycleSpeed {
+            cycleSettingsChanged(from: old, at: now)
+        }
+        if old.scheme != settings.scheme || old.latitude != settings.latitude || old.longitude != settings.longitude
+            || (old.dayCycle && !settings.dayCycle) {
             fromPalette = basePalette(old, at: now)
             paletteChanged = now
         }
@@ -168,24 +178,94 @@ final class WallState {
         phaseAnchor + now.timeIntervalSince(phaseAnchorTime) * settings.motion
     }
 
-    /// The time the colours should reflect: real time, a scrubbed or pinned hour, or a sped-up preview day.
-    func clock(at now: Date) -> Date {
+    /// The time the colours should reflect: real time, a scrubbed or pinned hour, a sped-up preview day, or the
+    /// looping day of "Cycle through the day". `realTime` leaves the loop out: the system wallpaper still uses it,
+    /// so the lock screen and Mission Control show the real time of day (B-041).
+    func clock(at now: Date, realTime: Bool = false) -> Date {
+        clock(at: now, settings, realTime: realTime)
+    }
+
+    private func clock(at now: Date, _ s: WallSettings, realTime: Bool) -> Date {
         let midnight = Calendar.current.startOfDay(for: now)
         if let start = previewStart, now.timeIntervalSince(start) < 60 {
             let elapsed = now.timeIntervalSince(start)
             let offset = start.timeIntervalSince(midnight) + elapsed / 60 * 86400
             return midnight.addingTimeInterval(offset.truncatingRemainder(dividingBy: 86400))
         }
-        if let h = scrubHour ?? simulatedHour { return midnight.addingTimeInterval(h * 3600) }
-        return now
+        if let h = scrubHour { return midnight.addingTimeInterval(h * 3600) }
+        if s.dayCycle && !realTime {
+            let hour = dayPace(s, midnight).hour(at: cycleProgress(at: now, s))
+            return midnight.addingTimeInterval(hour * 3600)
+        }
+        return steadyClock(at: now)
+    }
+
+    /// The clock without preview, scrub or loop: real time, or the pinned `-simulatedHour`.
+    private func steadyClock(at now: Date) -> Date {
+        guard let h = simulatedHour else { return now }
+        return Calendar.current.startOfDay(for: now).addingTimeInterval(h * 3600)
     }
 
     func sun(at now: Date) -> SunPosition {
         sunPosition(at: clock(at: now), latitude: settings.latitude, longitude: settings.longitude)
     }
 
-    private func basePalette(_ s: WallSettings, at now: Date) -> (Palette, Double) {
-        let sun = sunPosition(at: clock(at: now), latitude: s.latitude, longitude: s.longitude)
+    // MARK: Cycle through the day
+
+    private func cycleProgress(at now: Date, _ s: WallSettings) -> Double {
+        cycleProgress + (cycleAnchor.map { now.timeIntervalSince($0) } ?? 0) / s.dayCycleSpeed.seconds
+    }
+
+    /// Turning the loop on starts it at the current hour, so nothing jumps; a new speed carries on from where the
+    /// loop is. Turning it off crossfades back to the real hour (see `settingsChanged`).
+    private func cycleSettingsChanged(from old: WallSettings, at now: Date) {
+        if settings.dayCycle && !old.dayCycle {
+            let midnight = Calendar.current.startOfDay(for: now)
+            let hour = steadyClock(at: now).timeIntervalSince(midnight) / 3600
+            cycleProgress = dayPace(settings, midnight).progress(at: hour)
+        } else if old.dayCycle {
+            cycleProgress = cycleProgress(at: now, old)
+        }
+        cycleAnchor = userPaused ? nil : now
+    }
+
+    /// Pause Animation holds the looping day where it is, as it holds the mesh; resuming carries on from there.
+    private func holdCycle(_ hold: Bool, at now: Date) {
+        if hold { cycleProgress = cycleProgress(at: now, settings); cycleAnchor = nil } else { cycleAnchor = now }
+    }
+
+    private struct PaceKey: Equatable {
+        var midnight: Date, latitude: Double, longitude: Double, schemes: [ColorSchemeItem]
+    }
+
+    /// The pace of today's cycled day, from how much the Day cycle colours move hour by hour; worked out once
+    /// per day, place and scheme edit.
+    private func dayPace(_ s: WallSettings, _ midnight: Date) -> DayPace {
+        let key = PaceKey(midnight: midnight, latitude: s.latitude, longitude: s.longitude, schemes: s.schemes)
+        if let pace, pace.key == key { return pace.pace }
+        let lookup = { (id: String) in
+            s.schemes.first { $0.id == id }?.palette ?? ColorSchemeItem.builtins.first { $0.id == id }!.palette
+        }
+        let colours = { (h: Double) in
+            paletteForSun(sunPosition(at: midnight.addingTimeInterval(h * 3600), latitude: s.latitude,
+                                      longitude: s.longitude), lookup)
+        }
+        let made = DayPace { h1, h2 in
+            let (a, na) = colours(h1), (b, nb) = colours(h2)
+            var d = abs(na - nb) * 0.3
+            for (x, y) in zip(a.colors, b.colors) {
+                d += ((x.L - y.L) * (x.L - y.L) + (x.a - y.a) * (x.a - y.a) + (x.b - y.b) * (x.b - y.b)).squareRoot()
+            }
+            return d
+        }
+        pace = (key, made)
+        return made
+    }
+
+    // MARK: Palette
+
+    private func basePalette(_ s: WallSettings, at now: Date, realTime: Bool = false) -> (Palette, Double) {
+        let sun = sunPosition(at: clock(at: now, s, realTime: realTime), latitude: s.latitude, longitude: s.longitude)
         let lookup = { (id: String) in
             s.schemes.first { $0.id == id }?.palette ?? ColorSchemeItem.builtins.first { $0.id == id }!.palette
         }
@@ -195,9 +275,9 @@ final class WallState {
     }
 
     /// The palette to draw now, crossfading for 1.5 s after the scheme changes.
-    func palette(at now: Date) -> (Palette, Double) {
-        let target = basePalette(settings, at: now)
-        guard let from = fromPalette else { return target }
+    func palette(at now: Date, realTime: Bool = false) -> (Palette, Double) {
+        let target = basePalette(settings, at: now, realTime: realTime)
+        guard let from = fromPalette, !realTime else { return target }
         let p = min(1, max(0, now.timeIntervalSince(paletteChanged) / 1.5))
         if p >= 1 { return target }
         let s = p * p * (3 - 2 * p)

@@ -96,6 +96,8 @@ struct WallSettings: Codable, Equatable {
     var scheme = "cycle"             // "cycle" or the id of one of `schemes`
     var schemes = ColorSchemeItem.builtins
     var motion = 1.0
+    var dayCycle = false             // "Cycle through the day" (B-041): the colours loop through a whole day
+    var dayCycleSpeed = DayCycleSpeed.quick
     var vibrance = 1.0
     var depth = 1.0
     var grain = 0.0

@@ -7,6 +7,8 @@ struct WallpaperView: View {
     var maxFPS: Double = 60
     var hideLogos = false
     var hideBars = false
+    /// Colours of the real time of day, leaving out "Cycle through the day"; for the system wallpaper still.
+    var realTime = false
 
     var body: some View {
         let paused = state.userPaused || state.systemAsleep || !window.visible
@@ -22,7 +24,7 @@ struct WallpaperView: View {
     private func frame(at now: Date) -> some View {
         let s = state.settings
         let t = state.phase(at: now)
-        let (palette, night) = state.palette(at: now)
+        let (palette, night) = state.palette(at: now, realTime: realTime)
         let dark = state.darkness(at: now)
 
         return GeometryReader { geo in

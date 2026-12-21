@@ -28,6 +28,7 @@ MainActor.assumeIsolated {
     zonePlaceTests()
     shortcutTests()
     vibrantSnapshotTests()
+    dayCycleTests()
 }
 
 print("\(passes) passed, \(failures) failed")
