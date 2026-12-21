@@ -1,7 +1,7 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 30
+next_id: 31
 last_groomed: 2026-12-15
 ---
 
@@ -16,19 +16,6 @@ last_groomed: 2026-12-15
 - Sharpened: 2026-12-21 by sprint 261221-broad-puma
 - Started: 2026-12-21
 - Sprint: 261221-broad-puma · worker: 261221-mild-horizon · attempt: 1 · model: claude-opus-5-5
-
-### B-028 Spell the Colours pane the British way  `P3`
-- Added: 2026-12-21 · source: B-022 test on macOS 15
-- Done when:
-  1. The sidebar item and the window title read "Colours"; `Pane.rawValue` stays `colors`, so nothing saved or scripted changes.
-  2. `-settingsPane colors` still opens that pane and `-settingsPane colours` does too; covered by a test in `Tests/`.
-  3. `grep -rnw -e Colors -e Color Sources README.md website docs` finds no user-facing English text left (code identifiers and the scheme file's `"colors"` key stay); README line about "the Colors pane" reads "Colours".
-  4. `-snapshotSettings` of the Colours pane and `-snapshotSidebar YES`, light and dark, show "Colours"; the lead reviews them on Opus.
-  5. `./build.sh` 0 warnings, `./test.sh` passes.
-- Notes: `Pane.title` is `rawValue.capitalized` (`Sources/SettingsView.swift:9`); pane read from defaults key `settingsPane` at line 37.
-- Sharpened: 2026-12-21 by sprint 261221-broad-puma
-- Started: 2026-12-21
-- Sprint: 261221-broad-puma · worker: 261221-calm-canyon · attempt: 1 · model: claude-opus-5-5
 
 ### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
@@ -46,6 +33,12 @@ last_groomed: 2026-12-15
 
 ## Ready
 ## Open
+### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-028 review
+- Done when: `-snapshotSettings x.png -settingsPane logos -snapshotSidebar YES` in light and in dark shows the selected row with its name and highlight like the real window (compared with a `screencapture -l`), not a black block; `./test.sh` passes.
+- Notes: B-012 fixed this; on main 11cbebe (macOS 27.0.1) the selected row is a solid black block again in both appearances, label gone (lead capture in session data `b-028/lead-main-sidebar-dark.png`). Unselected rows are fine.
+- Checked: 2026-12-21
+
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
 - Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
@@ -65,6 +58,19 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-028 Spell the Colours pane the British way  `P3`
+- Added: 2026-12-21 · source: B-022 test on macOS 15
+- Done when:
+  1. The sidebar item and the window title read "Colours"; `Pane.rawValue` stays `colors`, so nothing saved or scripted changes.
+  2. `-settingsPane colors` still opens that pane and `-settingsPane colours` does too; covered by a test in `Tests/`.
+  3. `grep -rnw -e Colors -e Color Sources README.md website docs` finds no user-facing English text left (code identifiers and the scheme file's `"colors"` key stay); README line about "the Colors pane" reads "Colours".
+  4. `-snapshotSettings` of the Colours pane and `-snapshotSidebar YES`, light and dark, show "Colours"; the lead reviews them on Opus.
+  5. `./build.sh` 0 warnings, `./test.sh` passes.
+- Notes: `Pane.title` is `rawValue.capitalized` (`Sources/SettingsView.swift:9`); pane read from defaults key `settingsPane` at line 37.
+- Sharpened: 2026-12-21 by sprint 261221-broad-puma
+- Started: 2026-12-21
+- Done: 2026-12-21 · evidence: (1) `Pane.title` gives "Colours" (`Sources/SettingsView.swift:9`), rawValue `colors`, test; (2) `Pane.parse` accepts `colours` (`:11-14`), `Tests/PaneTests.swift` 7 checks; lead snapshot with `-settingsPane colours` selects Colours; (3) grep leaves only `Color` type identifiers, README:179 "Colours pane"; (4) lead saw "Colours" in sidebar snapshots light and dark (selected-row black block is on main too, filed as B-030); (5) after merge `./build.sh` 0 warnings, `./test.sh` 206/206 · commit 4d26350, merge 11cbebe
+
 ### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
 - Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
 - Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.

@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Changed
+
+- The Colours pane is now spelled the British way in the Settings sidebar and window title; `-settingsPane colours` works too (B-028)
+
 ## [1.7.0] - 2026-12-21
 
 ### Added
