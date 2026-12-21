@@ -72,7 +72,7 @@ To start it with your Mac, open Settings › General and turn on **Open at login
 
 Click the sun-on-the-horizon icon in the menu bar for:
 
-- **About Dayshade**: version, author and licence
+- **About Dayshade**: opens Settings on its About pane: version, author, licence and links
 - **Update to x.y.z available…**: shown only when a newer release is out; opens its release page
 - **Check for Updates…**: asks GitHub now and tells you whether a newer release is out
 - today's sunrise and sunset, and where the sun is now
@@ -111,11 +111,11 @@ Open at login, menu bar icon, *Hide desktop icons* with a global keyboard shortc
 To change the shortcut, click it under *Presenting › Keyboard shortcut* and press the new combination; Esc keeps the old one, and ✕ removes it. A shortcut needs ⌘, ⌃ or ⌥, so it can't fire while you type. If another app or macOS already uses the combination, Settings says so and the old shortcut stays. The menu shows the current shortcut next to *Hide Desktop Icons*. Settings from before 1.9 keep what you had: the old shortcut switch on gives ⌃⌥⌘P, off gives none.
 
 **Updates**
-*Check for updates automatically* is on by default. See [Update check](#update-check) below for what it asks and why.
+*Check for updates automatically* is off by default; turn it on if you want the daily check. Existing users were switched off once when this changed. See [Update check](#update-check) below for what it asks and why.
 
 ### Update check
 
-Dayshade tells you when a newer release is out; it never downloads or installs anything. Once a day at most, while *Check for updates automatically* is on, and whenever you choose *Check for Updates…*, it sends one request: `GET https://api.github.com/repos/CoachSteff/dayshade/releases/latest`, with the header `User-Agent: Dayshade/<version>` because GitHub refuses API requests without one. Nothing else is sent: no cookies, no account, no settings. From the answer it reads only the release number (`tag_name`) and the release page (`html_url`). When the release is newer than the one you run, the menu shows *Update to x.y.z available…* and Settings › About shows the same line with a *View Release* button; both open the release page, where you download it yourself. When you are offline or GitHub answers with an error, nothing changes. The time of the last check is kept in the app's user defaults (`updateLastCheck`), so a restart does not ask again. Turn the option off and Dayshade only asks when you choose *Check for Updates…*.
+Dayshade tells you when a newer release is out; it never downloads or installs anything. The automatic check is opt-in and off by default, so a fresh install sends nothing on its own. Once a day at most, while *Check for updates automatically* is on, and whenever you choose *Check for Updates…*, it sends one request: `GET https://api.github.com/repos/CoachSteff/dayshade/releases/latest`, with the header `User-Agent: Dayshade/<version>` because GitHub refuses API requests without one. Nothing else is sent: no cookies, no account, no settings. From the answer it reads only the release number (`tag_name`) and the release page (`html_url`). When the release is newer than the one you run, the menu shows *Update to x.y.z available…* and Settings › About shows the same line with a *View Release* button; both open the release page, where you download it yourself. When you are offline or GitHub answers with an error, nothing changes. The time of the last check is kept in the app's user defaults (`updateLastCheck`), so a restart does not ask again. Leave the option off, as it is by default, and Dayshade only asks when you choose *Check for Updates…*.
 
 ### Colour scheme files
 

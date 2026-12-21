@@ -8,17 +8,16 @@ import Foundation
     check(info.name == "Dayshade", "name comes from the info dictionary")
     check(AboutInfo(info: [:]).version == "?", "missing version does not invent one")
 
-    let credits = AboutInfo.credits
     check(AboutInfo.signature == "Designed by CoachSteff", "signature wording")
     check(AboutInfo.copyright == "© 2026 Steff Vanhaverbeke", "copyright wording")
     check(AboutInfo.tagline.hasPrefix("A living wallpaper"), "tagline")
     check(AboutInfo.licence.contains("GNU Affero General Public License, version 3 or later"), "AGPL v3-or-later")
     check(AboutInfo.licence.contains("CC BY-SA 4.0"), "CC BY-SA 4.0")
     check(AboutInfo.logoExclusion == "The CoachSteff and The House of Coaching logos are not covered by these licences.", "logo exclusion")
-    for fact in [AboutInfo.tagline, AboutInfo.signature, AboutInfo.copyright, AboutInfo.licence, AboutInfo.logoExclusion,
-                 "dayshade.coachsteff.live", "github.com/CoachSteff/dayshade"] {
-        check(credits.contains(fact), "menu credits contain: \(fact)")
-    }
+    // What the standard About panel showed before B-038 (Info.plist copyright included) is in the About pane.
+    check(AboutInfo.copyright.contains("Steff Vanhaverbeke") && AboutInfo.licence.contains("GNU Affero"), "Info.plist copyright and licence")
+    check(AboutInfo.website.display == "dayshade.coachsteff.live" && AboutInfo.source.display == "github.com/CoachSteff/dayshade",
+          "website and source links the panel's credits listed")
 
     check(AboutInfo.designer.url.absoluteString == "https://coachsteff.live", "designer link")
     check(AboutInfo.website.url.absoluteString == "https://dayshade.coachsteff.live", "website link")

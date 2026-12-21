@@ -1,6 +1,6 @@
 import Foundation
 
-/// The facts the About panel (menu) and the About pane (Settings) both show, in one place.
+/// The facts the About pane in Settings shows, in one place; the menu's "About Dayshade" opens that pane.
 /// Version and build come from the bundle's info dictionary, which `build.sh` writes.
 struct AboutInfo {
     struct Link: Equatable {
@@ -40,21 +40,4 @@ struct AboutInfo {
                                   url: URL(string: "https://github.com/CoachSteff/dayshade/blob/main/LICENSE")!)
     static let docsLicence = Link(title: "Docs and images licence", display: "CC BY-SA 4.0",
                                   url: URL(string: "https://github.com/CoachSteff/dayshade/blob/main/LICENSE-DOCS")!)
-
-    /// The credits text of the menu's About panel, paragraph by paragraph.
-    static var credits: String {
-        """
-        \(tagline)
-
-        \(signature). \(copyright).
-
-        \(licence)
-
-        \(logoExclusion)
-
-        \(website.title): \(website.display)
-
-        \(source.title): \(source.display)
-        """
-    }
 }

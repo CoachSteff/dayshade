@@ -192,6 +192,9 @@
           <h3>Download</h3>
           <p><a class="button primary" href="https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg">Download for Mac</a></p>
           <p class="note">Always the latest version, as a disk image. Older versions and the changelog are on <a href="https://github.com/CoachSteff/dayshade/releases">GitHub</a>.</p>
+          <p class="step">Or with Homebrew</p>
+          <div class="code wrap-code"><pre><code>brew install --cask coachsteff/tap/dayshade</code></pre><button type="button" class="copy" aria-label="Copy the Homebrew install command">Copy</button></div>
+          <p class="note">Update checks are off by default. You can opt in under Settings › General, and Dayshade then asks GitHub once a day whether a newer version is out. It never downloads or installs anything by itself.</p>
         </div>
         <div>
           <h3>Then</h3>
@@ -216,9 +219,9 @@
         <div>
           <h3>In Terminal</h3>
           <p class="step">1. Download the code</p>
-          <div class="code"><pre><code>git clone https://github.com/CoachSteff/dayshade.git</code></pre><button type="button" class="copy">Copy</button></div>
+          <div class="code"><pre><code>git clone https://github.com/CoachSteff/dayshade.git</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></div>
           <p class="step">2. Build, install and start it</p>
-          <div class="code"><pre><code>cd dayshade &amp;&amp; ./build.sh install</code></pre><button type="button" class="copy">Copy</button></div>
+          <div class="code"><pre><code>cd dayshade &amp;&amp; ./build.sh install</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></div>
           <p class="note">It takes about a minute, with nothing else to download. Dayshade lands in your Applications folder and starts.</p>
         </div>
       </div>
@@ -252,11 +255,33 @@
 
   <!-- The only JavaScript on the page: the Copy buttons next to the install commands. -->
   <script>
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+        ok ? resolve() : reject();
+      });
+    }
     document.querySelectorAll('.copy').forEach(function (button) {
       button.addEventListener('click', function () {
         var text = button.parentElement.querySelector('code').textContent;
-        navigator.clipboard.writeText(text).then(function () {
+        copyText(text).then(function () {
           button.textContent = 'Copied';
+          button.setAttribute('role', 'status');
+          setTimeout(function () { button.textContent = 'Copy'; button.removeAttribute('role'); }, 1500);
+        }, function () {
+          button.textContent = 'Press ⌘C';
           setTimeout(function () { button.textContent = 'Copy'; }, 1500);
         });
       });

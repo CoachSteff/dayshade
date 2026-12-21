@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var statusItem: NSStatusItem!
     private var settingsWindow: NSWindow?
     private let previewWindow = WindowState(screen: NSScreen.screens.first)
+    private let settingsNavigator = SettingsNavigator(start: UserDefaults.standard.string(forKey: "settingsPane"))
     private var appearanceObservation: NSKeyValueObservation?
     private var syncTimer: Timer?
     private lazy var location = LocationService(state: state)
@@ -238,7 +239,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func openSettings() {
         if settingsWindow == nil {
             let host = NSHostingController(rootView: SettingsView(state: state, preview: previewWindow, location: location,
-                                                                  updates: updates, exportFrame: { [weak self] in self?.exportFrame() }))
+                                                                  updates: updates, navigator: settingsNavigator, exportFrame: { [weak self] in self?.exportFrame() }))
             let win = NSWindow(contentViewController: host)
             win.title = "Dayshade"
             win.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
@@ -304,14 +305,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     // MARK: Menu actions
 
+    /// Settings › About, not the standard About panel: it also brings an open window to front on About.
     @objc private func showAbout() {
-        let body = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize)
-        let para = NSMutableParagraphStyle()
-        para.alignment = .center
-        para.paragraphSpacing = 6
-        let credits = NSAttributedString(string: AboutInfo.credits, attributes: [.font: body, .foregroundColor: NSColor.secondaryLabelColor, .paragraphStyle: para])
-        NSApp.activate()
-        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationName: "Dayshade"])
+        settingsNavigator.show(.about)
+        openSettings()
     }
 
     /// The menu item: always asks, whatever the automatic setting, and says what it found.
