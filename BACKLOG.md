@@ -1,11 +1,19 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 17
+next_id: 18
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+### B-017 Show the README's badges as pills on the website, kept in step  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when:
+  1. The website hero shows the same pills as the README (release, code, docs, brand, purpose, contributions, macOS, Swift, changelog), with the same links, readable in light and dark, no third-party requests.
+  2. One list generates both: `swift tools/badges.swift` rewrites the README block and the website block; the release pill reads the version from `build.sh`.
+  3. `./test.sh` fails when either block differs from what the list generates.
+  4. Deployed: live files equal `website/` (rsync checksum dry run lists nothing) and `/` answers 200 with the pills.
+- Started: 2026-12-21 · session 261221-lean-bamboo
 
 ## Ready
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
@@ -15,25 +23,13 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: 261221-long-heron
 
 ## Open
-### B-016 Find out why the menu bar icon does not appear on macOS 27  `P2`
-- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-015
-- Done when: (not yet defined)
-- Notes: on the Mac Studio, macOS 27.0.1, both the notarized and the ad hoc build of 1.5.0 create no layer-25 status item window, while Magnet, Sip and BusyCal have theirs; `showMenuIcon` is at its default (true); MenuBarAgent reports 46 trailing items. Check System Settings › Menu Bar ("Allow in the Menu Bar") first, then whether `NSStatusItem` needs anything new on macOS 27.
-- Checked: 2026-12-21
-
-
 ## Blocked
+## Done
 ### B-015 Install Dayshade on the Mac Studio for human testing  `P2`
 - Added: 2026-12-21 · source: Steff
-- Done when: the current build (signed and notarized once B-014 is done) runs from `~/Applications/Dayshade.app` on Steff's Mac Studio, `codesign -dv` and `spctl --assess` on that copy match the build, the menu bar item appears, and the version in About matches `build.sh`; Steff confirms she can test it.
-- Notes: `./build.sh install` already copies the ad hoc build to `~/Applications` and launches it; do it after B-014 so Steff tests what users get.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
-- Started: 2026-12-21 · session 261221-lean-bamboo
-- Notes: installed 2026-12-21 with `./build.sh release install`: `~/Applications/Dayshade.app` is 1.5.0 (61), same CDHash as the build, `spctl` "Notarized Developer ID", `stapler validate` passes, wallpaper drawn on both displays. The menu bar item does not appear (no status item window), ad hoc build the same, so not caused by signing: see B-016.
-- Waiting on: Steff, do you see Dayshade's sun icon in the menu bar, and can you test the installed copy (Settings opens when you open Dayshade again from ~/Applications)?
+- Done: 2026-12-21 · evidence: `~/Applications/Dayshade.app` 1.5.0 (61), same CDHash as the release build, `spctl` "Notarized Developer ID", `stapler validate` passes; Steff confirmed the sun icon shows in the menu bar, the app works and the location prompt works · commit a86ea14
+- Changelog: none, internal
 
-
-## Done
 ### B-014 Ship Dayshade signed with Developer ID and notarized  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done: 2026-12-21 · evidence: (1) `./build.sh release` signs with "Developer ID Application: CS Workx (BE) (D285U6J897)", flags=0x10000(runtime), secure timestamp, location entitlement; `codesign --verify --deep --strict` passes; (2) notarytool submissions 790a5d23… and the install build both "Accepted", log has no issues; `stapler validate` passes; (3) `spctl` "accepted, source=Notarized Developer ID"; (4) quarantined copy of the zip opened through Launch Services shows only the standard "Apple checked it for malicious software and none was detected" confirmation, launches, and switching to "Use my location" brings up the location prompt with the app's text; (5) README "Release build", AGENTS.md pointer, plain `./build.sh` still ad hoc, `./test.sh` 134/134 · commit a86ea14
@@ -205,3 +201,6 @@ last_groomed: 2026-12-15
 - Released: v1.4.0
 
 ## Dropped
+### B-016 Find out why the menu bar icon does not appear on macOS 27  `P2`
+- Dropped: 2026-12-21 · why: Steff sees the icon; the agent's window-list check was wrong, not the app.
+
