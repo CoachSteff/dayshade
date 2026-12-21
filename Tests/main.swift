@@ -27,6 +27,7 @@ MainActor.assumeIsolated {
     paneTests()
     zonePlaceTests()
     shortcutTests()
+    vibrantSnapshotTests()
 }
 
 print("\(passes) passed, \(failures) failed")
