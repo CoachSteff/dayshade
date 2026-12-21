@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 import CoreLocation
 
 enum Pane: String, CaseIterable, Identifiable {
-    case colors, logos, bars, general
+    case colors, logos, bars, general, about
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
     var symbol: String {
@@ -13,6 +13,7 @@ enum Pane: String, CaseIterable, Identifiable {
         case .logos: "seal.fill"
         case .bars: "rectangle.split.1x2.fill"
         case .general: "gearshape.fill"
+        case .about: "info.circle.fill"
         }
     }
     var tint: Color {
@@ -21,6 +22,7 @@ enum Pane: String, CaseIterable, Identifiable {
         case .logos: Color(hex: "1894E9")
         case .bars: Color(hex: "00B3A6")
         case .general: .gray
+        case .about: Color(hex: "F2A33A")
         }
     }
 }
@@ -52,10 +54,12 @@ struct SettingsView: View {
         } detail: {
             VStack(spacing: 0) {
                 // Pinned above the scrolling cards, so it stays in view while you edit further down.
-                PreviewCard(state: state, preview: preview)
-                    .frame(height: 210)
-                    .padding(.horizontal, 24).padding(.vertical, 16)
-                Divider()
+                if pane != .about {
+                    PreviewCard(state: state, preview: preview)
+                        .frame(height: 210)
+                        .padding(.horizontal, 24).padding(.vertical, 16)
+                    Divider()
+                }
                 ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     switch pane {
@@ -63,6 +67,7 @@ struct SettingsView: View {
                     case .logos: LogosPane(state: state, preview: preview)
                     case .bars: BarsPane(state: state, preview: preview)
                     case .general: GeneralPane(state: state, exportFrame: exportFrame)
+                    case .about: AboutPane(info: .current)
                     }
                 }
                 .padding(24)
@@ -805,5 +810,50 @@ struct GeneralPane: View {
             loginError = "\(error.localizedDescription) Move Dayshade to your Applications folder and try again."
         }
         loginEnabled = SMAppService.mainApp.status == .enabled
+    }
+}
+
+struct AboutPane: View {
+    let info: AboutInfo
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable().frame(width: 96, height: 96)
+            Text(info.name).font(.title.weight(.semibold))
+            Text(info.versionLine).font(.callout).foregroundStyle(.secondary).monospacedDigit()
+            Text(AboutInfo.tagline)
+                .multilineTextAlignment(.center).padding(.top, 6)
+        }
+        .frame(maxWidth: .infinity)
+
+        Card {
+            HStack(spacing: 4) {
+                Text(AboutInfo.signaturePrefix)
+                Link(AboutInfo.designer.title, destination: AboutInfo.designer.url)
+            }
+            .font(.headline)
+            Text(AboutInfo.copyright).foregroundStyle(.secondary)
+        }
+
+        Card(title: "Licences") {
+            Text(AboutInfo.licence).font(.callout)
+            HStack(spacing: 16) {
+                Link("Code: \(AboutInfo.codeLicence.display)", destination: AboutInfo.codeLicence.url)
+                Link("Docs and images: \(AboutInfo.docsLicence.display)", destination: AboutInfo.docsLicence.url)
+            }
+            .font(.callout)
+            Text(AboutInfo.logoExclusion).font(.callout).foregroundStyle(.secondary)
+        }
+
+        Card(title: "Links") {
+            ForEach([AboutInfo.website, AboutInfo.source], id: \.url) { link in
+                HStack {
+                    Text(link.title)
+                    Spacer()
+                    Link(link.display, destination: link.url)
+                }
+            }
+        }
     }
 }

@@ -130,8 +130,8 @@ Add `--dark` for dark mode. It uses your saved settings. `--size` takes `WIDTHxH
 | `-simulatedHour 19.5` | Pins the clock to that hour |
 | `-forceAppearance dark` | Ignores the system appearance |
 | `-presenting YES` | Starts with the desktop icons hidden |
-| `-openSettings YES -settingsPane colors` | Opens Settings at launch, on that pane (`colors`, `logos`, `bars` or `general`) |
-| `-snapshotSettings out.png -settingsPane logos` | Saves a picture of a Settings pane and quits |
+| `-openSettings YES -settingsPane colors` | Opens Settings at launch, on that pane (`colors`, `logos`, `bars`, `general` or `about`) |
+| `-snapshotSettings out.png -settingsPane logos` | Saves a picture of a Settings pane (`colors`, `logos`, `bars`, `general`, `about`) and quits; it follows `-forceAppearance`, and `-snapshotSidebar YES` saves the sidebar instead |
 
 ### Checking the running app without a mouse
 
