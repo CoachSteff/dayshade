@@ -8,7 +8,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Added
 
-- Settings › General records your own keyboard shortcut for *Hide desktop icons* (⌃⌥⌘P by default), or none; a combination another app holds is refused with a message (B-036)
+- Settings › General records your own keyboard shortcut for *Hide desktop icons* (⌃⌥⌘P by default, now on after an update too), or none; a combination another app holds is refused with a message (B-036)
 
 ### Changed
 

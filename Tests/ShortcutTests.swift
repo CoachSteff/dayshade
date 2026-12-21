@@ -49,12 +49,12 @@ import Carbon.HIToolbox
           "invalid is refused")
     check(Shortcut.Problem.inUse.message(for: "⌃⌥⌘P").contains("⌃⌥⌘P"), "the message names the shortcut")
 
-    // Loading: before this version ⌃⌥⌘P was an on/off switch.
+    // Loading: before this version ⌃⌥⌘P was an on/off switch; every older blob loads as ⌃⌥⌘P.
     func load(_ json: String) -> Shortcut { WallSettings.decoded(from: Data(json.utf8)).presentingKey }
     check(WallSettings().presentingKey == p, "a fresh install has ⌃⌥⌘P")
-    check(load(#"{"presentingShortcut": true}"#) == p, "old settings with the shortcut on load as ⌃⌥⌘P")
-    check(load(#"{"presentingShortcut": false}"#) == .unset, "old settings with the shortcut off load without one")
-    check(load(#"{"place": "Gent"}"#) == .unset, "settings older than the switch load without one")
+    check(load(#"{"presentingShortcut": true}"#) == p, "old settings with the switch on load as ⌃⌥⌘P")
+    check(load(#"{"presentingShortcut": false}"#) == p, "old settings with the switch off load as ⌃⌥⌘P")
+    check(load(#"{"place": "Gent"}"#) == p, "settings older than the switch load as ⌃⌥⌘P")
     var saved = WallSettings(); saved.presentingKey = .unset
     check(WallSettings.decoded(from: try? JSONEncoder().encode(saved)).presentingKey == .unset, "a cleared shortcut stays cleared")
     saved.presentingKey = a
