@@ -1,11 +1,16 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 40
+next_id: 41
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+### B-040 Make the website hero only the running app: slow, subtle gradient drift  `P1`
+- Added: 2026-12-21 · source: Steff, rejecting the live B-039 hero (20:55, via coordinator): "It's too much… I just wanted to see the animated screen, as if DayShade were running, slowly and subtly shifting gradients. Now we get an animation explaining stuff. That was not my intention. You might use that a bit further down, but for the top image, just show a simulation of the app running."
+- Done when: (1) the hero shows only the simulated desktop: canvas wallpaper from the Palette.swift schemes, the logo and the static menu bar; no menu dropping, no desktop icons, no Settings window, no scene changes, cuts or captions; (2) the wallpaper drifts slowly and continuously through the day cycle, a full day in at least 60 s, with no visible step between frames (largest frame-to-frame brightness change measured on a recording well below what reads as a cut); the menu bar clock follows the simulated time or stays static, never jumps visibly; (3) reduced motion static, pause control, light and dark, pause off screen and when the tab is hidden, CLS 0, no external request, all kept; (4) the B-039 walkthrough (menu, icons fading, Settings) moves into a lower section only where it fits naturally (first candidate: "The moment everyone knows", which is about desktop clutter in meetings), plays only when scrolled into view, with the same reduced-motion and pause rules; if it does not fit, it is removed and the review says so; (5) `./test.sh` passes; deployed with `tools/deploy-website.sh` under Steff's 20:24 grant and checked live in Chromium and WebKit, light and dark, with hero frames spaced over time.
+- Sprint: 261221-strong-cherry · worker: 261221-amber-cypress · attempt: 1 · model: claude-opus-5-5 · branch b-040
+
 ## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
