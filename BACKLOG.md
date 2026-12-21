@@ -6,6 +6,11 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
+### B-021 Replace the website hero's placeholder with a clean desktop mock-up  `P2`
+- Added: 2026-12-21 · source: readiness review; placeholder comment in `website/index.html`
+- Done when: the hero shows a Dayshade render under a minimal macOS menu bar drawn in HTML (Apple logo and Finder menus left; Dayshade's sun icon, Wi-Fi, battery, Control Centre and the time right; no Dock), scaled with the picture, in light (midday) and dark (night); the placeholder comment is gone; renders reviewed at 1280 px and 390 px in both schemes; deployed, live equals `website/`.
+- Notes: Steff, 2026-12-21: use a mock-up rather than her real screenshot, with fewer menu icons and no Dock.
+- Started: 2026-12-21 · session 261221-lean-bamboo
 
 ## Ready
 ### B-018 Release 1.6.0 with the notarized app as a download  `P1`
@@ -58,12 +63,6 @@ last_groomed: 2026-12-15
 
 ## Open
 ## Blocked
-### B-021 Replace the website's hero render with a real desktop screenshot  `P2`
-- Added: 2026-12-21 · source: readiness review; placeholder comment in `website/index.html`
-- Done when: `website/img/hero-desktop.jpg`, 2400 px wide, shows Dayshade behind a few windows with the sun icon in the menu bar, replaces the `<picture>` in the hero, and is deployed.
-- Waiting on: Steff, a screenshot of your desktop with Dayshade running and a few windows you are happy to show.
-- Checked: 2026-12-21
-
 ## Done
 ### B-017 Show the README's badges as pills on the website, kept in step  `P2`
 - Added: 2026-12-21 · source: Steff
