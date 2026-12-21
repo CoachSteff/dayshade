@@ -6,13 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-037 Add recordable shortcuts for more actions  `P3`
-- Added: 2026-12-21 · source: Steff
-- Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
-- Notes: builds on B-036's recorder and `HotKey`; one Carbon hot key id per action.
-- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
-- Sprint: 261221-strong-cherry · worker: 261221-jade-flint · attempt: 1 · model: claude-opus-5-5 · branch b-037
-
 ### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-028 review
 - Done when: `-snapshotSettings x.png -settingsPane logos -snapshotSidebar YES` in light and in dark shows the selected row with its name and highlight like the real window (compared with a `screencapture -l`), not a black block; `./test.sh` passes.
@@ -59,6 +52,14 @@ last_groomed: 2026-12-15
 - Blocked: (4) waits on Steff publishing the tap (B-034) and the v1.9.0 release; then run `tools/deploy-website.sh`. Do not deploy before the tap is public.
 
 ## Done
+### B-037 Add recordable shortcuts for more actions  `P3`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
+- Notes: builds on B-036's recorder and `HotKey`; one Carbon hot key id per action.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-jade-flint · attempt: 1 · model: claude-opus-5-5 · branch b-037
+- Done: 2026-12-21 · evidence: (1) "Keyboard shortcuts" card with four recorders (`Sources/SettingsView.swift:844`), new ones unset by default and for older blobs (tests `Tests/ShortcutTests.swift:66`); lead viewed empty/all/duplicate snapshots light and dark in sprint session data `b-037/`; (2) lead, live on main build under the desktop lock with ⌃⌥⌘J/L/U seeded: menu showed J and U with ctrl-opt-cmd on Pause Animation and Settings…, L on the new Next Colour Scheme item; system-wide ⌃⌥⌘J ticked and unticked Pause Animation, ⌃⌥⌘L moved the scheme from Night to Day Cycle (wrap), ⌃⌥⌘U opened the Settings window; settings restored equal; one Carbon id per action (`Sources/Shortcut.swift:164`); (3) duplicate refused with a message naming the holder (`Sources/WallState.swift:73`, test `ShortcutTests.swift:125`, visible in `general-dup-*.png`); (4) README, ARCHITECTURE, CHANGELOG; merged b-037 (828162b), `./test.sh` 541 passed.
+
 ### B-031 Show the pane name as the Settings window title from the first moment  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
 - Done when: launched with `-openSettings YES -settingsPane colors`, the real window's title reads "Colours" before any pane switch (a `screencapture -l` under the desktop lock), as it already does after a switch; `./test.sh` passes.
