@@ -6,25 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-020 Tell the user in the app when a newer version is out  `P2`
-- Added: 2026-12-21 · source: Steff (decision: update notice in the app)
-- Done when:
-  1. At most once a day, and on "Check for Updates…" in the menu, the app asks the GitHub API for the latest release; nothing else is sent, and failures stay silent.
-  2. When the latest version is newer (semantic comparison, tested in `Tests/`), the menu shows "Update to x.y.z available…" and Settings › About shows the same with a button that opens the release page; no automatic install.
-  3. Settings › General has "Check for updates automatically", on by default; README says what is requested and why.
-  4. `./test.sh` passes; checked by running a build whose version is lower than the latest release.
-- Done when (sharpened 2026-12-21, sprint 261221-sharp-gem):
-  1. Version parsing, comparison (tags `v1.6.0`, `1.6`, `1.6.0-beta.1` lower than `1.6.0`, malformed gives no notice) and the once-a-day decision live in a type outside the views; `Tests/UpdateCheckTests.swift` covers them; the network sits behind a seam like `LocationBackend`.
-  2. One GET to `https://api.github.com/repos/CoachSteff/dayshade/releases/latest` with a `User-Agent: Dayshade/<version>` header and a timeout; no other data sent; failure, non-200 and bad JSON change nothing visible; the last-check time is stored in user defaults.
-  3. Menu: "Check for Updates…" item; when newer, an "Update to x.y.z available…" item opening the release page (`html_url`). About pane shows the same line with a button. No download or install.
-  4. General pane toggle "Check for updates automatically", default on, stored in `WallSettings` (older saved settings load with it on); off stops the daily check, the menu item still works.
-  5. Launch arguments `-simulatedAppVersion 1.5.0` and `-simulatedLatestVersion 9.9.9` (no network) exist for checks, listed in the README table; README says what is requested and why.
-  6. `-snapshotSettings` of About (with an update shown) and General in light and dark, and a `screencapture -l` of the open menu under the desktop lock; the lead reviews them on Opus. One real run with `-simulatedAppVersion 1.5.0` against the live API shows "Update to 1.6.0 available…".
-  7. `./build.sh` 0 warnings, `./test.sh` passes.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
-- Started: 2026-12-21
-- Sprint: 261221-sharp-gem · worker: 261221-fleet-slate · attempt: 1 · model: claude-opus-5-5
-
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
 - Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
@@ -54,6 +35,27 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-020 Tell the user in the app when a newer version is out  `P2`
+- Added: 2026-12-21 · source: Steff (decision: update notice in the app)
+- Done when:
+  1. At most once a day, and on "Check for Updates…" in the menu, the app asks the GitHub API for the latest release; nothing else is sent, and failures stay silent.
+  2. When the latest version is newer (semantic comparison, tested in `Tests/`), the menu shows "Update to x.y.z available…" and Settings › About shows the same with a button that opens the release page; no automatic install.
+  3. Settings › General has "Check for updates automatically", on by default; README says what is requested and why.
+  4. `./test.sh` passes; checked by running a build whose version is lower than the latest release.
+- Done when (sharpened 2026-12-21, sprint 261221-sharp-gem):
+  1. Version parsing, comparison (tags `v1.6.0`, `1.6`, `1.6.0-beta.1` lower than `1.6.0`, malformed gives no notice) and the once-a-day decision live in a type outside the views; `Tests/UpdateCheckTests.swift` covers them; the network sits behind a seam like `LocationBackend`.
+  2. One GET to `https://api.github.com/repos/CoachSteff/dayshade/releases/latest` with a `User-Agent: Dayshade/<version>` header and a timeout; no other data sent; failure, non-200 and bad JSON change nothing visible; the last-check time is stored in user defaults.
+  3. Menu: "Check for Updates…" item; when newer, an "Update to x.y.z available…" item opening the release page (`html_url`). About pane shows the same line with a button. No download or install.
+  4. General pane toggle "Check for updates automatically", default on, stored in `WallSettings` (older saved settings load with it on); off stops the daily check, the menu item still works.
+  5. Launch arguments `-simulatedAppVersion 1.5.0` and `-simulatedLatestVersion 9.9.9` (no network) exist for checks, listed in the README table; README says what is requested and why.
+  6. `-snapshotSettings` of About (with an update shown) and General in light and dark, and a `screencapture -l` of the open menu under the desktop lock; the lead reviews them on Opus. One real run with `-simulatedAppVersion 1.5.0` against the live API shows "Update to 1.6.0 available…".
+  7. `./build.sh` 0 warnings, `./test.sh` passes.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-fleet-slate · attempt: 1 · model: claude-opus-5-5
+- Done: 2026-12-21 · evidence: (1) `Sources/UpdateCheck.swift` (AppVersion, UpdateCheck.isDue, UpdateBackend seam), `Tests/UpdateCheckTests.swift`; (2) one GET with User-Agent and 15 s timeout, ephemeral session, failures give no notice (read in the diff); (3) lead saw the live-API menu capture with "Update to 1.6.0 available…" (run as 1.5.0) and the About card with View Release on Opus; (4) General "Check for updates automatically" on, `WallSettings.checkForUpdates` default true, old settings load with it on (tests); (5) README "Update check" section and the two launch arguments; (6) About light/dark with and without update, General light/dark, menu captures under the desktop lock, defaults restored; (7) after merge `./build.sh` 0 warnings, `./test.sh` 199/199 · commit f3990fb, merge on main
+- Notes: a manual "Check for Updates…" reports "Could not check" in an alert; only the automatic check is silent on failure (accepted by the lead).
+
 ### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when:
