@@ -798,7 +798,7 @@ struct GeneralPane: View {
 
         Card(title: "Updates") {
             Toggle("Check for updates automatically", isOn: $state.settings.checkForUpdates)
-            Text("Once a day, Dayshade asks GitHub for the number of the latest release and tells you when a newer one is out. It sends nothing else and installs nothing. Check for Updates… in the menu works either way.")
+            Text("Off until you turn it on. Once a day, Dayshade asks GitHub for the number of the latest release and tells you when a newer one is out. It sends nothing else and installs nothing. Check for Updates… in the menu works either way, switched on or not.")
                 .font(.callout).foregroundStyle(.secondary)
         }
 
