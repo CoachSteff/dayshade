@@ -8,7 +8,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Changed
 
-- The website's hero now simulates Dayshade in a quiet 22-second loop drawn in the browser from the app's own colour schemes: the wallpaper shading through a day, the menu bar menu hiding the desktop icons, and the Settings window; still with reduced motion, with a pause button (B-039)
+- The website's hero now shows Dayshade simply running: the wallpaper drifts slowly through a day in about 90 seconds, drawn in the browser from the app's own colour schemes, still with reduced motion, with a pause button; a short Hide Desktop Icons demo sits in "The moment everyone knows" (B-039, B-040)
 
 ## [1.9.0] - 2026-12-21
 
