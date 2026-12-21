@@ -6,14 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-017 Show the README's badges as pills on the website, kept in step  `P2`
-- Added: 2026-12-21 · source: Steff
-- Done when:
-  1. The website hero shows the same pills as the README (release, code, docs, brand, purpose, contributions, macOS, Swift, changelog), with the same links, readable in light and dark, no third-party requests.
-  2. One list generates both: `swift tools/badges.swift` rewrites the README block and the website block; the release pill reads the version from `build.sh`.
-  3. `./test.sh` fails when either block differs from what the list generates.
-  4. Deployed: live files equal `website/` (rsync checksum dry run lists nothing) and `/` answers 200 with the pills.
-- Started: 2026-12-21 · session 261221-lean-bamboo
 
 ## Ready
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
@@ -25,6 +17,10 @@ last_groomed: 2026-12-15
 ## Open
 ## Blocked
 ## Done
+### B-017 Show the README's badges as pills on the website, kept in step  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done: 2026-12-21 · evidence: (1) nine pills under the hero buttons with the README's links (GitHub URLs on the site), plain HTML/CSS with inline Simple Icons, no third-party requests; renders reviewed locally and live in light, dark and at 390 px; (2) `swift tools/badges.swift` regenerates the README block byte for byte and writes the site block, version from `build.sh`; (3) `./test.sh` 134/134 plus "Badges in step"; exits 1 with VERSION changed to 9.9.9; (4) rsync deploy, checksum dry run lists nothing, `/` and `style.css` answer 200, live page has 9 pills and v1.5.0 · commit 727a66d
+
 ### B-015 Install Dayshade on the Mac Studio for human testing  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done: 2026-12-21 · evidence: `~/Applications/Dayshade.app` 1.5.0 (61), same CDHash as the release build, `spctl` "Notarized Developer ID", `stapler validate` passes; Steff confirmed the sun icon shows in the menu bar, the app works and the location prompt works · commit a86ea14
