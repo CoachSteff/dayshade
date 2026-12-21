@@ -42,6 +42,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
 - Started: 2026-12-21
 - Sprint: 261221-sharp-gem · worker: 261221-focal-orbit · attempt: 1 · model: claude-sonnet-5-5
+- Review: 2026-12-21 lead checked (1)-(5): footer `.designed-by` last, svg path equal to the snippet; mark file byte-equal to designed-by-coachsteff; sentence and pill link; renders over http at 1280 light/dark and 390 show mark and wordmark in ink; no remote src/url(); `./test.sh` 134/134 after merge. (6) deploy waits on Steff's grant.
 
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
