@@ -6,13 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-
-
-
-
-
-
-## Ready
 ### B-014 Ship Dayshade signed with Developer ID and notarized  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when:
@@ -23,7 +16,15 @@ last_groomed: 2026-12-15
   5. The release steps are documented (README or CONTRIBUTING) and the default `./build.sh` stays ad hoc for local work.
 - Notes: today `build.sh:49` signs ad hoc (`--sign -`). The Developer ID identity is in this Mac's keychain; no `notarytool` keychain profile exists yet (checked 2026-12-21), so storing one needs an app-specific password or API key from Steff. Submitting to Apple is outward-facing: Blocked with Steff's question when started.
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Started: 2026-12-21 · session 261221-lean-bamboo
 
+
+
+
+
+
+
+## Ready
 ### B-015 Install Dayshade on the Mac Studio for human testing  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: the current build (signed and notarized once B-014 is done) runs from `~/Applications/Dayshade.app` on Steff's Mac Studio, `codesign -dv` and `spctl --assess` on that copy match the build, the menu bar item appears, and the version in About matches `build.sh`; Steff confirms she can test it.
