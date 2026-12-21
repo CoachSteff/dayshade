@@ -63,11 +63,13 @@ last_groomed: 2026-12-15
 - Added: 2026-12-21 · source: readiness review; Steff chose a mock-up over her real screenshot
 - Done: 2026-12-21 · evidence: HTML menu bar over the render (Apple logo, Finder menus; Dayshade sun, Wi-Fi, battery, Control Centre, time; no Dock), 12:30 light and 21:30 dark, scales via container units, menus fold at narrow widths; reviewed at 1280 px light and dark and 390 px, and live in light; placeholder comment gone (0 on the live page); rsync checksum dry run lists nothing, `/` 200 · commit 026b107
 
+- Released: v1.6.0
 ### B-017 Show the README's badges as pills on the website, kept in step  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done: 2026-12-21 · evidence: (1) nine pills under the hero buttons with the README's links (GitHub URLs on the site), plain HTML/CSS with inline Simple Icons, no third-party requests; renders reviewed locally and live in light, dark and at 390 px; (2) `swift tools/badges.swift` regenerates the README block byte for byte and writes the site block, version from `build.sh`; (3) `./test.sh` 134/134 plus "Badges in step"; exits 1 with VERSION changed to 9.9.9; (4) rsync deploy, checksum dry run lists nothing, `/` and `style.css` answer 200, live page has 9 pills and v1.5.0 · commit 727a66d
 - Notes: restyled the same day at Steff's request into quiet outlined chips in the site's design language (commit 2ba6eea), redeployed, live matches `website/`, reviewed live in dark.
 
+- Released: v1.6.0
 ### B-015 Install Dayshade on the Mac Studio for human testing  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done: 2026-12-21 · evidence: `~/Applications/Dayshade.app` 1.5.0 (61), same CDHash as the release build, `spctl` "Notarized Developer ID", `stapler validate` passes; Steff confirmed the sun icon shows in the menu bar, the app works and the location prompt works · commit a86ea14
@@ -78,6 +80,7 @@ last_groomed: 2026-12-15
 - Done: 2026-12-21 · evidence: (1) `./build.sh release` signs with "Developer ID Application: CS Workx (BE) (D285U6J897)", flags=0x10000(runtime), secure timestamp, location entitlement; `codesign --verify --deep --strict` passes; (2) notarytool submissions 790a5d23… and the install build both "Accepted", log has no issues; `stapler validate` passes; (3) `spctl` "accepted, source=Notarized Developer ID"; (4) quarantined copy of the zip opened through Launch Services shows only the standard "Apple checked it for malicious software and none was detected" confirmation, launches, and switching to "Use my location" brings up the location prompt with the app's text; (5) README "Release build", AGENTS.md pointer, plain `./build.sh` still ad hoc, `./test.sh` 134/134 · commit a86ea14
 - Notes: notary credentials are the keychain profile `cs-workx-notary`, made from the App Store Connect API key superslide already uses. Attaching the zip to a GitHub release is the release skill's step.
 
+- Released: v1.6.0
 ### B-013 Bring the website up to date with v1.5.0 and fully light/dark  `P2`
 - Added: 2026-12-21 · source: Steff, session 261221-long-heron
 - Done when:
@@ -87,6 +90,7 @@ last_groomed: 2026-12-15
   4. The live files at dayshade.coachsteff.live equal `website/` (rsync checksum dry run lists nothing) and the page answers 200.
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) four WebP pictures from the 1.5.0 build at 2x (`-snapshotScale 2`), in `<picture>` with `prefers-color-scheme`; (2) feature card and Logos caption mention keyboard and VoiceOver placement; (3) lead reviewed Playwright renders with colour scheme light and dark, locally and live: header, hero, cards, Settings pictures, install and footer all follow the scheme; (4) deployed with rsync; checksum dry run lists nothing, `/` and the four pictures answer 200, the old pictures 404 · commit 70a51f5
+- Released: v1.6.0
 ### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-20 · source: Steff, session 261220-windy-puma
 - Done when (original):

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds "Dayshade.app" into ./build, signed ad hoc for local work.
 #   ./build.sh install           also copy it to ~/Applications and launch it
-#   ./build.sh release           sign with Developer ID, notarize, staple, and zip it as build/Dayshade-<version>.zip
+#   ./build.sh release           sign with Developer ID, notarize and staple; makes build/Dayshade-<version>.dmg and .zip
 #   ./build.sh release install   both
 # Release needs the Developer ID identity in the keychain and a notarytool profile (see README, "Release build").
 set -euo pipefail
@@ -18,7 +18,7 @@ done
 SIGN_IDENTITY="${DAYSHADE_SIGN_IDENTITY:-Developer ID Application: CS Workx (BE) (D285U6J897)}"
 NOTARY_PROFILE="${DAYSHADE_NOTARY_PROFILE:-cs-workx-notary}"
 
-VERSION="1.5.0"
+VERSION="1.6.0"
 BUILD="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 APP="build/Dayshade.app"
 rm -rf "$APP"
@@ -76,7 +76,22 @@ if [[ $RELEASE == 1 ]]; then
   rm -f "$ZIP"
   ditto -c -k --keepParent "$APP" "$ZIP"
   spctl --assess --type execute -vv "$APP"
-  echo "Built, notarized and stapled $APP; release archive $ZIP"
+
+  # The download most people get: a disk image with Dayshade and a shortcut to Applications to drag it onto.
+  DMG="build/Dayshade-$VERSION.dmg"
+  STAGE=build/dmg
+  rm -rf "$STAGE" "$DMG"
+  mkdir -p "$STAGE"
+  ditto "$APP" "$STAGE/Dayshade.app"
+  ln -s /Applications "$STAGE/Applications"
+  hdiutil create -volname "Dayshade" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG" >/dev/null
+  rm -rf "$STAGE"
+  codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"
+  xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "$DMG"
+  xcrun stapler validate "$DMG"
+  spctl --assess --type open --context context:primary-signature -vv "$DMG"
+  echo "Built, notarized and stapled $APP; release files $DMG and $ZIP"
 else
   codesign --force --sign - "$APP"
   echo "Built $APP"

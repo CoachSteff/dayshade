@@ -6,8 +6,11 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-21
+
 ### Added
 
+- Dayshade can be downloaded: each release on GitHub carries `Dayshade.dmg`, signed with Developer ID and notarized by Apple, so it opens without a security warning; drag it to Applications (B-018).
 - `./build.sh release` builds Dayshade signed with Developer ID and notarized by Apple, as a zip that opens on any Mac without a security warning (B-014).
 
 ### Changed
@@ -107,7 +110,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/CoachSteff/dayshade/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/CoachSteff/dayshade/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/CoachSteff/dayshade/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/CoachSteff/dayshade/compare/v1.3.0...v1.4.0
