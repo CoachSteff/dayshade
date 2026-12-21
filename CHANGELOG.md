@@ -8,6 +8,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Added
 
+- Settings has an About pane, last in the sidebar, with the version, the "Designed by CoachSteff" signature, the licences and links; the menu's About panel shows the same facts (B-010).
 - Logos and custom bars can be moved and resized with the keyboard (arrows, Shift and arrows) and with VoiceOver actions, which also read each item's position and size (B-007).
 
 ### Fixed

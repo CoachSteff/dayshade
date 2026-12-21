@@ -1,11 +1,28 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 12
+next_id: 13
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+
+
+
+
+
+## Ready
+### B-012 Make the sidebar snapshot readable in dark mode  `P3`
+- Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
+- Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
+- Notes: `Sources/App.swift` snapshot branch caches the sidebar's document view off screen; in dark the labels render black and the selected row blank, likely because vibrancy is not drawn by `cacheDisplay`. Capturing the real window with `screencapture -l` is the alternative.
+- Promoted: 2026-12-21 · by: 261221-long-heron
+
+## Open
+
+## Blocked
+
+## Done
 ### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-20 · source: Steff, session 261220-windy-puma
 - Done when (original):
@@ -23,19 +40,7 @@ last_groomed: 2026-12-15
 - Notes: depends on designed-by-coachsteff B-019 for criterion 3; the menu's About panel already exists at `Sources/App.swift:222`.
 - Promoted: 2026-12-20 · by: 261220-windy-puma
 - Started: 2026-12-21
-- Sprint: 261221-long-heron · worker: 261221-young-glade · attempt: 1 · model: claude-opus-5-5
-
-
-
-
-
-## Ready
-
-## Open
-
-## Blocked
-
-## Done
+- Done: 2026-12-21 · evidence: (1) `Pane.about` last, symbol info.circle.fill, amber tint; lead's capture of the real Settings window (`screencapture -l`, light) shows About last and "Version 1.4.1 (53)" read from the bundle; no version literal in `Sources/`; (2) `Sources/AboutInfo.swift` feeds `AboutPane` and `showAbout()` (credits text unchanged); `Tests/AboutTests.swift`; (3) links equal the website footer targets, asserted in the tests; (4) lead reviewed on Opus the about pane from main in light and dark (snapshot) and the real window in light: nothing clipped, links in link colour, readable; the new `-snapshotSidebar` capture is unreadable in dark, a capture fault, not the app (B-012); (5) `./test.sh` 134 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit 1226a4c, merge d2a9d37
 ### B-011 Document how agents check the running app without a mouse  `P3`
 - Added: 2026-12-20 · source: sprint 261220-calm-glade (B-004's worker could not do its live check; the lead did it with UI scripting)
 - Done when (original): the README testing section describes, under the desktop lock with a `defaults export`/`import` round trip, how to (a) open Settings on a pane (`-openSettings YES -settingsPane colors`), (b) find and press Settings controls with System Events, (c) capture only Dayshade's windows with `screencapture -l <window id>`, never the full screen; and following it reproduces B-004's four checks (slider and Now, in Settings and on the desktop).
