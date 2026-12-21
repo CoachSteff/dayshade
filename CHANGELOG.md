@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Added
+
+- Settings › Feel can *Cycle through the day*: the wallpaper's colours loop through a whole day in 90 s, 10 min or 1 hour, slowing at dawn and dusk like the website; off by default, off fades back to the real time, and the system wallpaper still keeps the real time of day (B-041)
+
 ### Changed
 
 - Settings › Feel › Motion now goes from Still up to 500% instead of 300%, with the slow end given more room on the slider; saved values up to 300% load unchanged and anything outside 0 to 500% is pulled into range (B-042)

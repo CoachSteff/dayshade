@@ -196,7 +196,7 @@ struct PreviewCard: View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         // Setting changes show at once; the slow drift only needs a couple of frames a second here,
         // which keeps Settings light. Full speed while a day is playing.
-        WallpaperView(state: state, window: preview, maxFPS: state.previewStart == nil ? 2 : 15)
+        WallpaperView(state: state, window: preview, maxFPS: state.previewStart == nil && !state.settings.dayCycle ? 2 : 15)
             .aspectRatio(size.width / max(1, size.height), contentMode: .fit)
             .clipShape(shape)
             .overlay(shape.strokeBorder(.white.opacity(0.15)))
@@ -239,9 +239,28 @@ struct ColorsPane: View {
             SliderRow(title: "Vibrance", value: $state.settings.vibrance, range: 0.4...1.3, low: "Muted", high: "Vivid")
             SliderRow(title: "Dark mode depth", value: $state.settings.depth, range: 0.4...1.15, low: "Dusky", high: "Deep")
             SliderRow(title: "Grain", value: $state.settings.grain, range: 0...1, low: "Clean", high: "Paper")
+            DayCycleRow(state: state)
         }
 
         TimeCard(state: state, location: location)
+    }
+}
+
+/// "Cycle through the day" (B-041): the colours loop through a whole day, like the website.
+struct DayCycleRow: View {
+    @Bindable var state: WallState
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle("Cycle through the day", isOn: $state.settings.dayCycle)
+            Picker("Length of a day", selection: $state.settings.dayCycleSpeed) {
+                ForEach(DayCycleSpeed.allCases) { Text($0.label).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .disabled(!state.settings.dayCycle)
+            Text("Plays the colours through a whole day in a loop, lingering at dawn and dusk. Off returns to the real time of day; the system wallpaper always keeps the real time.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
     }
 }
 

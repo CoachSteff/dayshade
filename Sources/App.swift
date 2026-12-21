@@ -258,8 +258,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     // MARK: Stills
 
-    private func renderStill(for ws: WindowState, scale: CGFloat, hideLogos: Bool = false, hideBars: Bool = false) -> Data? {
-        let view = WallpaperView(state: state, window: ws, fixedDate: Date(), hideLogos: hideLogos, hideBars: hideBars)
+    private func renderStill(for ws: WindowState, scale: CGFloat, hideLogos: Bool = false, hideBars: Bool = false,
+                             realTime: Bool = false) -> Data? {
+        let view = WallpaperView(state: state, window: ws, fixedDate: Date(), hideLogos: hideLogos, hideBars: hideBars,
+                                 realTime: realTime)
             .frame(width: ws.screenSize.width, height: ws.screenSize.height)
         let renderer = ImageRenderer(content: view)
         renderer.scale = scale
@@ -279,6 +281,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     /// Saves a still per display and sets it as the macOS wallpaper, so the lock screen and Mission Control match.
+    /// The still keeps the real time of day even while "Cycle through the day" loops the live wallpaper: it stays
+    /// up for ten minutes, so a cycled hour would show night at noon on the lock screen (B-041).
     private func syncSystemWallpaper() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Dayshade/Stills", isDirectory: true)
@@ -289,7 +293,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                   let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber,
                   let png = renderStill(for: ws, scale: screen.backingScaleFactor,
                                         hideLogos: !state.settings.loginScreenLogos,
-                                        hideBars: !state.settings.loginScreenBars) else { continue }
+                                        hideBars: !state.settings.loginScreenBars, realTime: true) else { continue }
             WallpaperSync(directory: dir).sync(png: png, displayId: id.uint32Value, stamp: stamp) {
                 try NSWorkspace.shared.setDesktopImageURL($0, for: screen, options: [:])
             }

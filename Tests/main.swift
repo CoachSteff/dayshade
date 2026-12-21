@@ -29,6 +29,7 @@ MainActor.assumeIsolated {
     motionTests()
     shortcutTests()
     vibrantSnapshotTests()
+    dayCycleTests()
 }
 
 print("\(passes) passed, \(failures) failed")
