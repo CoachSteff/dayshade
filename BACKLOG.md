@@ -1,11 +1,17 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 39
+next_id: 40
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+### B-039 Animate the website hero preview to show the main features  `P2`
+- Added: 2026-12-21 · source: Steff ("The website main preview should have a (subtle) animation showcasing the main app features", 20:15, via coordinator 261221-ready-leaf)
+- Done when: (1) the hero `<figure class="screen">` on `website/index.html` plays a quiet loop of three to five scenes taken from the README's main features, at least: the wallpaper shading through the day, the menu bar menu (with Hide Desktop Icons), desktop icons disappearing in presenting mode, and Settings; every picture comes from the real app (`--render`, `-snapshotSettings`) or is drawn in HTML/SVG with the real menu item names; no video file, no external request; (2) `prefers-reduced-motion: reduce` shows one static frame equal to today's hero, and the loop pauses while the hero is off screen; (3) light and dark each have their own frames, following `prefers-color-scheme`; (4) added image weight at most 400 KB in total, the figure keeps its 2400 × 1558 aspect so there is no layout shift (a fixed box before images load), nothing flashes more than three times a second; (5) checked in Chrome, Firefox and Safari (or WebKit) at desktop and about 390 px wide, light and dark, with frame captures and a short screen recording saved in the sprint session data; (6) `./test.sh` passes. Deploy waits on Steff's yes after she has seen the captures.
+- Notes: today's hero is a static `hero-midday.jpg`/`hero-night.jpg` under an HTML menu bar mock-up (`website/index.html:70-92`). Subtle means slow cross-fades (about 1 s), each scene a few seconds, total loop about 20 s.
+- Sprint: 261221-strong-cherry · worker: pending · attempt: 1
+
 ## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
