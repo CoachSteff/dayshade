@@ -1,7 +1,7 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 37
+next_id: 39
 last_groomed: 2026-12-15
 ---
 
@@ -16,7 +16,7 @@ last_groomed: 2026-12-15
 ### B-034 Offer Dayshade through Homebrew  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) a public tap `CoachSteff/homebrew-tap` holds `Casks/dayshade.rb` pointing at the release's `Dayshade-<v>.dmg` with its sha256; (2) on a Mac without Dayshade, `brew install --cask coachsteff/tap/dayshade` installs a notarized app that opens (Gatekeeper on), and `brew upgrade --cask dayshade` moves it to a newer release; (3) `brew audit --cask --strict coachsteff/tap/dayshade` passes; (4) `./build.sh release` (or the release skill) bumps version and sha256 in the tap, so a release cannot ship without it; (5) README has an Install with Homebrew section.
-- Notes: own tap first; the official homebrew/cask has notability rules (stars, forks) a young self-submitted app may not meet. Creating the public tap repo is outward-facing: confirm with Steff when the item starts. Consider whether the in-app update notice should say `brew upgrade --cask dayshade` for brew installs.
+- Notes: own tap first; the official homebrew/cask has notability rules (stars, forks) a young self-submitted app may not meet. Own tap `CoachSteff/homebrew-tap` approved by Steff (2026-12-21); creating the public repo is covered by that. Consider whether the in-app update notice should say `brew upgrade --cask dayshade` for brew installs.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 
 ### B-035 Update the website for opt-in update checks and Homebrew  `P2`
@@ -28,7 +28,19 @@ last_groomed: 2026-12-15
 ### B-036 Let the user choose their own keyboard shortcuts  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) Settings › General has a shortcut recorder for *Hide desktop icons* (today fixed at ⌃⌥⌘P), default ⌃⌥⌘P, with a way to clear it; (2) a recorded combination works system-wide through the existing Carbon `HotKey` (no Accessibility permission) and the menu item shows it; (3) a combination without a modifier, or one the system refuses to register, is rejected with a visible message; (4) the choice survives a restart, older settings load as ⌃⌥⌘P; tests cover encoding and the load; (5) README updated; `./test.sh` passes; `-snapshotSettings` of General in light and dark reviewed.
-- Notes: scope is the one shortcut that exists. More actions with their own shortcut (pause, next colour scheme, open Settings) are a follow-up item if Steff wants them.
+- Notes: scope is the one shortcut that exists. More actions follow in B-037.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
+### B-037 Add recordable shortcuts for more actions  `P3`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
+- Notes: builds on B-036's recorder and `HotKey`; one Carbon hot key id per action.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
+### B-038 Open Settings › About from "About Dayshade" instead of the standard About panel  `P3`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) the menu's "About Dayshade" opens the Settings window on the About pane (window brought to front, also when Settings was already open on another pane); (2) `NSApp.orderFrontStandardAboutPanel` is no longer called; anything only the standard panel showed (version, credits, copyright) is in the About pane; (3) a `screencapture -l` under the desktop lock shows the About pane after clicking the menu item; README menu list updated; `./test.sh` passes.
+- Notes: allowed by Apple's guidelines: the HIG's About-window advice is for the app menu, which a menu bar (accessory) app does not have, and Dayshade is not in the App Store. Today `showAbout()` in `Sources/App.swift` opens the standard panel.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 
 ## Open
