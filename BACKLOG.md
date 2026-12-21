@@ -27,6 +27,15 @@ last_groomed: 2026-12-15
 
 
 
+
+
+## Ready
+
+## Open
+
+## Blocked
+
+## Done
 ### B-011 Document how agents check the running app without a mouse  `P3`
 - Added: 2026-12-20 · source: sprint 261220-calm-glade (B-004's worker could not do its live check; the lead did it with UI scripting)
 - Done when (original): the README testing section describes, under the desktop lock with a `defaults export`/`import` round trip, how to (a) open Settings on a pane (`-openSettings YES -settingsPane colors`), (b) find and press Settings controls with System Events, (c) capture only Dayshade's windows with `screencapture -l <window id>`, never the full screen; and following it reproduces B-004's four checks (slider and Now, in Settings and on the desktop).
@@ -38,16 +47,8 @@ last_groomed: 2026-12-15
 - Notes: pick an hour in daylight for colour checks; in December 06:30 and 18:00 both render night colours. Accessibility names of SwiftUI buttons are empty, so controls are found by order.
 - Promoted: 2026-12-20 · by: 261220-calm-glade
 - Started: 2026-12-21
-- Sprint: 261221-long-heron · worker: 261221-tidy-bamboo · attempt: 1 · model: claude-opus-5-5
-
-
-## Ready
-
-## Open
-
-## Blocked
-
-## Done
+- Done: 2026-12-21 · evidence: (1) README 'Checking the running app without a mouse' (lock, export, `-openSettings` launch, System Events script, window-id finder and `screencapture -l`, quit, delete-then-import restore, parsed comparison, unlock) and the `-openSettings` row, read by the lead; (2) worker ran the README blocks literally under the lock; lead reviewed the four captures on Opus: Settings and wallpaper window only, dawn colours at Now and midday colours at 13:00 in both; the restore step was corrected after the lead found `defaults import` keeps added keys; (3) domain empty before and after, no instance left (worker), and the lead's own run with the same restore compared equal; (4) README only, `./test.sh` 111 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit c205c28, merge db2d853
+- Changelog: none, internal
 ### B-007 Make logo and bar placement usable without a mouse  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
