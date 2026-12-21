@@ -6,13 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-043 Add themed day cycles: Dune, Monochrome, Ocean, Forest, Mountain, Sunflower, Greenfield  `P2`
-- Added: 2026-12-21 · source: Steff ("a more diverse color palette … desert (dune), black & white (monochrome), ocean, forest, mountain, sunflower, greenfield, etc.")
-- Done when: (1) Settings › Colours lets the user pick a theme for the day cycle: today's colours (as "Classic") plus Dune, Monochrome, Ocean, Forest, Mountain, Sunflower and Greenfield; (2) each theme has its own seven time-of-day schemes (dawn to night), so it still shades with the sun; (3) each theme also works as a single scheme kept all day, in the menu's Colour Scheme list; (4) dark mode deepening gives each theme a sensible night look (Monochrome stays grey, no tint); (5) saved settings load as Classic and keep users' edited and own schemes; tests cover the theme list and the load; (6) a contact sheet of every theme at four hours of the day, light and dark, reviewed by the lead; README and website feature text updated; `./test.sh` passes.
-- Notes: today the day cycle has one fixed set of seven schemes (`Palette.swift` presets) and "a scheme" means one palette kept all day, so themes need a new level above schemes. Exporting and importing a theme as JSON can follow later. Split per theme if a sprint finds the item too big.
-- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
-- Sprint: 261221-strong-cherry · worker: 261221-coral-ripple · attempt: 1 · model: claude-opus-5-5 · branch b-043
-
 ## Ready
 ### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
 - Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
@@ -41,6 +34,15 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-043 Add themed day cycles: Dune, Monochrome, Ocean, Forest, Mountain, Sunflower, Greenfield  `P2`
+- Added: 2026-12-21 · source: Steff ("a more diverse color palette … desert (dune), black & white (monochrome), ocean, forest, mountain, sunflower, greenfield, etc.")
+- Done when: (1) Settings › Colours lets the user pick a theme for the day cycle: today's colours (as "Classic") plus Dune, Monochrome, Ocean, Forest, Mountain, Sunflower and Greenfield; (2) each theme has its own seven time-of-day schemes (dawn to night), so it still shades with the sun; (3) each theme also works as a single scheme kept all day, in the menu's Colour Scheme list; (4) dark mode deepening gives each theme a sensible night look (Monochrome stays grey, no tint); (5) saved settings load as Classic and keep users' edited and own schemes; tests cover the theme list and the load; (6) a contact sheet of every theme at four hours of the day, light and dark, reviewed by the lead; README and website feature text updated; `./test.sh` passes.
+- Notes: today the day cycle has one fixed set of seven schemes (`Palette.swift` presets) and "a scheme" means one palette kept all day, so themes need a new level above schemes. Exporting and importing a theme as JSON can follow later. Split per theme if a sprint finds the item too big.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-coral-ripple · attempt: 1 · model: claude-opus-5-5 · branch b-043
+- Done: 2026-12-21 · evidence: (1) Theme picker in the Colour schemes card (`Sources/SettingsView.swift:273`), lead viewed Colours snapshots incl. Dune dark (sprint session data `b-043/`); (2) eight themes x seven schemes (`Sources/Themes.swift:56-160`), cycle via `WallSettings.cyclePalette`; (3) menu: Day Cycle and the current theme's seven plus own schemes on top, a Theme submenu with all themes (`Sources/App.swift:385-412`), Next Colour Scheme steps and wraps (tested); (4) hue-keeping dark mode for new themes (`Palette.swift:56-70`), Monochrome chroma < 1e-4 and R=G=B (tests); (5) old blobs load as Classic and keep edited and own schemes (`Settings.swift:245`), tests `Tests/ThemeTests.swift`; (6) lead reviewed `b-043/themes-contact-sheet.png` (8 themes x light/dark at 7, 12, 17, 22): each theme distinct by day, Monochrome pure grey, logo readable throughout; at night (7:00 and 22:00 in December) Dune, Sunflower, Greenfield and Classic converge on blue-violet; `--render --theme` added and run by the lead; README, ARCHITECTURE, website text (not deployed), CHANGELOG; merged b-043 (d72b883), `./test.sh` 706 passed.
+- Follow-up: night looks per theme could keep more of their identity; question for Steff.
+
 ### B-041 Offer an animated background like the website hero, as an option  `P2`
 - Added: 2026-12-21 · source: Steff ("option to subtly animate the background, just like we see in the web site preview")
 - Done when: (1) Settings › Feel has a toggle "Cycle through the day" (name may change), off by default, that plays the wallpaper's colours through a whole day in a loop, as `website/hero.js` does (day in 90 s, mesh at Motion 3), with a speed choice (for example 90 s, 10 min, 1 h per day); off returns to the real time of day without a jump; (2) "Pause Animation" and the Motion slider still apply; older settings load with it off; tests cover the clock it drives (`WallState.clock(at:)`) and the load; (3) the system wallpaper still (Keep the system wallpaper in step) keeps showing the real time of day; (4) a short screen recording under the desktop lock shows the cycle; README Settings section updated; `./test.sh` passes; CPU use with the option on is measured and noted next to the off value.
