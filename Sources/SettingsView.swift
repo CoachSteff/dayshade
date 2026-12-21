@@ -75,6 +75,9 @@ struct SettingsView: View {
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
                 }
+                // One scroll view per pane, so switching panes starts the new one at its top.
+                // Only the scroll view gets the new identity; the pinned preview card above stays.
+                .id(pane)
             }
             .navigationTitle(pane.title)
         }
