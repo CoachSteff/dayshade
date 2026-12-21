@@ -6,27 +6,45 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-## Ready
-### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
-- Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
-- Done when:
-  1. A fresh install (no `settings.v1`) starts with a manual place derived from `TimeZone.current` (the zone's main city and its coordinates), not Brussels; existing saved settings are unchanged.
-  2. The mapping lives outside the views and `Tests/` covers at least Europe/Brussels, Europe/London, America/New_York, Asia/Tokyo, Australia/Sydney, and an unknown zone falling back to Brussels.
-  3. No network and no location prompt are needed for it; the user can still switch to "Use my location" or search.
-  4. Checked by launching with an empty defaults domain under `TZ=America/New_York` (or equivalent) and seeing New York in Settings › Colours › Time of day; README mentions the default.
-  5. `./build.sh` 0 warnings, `./test.sh` passes.
-- Notes: `Sources/Settings.swift:103-104` defaults to Brussels; macOS ships no zone-to-coordinate table, so a small built-in table of zone main cities is expected.
-
 ### B-027 Open each Settings pane at its top  `P2`
 - Added: 2026-12-21 · source: B-022 test on macOS 15
-- Done when: after scrolling any pane to the bottom, selecting another pane shows it from its first card; checked Colours->Logos, Logos->General, General->Colours on a real window capture; `./test.sh` passes.
-- Notes: `Sources/SettingsView.swift:64` shares one ScrollView across panes; `.id(pane)` or a scroll reset.
+- Done when:
+  1. After scrolling a pane's cards to the bottom, selecting another pane shows that pane from its first card; checked for Colours->Logos, Logos->General and General->Colours with a `screencapture -l` of the real Settings window before and after each switch (six captures), taken under the desktop lock; the lead reviews them on Opus.
+  2. Unchanged: the pinned preview card above the cards keeps its place and does not reload or flash on a switch, and scrolling within one pane still works.
+  3. `./build.sh` 0 warnings, `./test.sh` passes.
+- Notes: `Sources/SettingsView.swift:64` shares one ScrollView across panes; `.id(pane)` on the ScrollView or a `ScrollViewReader` reset.
+- Sharpened: 2026-12-21 by sprint 261221-broad-puma
+- Started: 2026-12-21
+- Sprint: 261221-broad-puma · worker: 261221-mild-horizon · attempt: 1 · model: claude-opus-5-5
 
 ### B-028 Spell the Colours pane the British way  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15
-- Done when: sidebar item and window title read "Colours"; `-settingsPane colors` still works; README pane names match; About and snapshots checked.
-- Notes: `SettingsPane.title` is `rawValue.capitalized`.
+- Done when:
+  1. The sidebar item and the window title read "Colours"; `Pane.rawValue` stays `colors`, so nothing saved or scripted changes.
+  2. `-settingsPane colors` still opens that pane and `-settingsPane colours` does too; covered by a test in `Tests/`.
+  3. `grep -rnw -e Colors -e Color Sources README.md website docs` finds no user-facing English text left (code identifiers and the scheme file's `"colors"` key stay); README line about "the Colors pane" reads "Colours".
+  4. `-snapshotSettings` of the Colours pane and `-snapshotSidebar YES`, light and dark, show "Colours"; the lead reviews them on Opus.
+  5. `./build.sh` 0 warnings, `./test.sh` passes.
+- Notes: `Pane.title` is `rawValue.capitalized` (`Sources/SettingsView.swift:9`); pane read from defaults key `settingsPane` at line 37.
+- Sharpened: 2026-12-21 by sprint 261221-broad-puma
+- Started: 2026-12-21
+- Sprint: 261221-broad-puma · worker: 261221-calm-canyon · attempt: 1 · model: claude-opus-5-5
 
+### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
+- Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
+- Done when:
+  1. A fresh install (no `settings.v1`) starts with a manual place derived from `TimeZone.current` (the zone's main city, its country, and its coordinates), not Brussels, and the sun and colours use those coordinates.
+  2. Unchanged: existing saved settings, including ones written before this change, keep their place exactly; a test decodes a saved settings blob and checks the place is not replaced.
+  3. The mapping is a pure function of a zone identifier outside the views; `Tests/` covers at least Europe/Brussels, Europe/London, America/New_York, Asia/Tokyo, Australia/Sydney, and an unknown zone (and `UTC`/`GMT`) falling back to Brussels.
+  4. No network and no location prompt; the user can still switch to "Use my location" or search.
+  5. Checked under the desktop lock: with the defaults domain backed up and emptied, `TZ=America/New_York` launch shows "New York" in Settings › Colours › Time of day (a `-snapshotSettings` of Colours and a `screencapture -l` of the real window); defaults restored afterwards; the lead reviews the pictures on Opus. README mentions the default.
+  6. `./build.sh` 0 warnings, `./test.sh` passes.
+- Notes: `Sources/Settings.swift:103-105` defaults to Brussels; macOS ships no zone-to-coordinate table, so a small built-in table of zone main cities is expected.
+- Sharpened: 2026-12-21 by sprint 261221-broad-puma
+- Started: 2026-12-21
+- Sprint: 261221-broad-puma · worker: 261221-steady-eclipse · attempt: 1 · model: claude-opus-5-5
+
+## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
