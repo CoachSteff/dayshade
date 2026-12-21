@@ -34,6 +34,7 @@ last_groomed: 2026-12-15
 - Sprint: 261221-strong-cherry · worker: 261221-copper-ocean · attempt: 1 · model: claude-sonnet-5-5 · branch b-034
 - Evidence (2026-12-21): (1) tap at /Users/steffvanhaverbeke/Developer/homebrew-tap, commit 0ea1573, no remote; `Casks/dayshade.rb` v1.7.0 with arm64, :sequoia, livecheck :github_latest, zap; lead ran `brew style` on it: no offenses; (2) worker, fresh Tart macOS 15.7.7 clone with Gatekeeper on: install of published 1.7.0 accepted as Notarized Developer ID and launched; `brew upgrade --cask` to a notarized 1.8.0 file:// test build; zap worked; clone deleted (worker evidence); (3) worker: `brew audit --cask --strict --online` passed; (4) `tools/update-tap.sh`, called from `build.sh` (early check and after the DMG); `./test.sh` covers update and missing tap; (5) README Install with Homebrew; lead merged b-034 (60f18fd), `./test.sh` 460 passed, tap check passed.
 - Blocked: waits on Steff to publish: create the public repo CoachSteff/homebrew-tap, push the tap (after v1.9.0 is on GitHub, so the cask moves to 1.9.0 by `./build.sh release`). Follow-up idea: the update notice could say `brew upgrade --cask dayshade` when a Caskroom entry exists.
+- Released: v1.9.0 (code and docs; publishing still open)
 
 ### B-035 Update the website for opt-in update checks and Homebrew  `P2`
 - Added: 2026-12-21 · source: Steff
@@ -43,6 +44,7 @@ last_groomed: 2026-12-15
 - Sprint: 261221-strong-cherry · worker: 261221-plain-pond · attempt: 1 · model: claude-sonnet-5-5 · branch b-035
 - Evidence (lead, 2026-12-21): (1) website/index.html:195-196 shows the brew line with a Copy button; worker read 43 bytes, exactly the command, from the clipboard after a click; (2) the only update text, index.html:197, says off by default and opt-in under Settings › General (the toggle is in GeneralPane, SettingsView.swift:800); (3) lead viewed desktop/phone light/dark captures in sprint session data `b-035/`; merged at the B-035 merge commit, `./test.sh` 455 passed.
 - Blocked: (4) waits on Steff publishing the tap (B-034) and the v1.9.0 release; then run `tools/deploy-website.sh`. Do not deploy before the tap is public.
+- Released: v1.9.0 (code and docs; publishing still open)
 
 ## Done
 ### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
@@ -52,6 +54,7 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 - Sprint: 261221-strong-cherry · worker: 261221-misty-stream · attempt: 1 · model: claude-opus-5-5 · branch b-030
 - Done: 2026-12-21 · evidence: cause: on macOS 27 the selected row's highlight is a black fill with a vibrant compositing matrix that `cacheDisplay` skips; fix `Sources/VibrantSnapshot.swift` (bakes the highlight matrix, applies label matrices to the backdrop), sidebar only (`Sources/App.swift:49-55`); lead viewed sprint session data `b-030/compare-after-real.png`: logos, colours, about in light and dark show the selected name on a grey highlight like the worker's real-window `screencapture -l` (dark pixels within 4 levels; light snapshot sidebar on white 255 vs real 242); page snapshots byte-equal to main (worker `cmp`); tests `Tests/VibrantSnapshotTests.swift`; merged b-030 (da85679), `./test.sh` 551 passed.
+- Released: v1.9.0
 
 ### B-037 Add recordable shortcuts for more actions  `P3`
 - Added: 2026-12-21 · source: Steff
@@ -60,6 +63,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 - Sprint: 261221-strong-cherry · worker: 261221-jade-flint · attempt: 1 · model: claude-opus-5-5 · branch b-037
 - Done: 2026-12-21 · evidence: (1) "Keyboard shortcuts" card with four recorders (`Sources/SettingsView.swift:844`), new ones unset by default and for older blobs (tests `Tests/ShortcutTests.swift:66`); lead viewed empty/all/duplicate snapshots light and dark in sprint session data `b-037/`; (2) lead, live on main build under the desktop lock with ⌃⌥⌘J/L/U seeded: menu showed J and U with ctrl-opt-cmd on Pause Animation and Settings…, L on the new Next Colour Scheme item; system-wide ⌃⌥⌘J ticked and unticked Pause Animation, ⌃⌥⌘L moved the scheme from Night to Day Cycle (wrap), ⌃⌥⌘U opened the Settings window; settings restored equal; one Carbon id per action (`Sources/Shortcut.swift:164`); (3) duplicate refused with a message naming the holder (`Sources/WallState.swift:73`, test `ShortcutTests.swift:125`, visible in `general-dup-*.png`); (4) README, ARCHITECTURE, CHANGELOG; merged b-037 (828162b), `./test.sh` 541 passed.
+- Released: v1.9.0
 
 ### B-031 Show the pane name as the Settings window title from the first moment  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
@@ -68,6 +72,7 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 - Sprint: 261221-strong-cherry · worker: 261221-eager-deer · attempt: 1 · model: claude-opus-5-5 · branch b-031
 - Done: 2026-12-21 · evidence: worker live under the desktop lock: opened with `-openSettings YES -settingsPane colors`, kCGWindowName "Colours" before any switch, "About" after About Dayshade (same window id); lead viewed both captures (session 261221-eager-deer data `b031-open-colours.png`, `b031-after-about.png`), title bar reads Colours and About; `SettingsNavigator.windowTitle` (`Sources/SettingsNavigator.swift:18`), `Sources/App.swift:256`; README live-check scripts now pick windows by pid and subrole, checked live; merged b-031 (3faf3bd), `./test.sh` 512 passed.
+- Released: v1.9.0
 
 ### B-032 Let Reset All Settings start from the time-zone place too  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
@@ -76,6 +81,7 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 - Sprint: 261221-strong-cherry · worker: 261221-high-leaf · attempt: 1 · model: claude-sonnet-5-5 · branch b-032
 - Done: 2026-12-21 · evidence: Reset uses `WallSettings.fresh(zone: TimeZone.current.identifier)` (`Sources/SettingsView.swift:878`), the fresh-install path; tests in `Tests/ZonePlaceTests.swift` (current zone, New York, UTC gives Brussels); CHANGELOG Fixed line; merged b-032 (51398b6), `./test.sh` 505 passed. Not clicked live (one-line view change).
+- Released: v1.9.0
 
 ### B-038 Open Settings › About from "About Dayshade" instead of the standard About panel  `P3`
 - Added: 2026-12-21 · source: Steff
@@ -84,6 +90,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 - Sprint: 261221-strong-cherry · worker: 261221-proud-thistle · attempt: 1 · model: claude-opus-5-5 · branch b-038
 - Done: 2026-12-21 · evidence: (1) lead, live on main build 130 under the desktop lock: "About Dayshade" clicked through System Events with Settings closed opened the window on About with About selected (`b038-from-closed.png`); launched with `-settingsPane colors` the same window (id unchanged) switched from Colours to About (`b038-before-colours.png`, `b038-from-colours.png`), all in sprint session data `lead-live/`; the window is ordered front but not key when the click comes from osascript; (2) `grep -r orderFrontStandardAboutPanel Sources` empty; About pane shows version, designer, © 2026 Steff Vanhaverbeke, licences; `SettingsNavigator` (Sources/SettingsNavigator.swift), tests `Tests/PaneTests.swift`; (3) README menu list; merged b-038 (1f1888a), `./test.sh` 460 passed.
+- Released: v1.9.0
 
 ### B-036 Let the user choose their own keyboard shortcuts  `P2`
 - Added: 2026-12-21 · source: Steff
@@ -92,6 +99,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 - Sprint: 261221-strong-cherry · worker: 261221-silver-wren · attempt: 1 · model: claude-opus-5-5 · branch b-036
 - Done: 2026-12-21 · evidence: (1) recorder in General (`Sources/SettingsView.swift` ShortcutRecorder), lead viewed light/dark snapshots unset (hint) and set (⌃⌥⌘P with ✕) in sprint session data `b-036/`; (2) lead, live on main build under the desktop lock: settings seeded with ⌃⌥⌘K, the menu item showed K with ctrl-opt-cmd (AXMenuItemCmdModifiers 6); a system-wide ⌃⌥⌘K from System Events ticked Hide Desktop Icons and a second press unticked it; settings restored byte-equal by parsed export; (3) rejection of no-modifier and refused combinations unit-tested (`Tests/ShortcutTests.swift`), not tried live; (4) load rule per the lead decision: old switch on gives ⌃⌥⌘P, off or missing gives unset, fresh installs unset (`Sources/Settings.swift:111,161`), tests in ShortcutTests; (5) README, ARCHITECTURE, CHANGELOG; merged b-036 (0349543), `./test.sh` 502 passed.
+- Released: v1.9.0
 
 ### B-033 Make the automatic update check opt-in, off by default  `P2`
 - Added: 2026-12-21 · source: Steff
@@ -100,6 +108,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 - Sprint: 261221-strong-cherry · worker: 261221-windy-willow · attempt: 1 · model: claude-sonnet-5-5 · branch b-033
 - Done: 2026-12-21 · evidence: (1) default false and a `schemaVersion` marker (`Sources/Settings.swift:115-118`); blobs without it load with the check off once (`Settings.swift:150-152`); tests `Tests/UpdateCheckTests.swift:143-162` cover fresh, old blob holding true, and on-after-switch kept over two restarts; (2) zero-request and one-request tests through the network seam green; worker's live launch under the desktop lock with an old blob holding true showed 0 sockets by `lsof -i` over 30 s (worker evidence, not re-run by the lead); (3) toggle text `SettingsView.swift:801`, README Updates and Update check, CHANGELOG Changed line; (4) lead merged b-033 (76e70b7), `./test.sh` 462 passed. Follow-up: Reset All Settings also gives off (consistent).
+- Released: v1.9.0
 
 ### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)

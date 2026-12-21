@@ -6,6 +6,8 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-21
+
 ### Added
 
 - Install and upgrade with Homebrew from the CoachSteff tap: `brew install --cask coachsteff/tap/dayshade`; `./build.sh release` keeps the tap's cask in step (B-034)
@@ -152,7 +154,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/CoachSteff/dayshade/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/CoachSteff/dayshade/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/CoachSteff/dayshade/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/CoachSteff/dayshade/compare/v1.5.0...v1.6.0
