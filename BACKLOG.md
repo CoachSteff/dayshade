@@ -6,6 +6,34 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
+### B-037 Add recordable shortcuts for more actions  `P3`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
+- Notes: builds on B-036's recorder and `HotKey`; one Carbon hot key id per action.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-jade-flint · attempt: 1 · model: claude-opus-5-5 · branch b-037
+
+### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-028 review
+- Done when: `-snapshotSettings x.png -settingsPane logos -snapshotSidebar YES` in light and in dark shows the selected row with its name and highlight like the real window (compared with a `screencapture -l`), not a black block; `./test.sh` passes.
+- Notes: B-012 fixed this; on main 11cbebe (macOS 27.0.1) the selected row is a solid black block again in both appearances, label gone (lead capture in session data `b-028/lead-main-sidebar-dark.png`). Unselected rows are fine.
+- Checked: 2026-12-21
+- Sprint: 261221-strong-cherry · worker: 261221-misty-stream · attempt: 1 · model: claude-opus-5-5 · branch b-030
+
+### B-031 Show the pane name as the Settings window title from the first moment  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
+- Done when: launched with `-openSettings YES -settingsPane colors`, the real window's title reads "Colours" before any pane switch (a `screencapture -l` under the desktop lock), as it already does after a switch; `./test.sh` passes.
+- Notes: the B-027 capture `1-colors-scrolled-before.png` (session data of 261221-broad-puma) shows the title "Dayshade" on the first pane until the user switches.
+- Checked: 2026-12-21
+- Sprint: 261221-strong-cherry · worker: 261221-eager-deer · attempt: 1 · model: claude-opus-5-5 · branch b-031
+
+### B-032 Let Reset All Settings start from the time-zone place too  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
+- Done when: after Settings › General › Reset All Settings, the place is `ZonePlace.forZone(TimeZone.current.identifier)` as on a fresh install, not always Brussels; a test covers it; `./test.sh` passes.
+- Notes: B-029 limited the time-zone place to fresh installs; Reset still uses `WallSettings()` (Brussels).
+- Checked: 2026-12-21
+- Sprint: 261221-strong-cherry · worker: 261221-high-leaf · attempt: 1 · model: claude-sonnet-5-5 · branch b-032
+
 ### B-036 Let the user choose their own keyboard shortcuts  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) Settings › General has a shortcut recorder for *Hide desktop icons* (today fixed at ⌃⌥⌘P), default ⌃⌥⌘P, with a clear button that leaves it unset; Esc while recording cancels and keeps the old value; (2) a recorded combination works system-wide through the existing Carbon `HotKey` (re-registered on change, no Accessibility permission) and the menu item shows it as its key equivalent; (3) a combination without ⌘, ⌃ or ⌥, or one `RegisterEventHotKey` refuses (e.g. held by another app), is rejected with a visible message and the old value stays registered; (4) the choice survives a restart, settings saved before this version load as ⌃⌥⌘P, a cleared shortcut stays cleared; tests cover encoding, display string and the load; (5) README updated; `./test.sh` passes; `-snapshotSettings -settingsPane general` in light and dark reviewed, plus a live check under the desktop lock that the recorded combination toggles the desktop icons.
@@ -21,31 +49,7 @@ last_groomed: 2026-12-15
 - Sprint: 261221-strong-cherry · worker: 261221-proud-thistle · attempt: 1 · model: claude-opus-5-5 · branch b-038
 
 ## Ready
-### B-037 Add recordable shortcuts for more actions  `P3`
-- Added: 2026-12-21 · source: Steff
-- Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
-- Notes: builds on B-036's recorder and `HotKey`; one Carbon hot key id per action.
-- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
-
 ## Open
-### B-032 Let Reset All Settings start from the time-zone place too  `P3`
-- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
-- Done when: after Settings › General › Reset All Settings, the place is `ZonePlace.forZone(TimeZone.current.identifier)` as on a fresh install, not always Brussels; a test covers it; `./test.sh` passes.
-- Notes: B-029 limited the time-zone place to fresh installs; Reset still uses `WallSettings()` (Brussels).
-- Checked: 2026-12-21
-
-### B-031 Show the pane name as the Settings window title from the first moment  `P3`
-- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
-- Done when: launched with `-openSettings YES -settingsPane colors`, the real window's title reads "Colours" before any pane switch (a `screencapture -l` under the desktop lock), as it already does after a switch; `./test.sh` passes.
-- Notes: the B-027 capture `1-colors-scrolled-before.png` (session data of 261221-broad-puma) shows the title "Dayshade" on the first pane until the user switches.
-- Checked: 2026-12-21
-
-### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
-- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-028 review
-- Done when: `-snapshotSettings x.png -settingsPane logos -snapshotSidebar YES` in light and in dark shows the selected row with its name and highlight like the real window (compared with a `screencapture -l`), not a black block; `./test.sh` passes.
-- Notes: B-012 fixed this; on main 11cbebe (macOS 27.0.1) the selected row is a solid black block again in both appearances, label gone (lead capture in session data `b-028/lead-main-sidebar-dark.png`). Unselected rows are fine.
-- Checked: 2026-12-21
-
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
 - Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
