@@ -6,13 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-033 Make the automatic update check opt-in, off by default  `P2`
-- Added: 2026-12-21 · source: Steff
-- Done when: (1) `WallSettings.checkForUpdates` defaults to false for fresh installs and for every settings blob saved before this version, including ones holding `true`; the switch-off runs once (a stored marker, e.g. a settings version field), so a user who turns it on afterwards keeps it on across restarts; tests cover all three cases; (2) with it off, `checkIfDue(automatic: false)` sends no request (a test through UpdateCheck's network seam counts zero requests) and a normal launch without `-simulatedLatestVersion` opens no connection to api.github.com (checked with `nettop -p <pid>` or `lsof -i -p <pid>` for 30 s after launch); "Check for Updates…" still sends exactly one request and shows its answer; (3) the Settings toggle text says it is off until turned on; README's Settings and "Update check" sections say off by default; CHANGELOG Unreleased notes the change and that existing users are switched off once; (4) `./test.sh` passes.
-- Notes: Dayshade never installs anything; "automatic updates" here is the daily check from B-020. Existing users are switched off too (Steff, 2026-12-21): saved settings from before this change load with the check off, once; a test covers it.
-- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
-- Sprint: 261221-strong-cherry · worker: 261221-windy-willow · attempt: 1 · model: claude-sonnet-5-5 · branch b-033
-
 ### B-034 Offer Dayshade through Homebrew  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) a tap repository `homebrew-tap` holds `Casks/dayshade.rb` pointing at `https://github.com/CoachSteff/dayshade/releases/download/v<v>/Dayshade-<v>.dmg` with its sha256, plus `depends_on macos:` matching the README's minimum, a `livecheck` on GitHub releases and a `zap` for the defaults domain; in this run it is prepared locally at /Users/steffvanhaverbeke/Developer/homebrew-tap as a git repo with no remote push; (2) on a Mac without Dayshade (a Tart macOS 15 clone, Gatekeeper on), `brew tap coachsteff/tap <tap repo>` then `brew install --cask coachsteff/tap/dayshade` installs a notarized app (`spctl -a -vv` accepted, Notarized Developer ID) that launches, and `brew upgrade --cask dayshade` moves it from v1.7.0 (published DMG) to the v1.9.0 build (a local file:// cask variant for the test only); (3) `brew audit --cask --strict` on the cask passes, except checks that need the v1.9.0 URL to be live, listed by name; (4) `./build.sh release` writes the new version and sha256 into the tap's cask and commits it in the tap repo, and fails the release when the tap is missing or the update fails; it never pushes; (5) README has an Install with Homebrew section; `./test.sh` passes. Publishing the tap (create the public GitHub repo, push) waits on Steff.
@@ -88,6 +81,14 @@ last_groomed: 2026-12-15
 - Blocked: (4) waits on Steff publishing the tap (B-034) and the v1.9.0 release; then run `tools/deploy-website.sh`. Do not deploy before the tap is public.
 
 ## Done
+### B-033 Make the automatic update check opt-in, off by default  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) `WallSettings.checkForUpdates` defaults to false for fresh installs and for every settings blob saved before this version, including ones holding `true`; the switch-off runs once (a stored marker, e.g. a settings version field), so a user who turns it on afterwards keeps it on across restarts; tests cover all three cases; (2) with it off, `checkIfDue(automatic: false)` sends no request (a test through UpdateCheck's network seam counts zero requests) and a normal launch without `-simulatedLatestVersion` opens no connection to api.github.com (checked with `nettop -p <pid>` or `lsof -i -p <pid>` for 30 s after launch); "Check for Updates…" still sends exactly one request and shows its answer; (3) the Settings toggle text says it is off until turned on; README's Settings and "Update check" sections say off by default; CHANGELOG Unreleased notes the change and that existing users are switched off once; (4) `./test.sh` passes.
+- Notes: Dayshade never installs anything; "automatic updates" here is the daily check from B-020. Existing users are switched off too (Steff, 2026-12-21): saved settings from before this change load with the check off, once; a test covers it.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-windy-willow · attempt: 1 · model: claude-sonnet-5-5 · branch b-033
+- Done: 2026-12-21 · evidence: (1) default false and a `schemaVersion` marker (`Sources/Settings.swift:115-118`); blobs without it load with the check off once (`Settings.swift:150-152`); tests `Tests/UpdateCheckTests.swift:143-162` cover fresh, old blob holding true, and on-after-switch kept over two restarts; (2) zero-request and one-request tests through the network seam green; worker's live launch under the desktop lock with an old blob holding true showed 0 sockets by `lsof -i` over 30 s (worker evidence, not re-run by the lead); (3) toggle text `SettingsView.swift:801`, README Updates and Update check, CHANGELOG Changed line; (4) lead merged b-033 (76e70b7), `./test.sh` 462 passed. Follow-up: Reset All Settings also gives off (consistent).
+
 ### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
 - Done when:
