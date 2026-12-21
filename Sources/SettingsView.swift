@@ -37,13 +37,14 @@ struct SettingsView: View {
     let preview: WindowState
     let location: LocationService
     let updates: UpdateChecker
+    @Bindable var navigator: SettingsNavigator
     var exportFrame: () -> Void
 
-    @State private var pane: Pane = Pane.parse(UserDefaults.standard.string(forKey: "settingsPane")) ?? .colors
+    private var pane: Pane { navigator.pane }
 
     var body: some View {
         NavigationSplitView {
-            List(Pane.allCases, selection: $pane) { p in
+            List(Pane.allCases, selection: $navigator.pane) { p in
                 Label {
                     Text(p.title)
                 } icon: {
