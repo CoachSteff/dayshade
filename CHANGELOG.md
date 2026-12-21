@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Changed
+
+- The website shows its Settings pictures in light or dark to match your system, taken from version 1.5.0, and mentions moving logos with the keyboard (B-013).
+
 ## [1.5.0] - 2026-12-21
 
 ### Added

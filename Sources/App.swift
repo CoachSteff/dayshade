@@ -32,8 +32,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 let page = UserDefaults.standard.bool(forKey: "snapshotSidebar")
                     ? views.min { $0.bounds.width < $1.bounds.width }
                     : views.max { $0.bounds.width * $0.bounds.height < $1.bounds.width * $1.bounds.height }
+                // `-snapshotScale 2` renders at twice the point size, for sharp pictures on Retina screens.
+                let scale = max(1, UserDefaults.standard.integer(forKey: "snapshotScale"))
                 if let view = page ?? content,
-                   let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                   let rep = NSBitmapImageRep(bitmapDataPlanes: nil,
+                                              pixelsWide: Int(view.bounds.width) * scale, pixelsHigh: Int(view.bounds.height) * scale,
+                                              bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                              colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) {
+                    rep.size = view.bounds.size
                     view.cacheDisplay(in: view.bounds, to: rep)
                     // Lay it on the window background, so text drawn on a clear page stays readable.
                     var background = CGColor(gray: 1, alpha: 1)
@@ -42,7 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                     }
                     if let flat = rep.copy() as? NSBitmapImageRep, let context = NSGraphicsContext(bitmapImageRep: flat),
                        let cg = rep.cgImage {
-                        let rect = CGRect(x: 0, y: 0, width: flat.pixelsWide, height: flat.pixelsHigh)
+                        let rect = CGRect(origin: .zero, size: flat.size)   // points: the context is already scaled to pixels
                         context.cgContext.clear(rect)
                         context.cgContext.setFillColor(background)
                         context.cgContext.fill(rect)

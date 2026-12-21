@@ -113,7 +113,7 @@
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 15l2.5-5 2 3.5 1.5-2L16.5 15z"/></svg>
           <h3>Your brand on screen</h3>
-          <p>Place your own logos in SVG, PDF or PNG on a simple grid, and make colour schemes in your brand colours to share with your team.</p>
+          <p>Place your own logos in SVG, PDF or PNG on a simple grid, with the mouse, the keyboard or VoiceOver, and make colour schemes in your brand colours to share with your team.</p>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" class="fill"/></svg>
@@ -143,14 +143,20 @@
       <p class="section-lead">A live preview at the top of Settings shows every change as you make it.</p>
       <div class="settings">
         <figure>
-          <img src="img/settings-colours.webp" width="1200" height="1810" loading="lazy"
-               alt="The Colours pane in Dayshade Settings: appearance, a grid of colour schemes, sliders for motion, vibrance and grain, and the time of day.">
+          <picture>
+            <source srcset="img/settings-colours-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/settings-colours-light.webp" width="1188" height="1818" loading="lazy"
+                 alt="The Colours pane in Dayshade Settings: appearance, a grid of colour schemes, sliders for motion, vibrance, dark mode depth and grain, and the time of day.">
+          </picture>
           <figcaption><strong>Colours.</strong> Pick a scheme, tune the feel, and try any hour of the day.</figcaption>
         </figure>
         <figure>
-          <img src="img/settings-logos.webp" width="1200" height="1874" loading="lazy"
-               alt="The Logos pane in Dayshade Settings: the CoachSteff logo, a placement grid with the logo marked in violet, and options for colour and opacity.">
-          <figcaption><strong>Logos.</strong> Drag a logo into place on the grid and choose how it looks.</figcaption>
+          <picture>
+            <source srcset="img/settings-logos-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/settings-logos-light.webp" width="1188" height="1644" loading="lazy"
+                 alt="The Logos pane in Dayshade Settings: the CoachSteff logo, a placement grid with the logo marked in violet, and options for colour and opacity.">
+          </picture>
+          <figcaption><strong>Logos.</strong> Drag a logo into place on the grid, or move and resize it with the arrow keys, and choose how it looks.</figcaption>
         </figure>
       </div>
     </section>
