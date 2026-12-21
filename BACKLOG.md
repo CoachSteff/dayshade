@@ -6,14 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-013 Bring the website up to date with v1.5.0 and fully light/dark  `P2`
-- Added: 2026-12-21 · source: Steff, session 261221-long-heron
-- Done when:
-  1. The two Settings screenshots exist in a light and a dark version made from the v1.5.0 build, and the page shows the light one in light mode and the dark one in dark mode (`<picture>` with `prefers-color-scheme`).
-  2. The page text mentions v1.5.0's keyboard and VoiceOver placement; nothing on it contradicts the app.
-  3. Rendered with Playwright `--color-scheme light` and `dark`, every section follows the scheme; the lead reviews both renders.
-  4. The live files at dayshade.coachsteff.live equal `website/` (rsync checksum dry run lists nothing) and the page answers 200.
-- Started: 2026-12-21
 
 
 
@@ -32,6 +24,15 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-013 Bring the website up to date with v1.5.0 and fully light/dark  `P2`
+- Added: 2026-12-21 · source: Steff, session 261221-long-heron
+- Done when:
+  1. The two Settings screenshots exist in a light and a dark version made from the v1.5.0 build, and the page shows the light one in light mode and the dark one in dark mode (`<picture>` with `prefers-color-scheme`).
+  2. The page text mentions v1.5.0's keyboard and VoiceOver placement; nothing on it contradicts the app.
+  3. Rendered with Playwright `--color-scheme light` and `dark`, every section follows the scheme; the lead reviews both renders.
+  4. The live files at dayshade.coachsteff.live equal `website/` (rsync checksum dry run lists nothing) and the page answers 200.
+- Started: 2026-12-21
+- Done: 2026-12-21 · evidence: (1) four WebP pictures from the 1.5.0 build at 2x (`-snapshotScale 2`), in `<picture>` with `prefers-color-scheme`; (2) feature card and Logos caption mention keyboard and VoiceOver placement; (3) lead reviewed Playwright renders with colour scheme light and dark, locally and live: header, hero, cards, Settings pictures, install and footer all follow the scheme; (4) deployed with rsync; checksum dry run lists nothing, `/` and the four pictures answer 200, the old pictures 404 · commit 70a51f5
 ### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-20 · source: Steff, session 261220-windy-puma
 - Done when (original):
