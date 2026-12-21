@@ -6,35 +6,69 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-
-## Ready
 ### B-010 Add an About pane to Settings with the "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-20 · source: Steff, session 261220-windy-puma
-- Done when:
+- Done when (original):
   1. `Pane` gains an `about` case, last in the sidebar, with its own symbol and tint; selecting it shows the app name, icon, version and build read from the bundle (no hard-coded version).
   2. The pane carries the same facts as `showAbout()` in `Sources/App.swift` (tagline, "Designed by CoachSteff", copyright, AGPL and CC BY-SA licences, logo exclusion, website and source links as clickable links) from one shared source, so the menu's About panel and the pane cannot drift.
   3. Signature and layout follow the Swift/macOS guidance of designed-by-coachsteff (its B-019) once that exists; until then they match the footer of dayshade.coachsteff.live in wording and link targets.
   4. `-snapshotSettings` renders the About pane in light and dark mode and the shots are checked.
   5. `./build.sh` and `./test.sh` pass with no new warnings.
+- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
+  1. `Pane.about`, last in the sidebar, own symbol and tint; name, icon, version and build read from the bundle; no hard-coded version string in Swift.
+  2. Pane and `showAbout()` read one shared source (tagline, signature, copyright, AGPL and CC BY-SA text, logo exclusion, website and source links); `Tests/AboutTests.swift` checks each fact and that version and build come from the dictionary passed in.
+  3. Designed-by-coachsteff B-019 still open (checked 2026-12-21), so wording and links match the website footer: CoachSteff -> https://coachsteff.live, website, GitHub source, LICENSE, LICENSE-DOCS.
+  4. `-snapshotSettings -settingsPane about -forceAppearance light|dark` and the general pane captured; the lead reviews the images on Opus.
+  5. `./build.sh` 0 warnings (baseline 0), `./test.sh` passes.
 - Notes: depends on designed-by-coachsteff B-019 for criterion 3; the menu's About panel already exists at `Sources/App.swift:222`.
 - Promoted: 2026-12-20 · by: 261220-windy-puma
+- Started: 2026-12-21
+- Sprint: 261221-long-heron · worker: 261221-young-glade · attempt: 1 · model: claude-opus-5-5
+
 ### B-007 Make logo and bar placement usable without a mouse  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when: keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
+- Done when (original): keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
+- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
+  1. Move and resize clamping lives outside the views, shared by drag and keyboard; `Tests/GridPlacementTests.swift` covers all four edges, grid-edge and minimum-size resize, and a locked zone left unchanged.
+  2. Keyboard only: logo and custom-bar rows reachable and selectable (Tab with Full Keyboard Access, Space/Return); with the grid focused, arrows move one cell and a documented modifier plus arrows resizes one cell, within 24 x 16.
+  3. VoiceOver: label with the name, value with position and size, named move and resize actions; a system-following bar reads "follows the system" and has no such actions.
+  4. Drag and snap presets unchanged; existing tests pass.
+  5. `-snapshotSettings` of the logos and bars panes in light and dark; the lead reviews the images on Opus.
+  6. README says how to move and resize with the keyboard.
+  7. `./build.sh` 0 warnings (baseline 0), `./test.sh` passes.
 - Notes: `Sources/GridPicker.swift` provides drag gestures and snap presets but no equivalent precise move or resize control; Settings rows use tap gestures for selection.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-21
+- Sprint: 261221-long-heron · worker: 261221-windy-flow · attempt: 1 · model: claude-opus-5-5
 
 ### B-008 Release display observers when wallpaper windows are rebuilt  `P3`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when: repeated display connect/disconnect and layout changes leave one occlusion observer per current wallpaper window and none for retired windows; current windows still pause and resume as visibility changes.
+- Done when (original): repeated display connect/disconnect and layout changes leave one occlusion observer per current wallpaper window and none for retired windows; current windows still pause and resume as visibility changes.
+- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
+  1. Observer tokens are kept per window and removed on rebuild and at termination; retired panels are closed.
+  2. `Tests/WindowObserversTests.swift` rebuilds 2 -> 1 -> 3 -> 3 windows and checks the live observer count equals the window count each time; a retired window's notification no longer reaches a handler, a current one's does.
+  3. `buildWindows()` uses that type; occlusion still sets visibility for current windows.
+  4. `./build.sh` 0 warnings (baseline 0), `./test.sh` passes.
 - Notes: `Sources/App.swift`, `buildWindows` registers block-based occlusion observers that capture per-display state but discards the tokens when window sets are replaced.
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-21
+- Sprint: 261221-long-heron · worker: 261221-warm-gem · attempt: 1 · model: claude-sonnet-5-5
 
 ### B-011 Document how agents check the running app without a mouse  `P3`
 - Added: 2026-12-20 · source: sprint 261220-calm-glade (B-004's worker could not do its live check; the lead did it with UI scripting)
-- Done when: the README testing section describes, under the desktop lock with a `defaults export`/`import` round trip, how to (a) open Settings on a pane (`-openSettings YES -settingsPane colors`), (b) find and press Settings controls with System Events, (c) capture only Dayshade's windows with `screencapture -l <window id>`, never the full screen; and following it reproduces B-004's four checks (slider and Now, in Settings and on the desktop).
+- Done when (original): the README testing section describes, under the desktop lock with a `defaults export`/`import` round trip, how to (a) open Settings on a pane (`-openSettings YES -settingsPane colors`), (b) find and press Settings controls with System Events, (c) capture only Dayshade's windows with `screencapture -l <window id>`, never the full screen; and following it reproduces B-004's four checks (slider and Now, in Settings and on the desktop).
+- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
+  1. The README testing section describes, in order: take the desktop lock, `defaults export`, (a) open Settings on a pane by launch arguments, (b) press controls and move the slider with System Events (osascript example), (c) capture only Dayshade's windows with `screencapture -l` and the command that finds the id, `defaults import`, quit, release the lock; and says never to capture the full screen.
+  2. Following it literally on the branch build reproduces B-004's four checks (slider and Now, Settings and desktop) at a daylight hour, with four window captures; the lead reviews them on Opus.
+  3. Defaults after the run equal the backup (diff of exports); no started instance left running.
+  4. `./build.sh` 0 warnings, `./test.sh` passes; no Swift source changed.
 - Notes: pick an hour in daylight for colour checks; in December 06:30 and 18:00 both render night colours. Accessibility names of SwiftUI buttons are empty, so controls are found by order.
 - Promoted: 2026-12-20 · by: 261220-calm-glade
+- Started: 2026-12-21
+- Sprint: 261221-long-heron · worker: 261221-tidy-bamboo · attempt: 1 · model: claude-opus-5-5
+
+
+## Ready
 
 ## Open
 
