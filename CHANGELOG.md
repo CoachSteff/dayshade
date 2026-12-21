@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Fixed
+
+- Connecting, disconnecting or rearranging displays no longer leaves observers of old wallpaper windows behind (B-008).
+
 ## [1.4.1] - 2026-12-20
 
 ### Fixed

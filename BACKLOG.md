@@ -41,18 +41,6 @@ last_groomed: 2026-12-15
 - Started: 2026-12-21
 - Sprint: 261221-long-heron · worker: 261221-windy-flow · attempt: 1 · model: claude-opus-5-5
 
-### B-008 Release display observers when wallpaper windows are rebuilt  `P3`
-- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when (original): repeated display connect/disconnect and layout changes leave one occlusion observer per current wallpaper window and none for retired windows; current windows still pause and resume as visibility changes.
-- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
-  1. Observer tokens are kept per window and removed on rebuild and at termination; retired panels are closed.
-  2. `Tests/WindowObserversTests.swift` rebuilds 2 -> 1 -> 3 -> 3 windows and checks the live observer count equals the window count each time; a retired window's notification no longer reaches a handler, a current one's does.
-  3. `buildWindows()` uses that type; occlusion still sets visibility for current windows.
-  4. `./build.sh` 0 warnings (baseline 0), `./test.sh` passes.
-- Notes: `Sources/App.swift`, `buildWindows` registers block-based occlusion observers that capture per-display state but discards the tokens when window sets are replaced.
-- Promoted: 2026-12-20 · by: 261220-fluid-heron
-- Started: 2026-12-21
-- Sprint: 261221-long-heron · worker: 261221-warm-gem · attempt: 1 · model: claude-sonnet-5-5
 
 ### B-011 Document how agents check the running app without a mouse  `P3`
 - Added: 2026-12-20 · source: sprint 261220-calm-glade (B-004's worker could not do its live check; the lead did it with UI scripting)
@@ -75,6 +63,18 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-008 Release display observers when wallpaper windows are rebuilt  `P3`
+- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
+- Done when (original): repeated display connect/disconnect and layout changes leave one occlusion observer per current wallpaper window and none for retired windows; current windows still pause and resume as visibility changes.
+- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
+  1. Observer tokens are kept per window and removed on rebuild and at termination; retired panels are closed.
+  2. `Tests/WindowObserversTests.swift` rebuilds 2 -> 1 -> 3 -> 3 windows and checks the live observer count equals the window count each time; a retired window's notification no longer reaches a handler, a current one's does.
+  3. `buildWindows()` uses that type; occlusion still sets visibility for current windows.
+  4. `./build.sh` 0 warnings (baseline 0), `./test.sh` passes.
+- Notes: `Sources/App.swift`, `buildWindows` registers block-based occlusion observers that capture per-display state but discards the tokens when window sets are replaced.
+- Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-21
+- Done: 2026-12-21 · evidence: (1) `Sources/WindowObservers.swift` keeps one token per window; `buildWindows` removes them and closes retired panels, `applicationWillTerminate` removes them (read in the diff); (2) `Tests/WindowObserversTests.swift` 2 -> 1 -> 3 -> 3 counts, retired windows get no delivery, current ones do; `./test.sh` 88 passed, 0 failed on main after merge; (3) `buildWindows` calls `occlusionObservers.observe` with the unchanged handler; (4) `./build.sh` 0 warnings · commit ee3da2a, merge 132236f
 ### B-006 Report render command errors without crashing or launching the app  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.
