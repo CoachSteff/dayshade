@@ -108,7 +108,7 @@ struct WallSettings: Codable, Equatable {
     var bars: [BarItem] = []
     var overlaysHidden = false
     var showMenuIcon = true
-    var presentingShortcut = false   // ⌃⌥⌘P toggles presenting mode from anywhere
+    var presentingKey = Shortcut.presentingDefault   // toggles presenting mode from anywhere; `.unset` for none
     var syncSystemWallpaper = false
     var loginScreenLogos = false     // only used by the system wallpaper sync
     var loginScreenBars = false
@@ -149,6 +149,13 @@ struct WallSettings: Codable, Equatable {
            var list = merged["schemes"] as? [[String: Any]] {
             list.append(["id": "custom", "name": "Custom", "colors": old, "builtin": false])
             merged["schemes"] = list
+        }
+        // Before the shortcut could be recorded, ⌃⌥⌘P was an on/off switch (off by default). Keep that choice:
+        // on gives ⌃⌥⌘P, off or never set gives no shortcut, so nobody gets a hot key they had turned off.
+        if stored["presentingKey"] == nil {
+            let on = stored["presentingShortcut"] as? Bool ?? false
+            let key = on ? Shortcut.presentingDefault : .unset
+            merged["presentingKey"] = ["keyCode": key.keyCode, "modifiers": key.modifiers]
         }
         guard let mergedData = try? JSONSerialization.data(withJSONObject: merged),
               let settings = try? JSONDecoder().decode(WallSettings.self, from: mergedData)

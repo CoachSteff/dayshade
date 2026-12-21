@@ -106,7 +106,9 @@ Every item is a zone on a 24 × 16 grid that stands for your main screen. Violet
 Menu bar strips and Dock shelves follow the real menu bar and Dock, so they can be selected but not moved. A Dock shelf hides while the Dock hides itself.
 
 **General**
-Open at login, menu bar icon, *Hide desktop icons* with an optional global shortcut (⌃⌥⌘P, off by default, no extra permissions needed), pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
+Open at login, menu bar icon, *Hide desktop icons* with a global keyboard shortcut you choose (⌃⌥⌘P unless you record another; no extra permissions needed), pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
+
+To change the shortcut, click it under *Presenting › Keyboard shortcut* and press the new combination; Esc keeps the old one, and ✕ removes it. A shortcut needs ⌘, ⌃ or ⌥, so it can't fire while you type. If another app or macOS already uses the combination, Settings says so and the old shortcut stays. The menu shows the current shortcut next to *Hide Desktop Icons*. Settings from before 1.9 keep what you had: the old shortcut switch on gives ⌃⌥⌘P, off gives none.
 
 **Updates**
 *Check for updates automatically* is on by default. See [Update check](#update-check) below for what it asks and why.
