@@ -145,7 +145,7 @@ Add `--dark` for dark mode. It uses your saved settings. `--size` takes `WIDTHxH
 | `-simulatedHour 19.5` | Pins the clock to that hour |
 | `-forceAppearance dark` | Ignores the system appearance |
 | `-presenting YES` | Starts with the desktop icons hidden |
-| `-openSettings YES -settingsPane colors` | Opens Settings at launch, on that pane (`colors`, `logos`, `bars`, `general` or `about`) |
+| `-openSettings YES -settingsPane colors` | Opens Settings at launch, on that pane (`colors` or `colours`, `logos`, `bars`, `general` or `about`) |
 | `-simulatedAppVersion 1.5.0` | Compares releases as if this version were running (the request itself still names the real version) |
 | `-simulatedLatestVersion 9.9.9` | Answers the update check with this release instead of asking GitHub: no network, nothing stored. With `-snapshotSettings` it is the only way an update notice appears in the picture |
 | `-snapshotSettings out.png -settingsPane logos` | Saves a picture of a Settings pane (`colors`, `logos`, `bars`, `general`, `about`) and quits; it follows `-forceAppearance`, `-snapshotSidebar YES` saves the sidebar instead, and `-snapshotScale 2` renders at twice the size for Retina screens |
@@ -176,7 +176,7 @@ You need: a build (`./build.sh`), Accessibility permission for the app that runs
    pid=$!; sleep 4
    ```
 
-4. **Find and press controls with System Events.** SwiftUI buttons carry no accessibility name, so find controls by role and order. On the Colors pane the *Time of day* slider is the last `AXSlider` in the window, and the two `AXButton`s right after it are *Now* and *Play a day*. Save this script once:
+4. **Find and press controls with System Events.** SwiftUI buttons carry no accessibility name, so find controls by role and order. On the Colours pane the *Time of day* slider is the last `AXSlider` in the window, and the two `AXButton`s right after it are *Now* and *Play a day*. Save this script once:
 
    ```bash
    cat > /tmp/dayshade-time.applescript <<'EOF'
