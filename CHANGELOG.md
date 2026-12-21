@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Added
+
+- On first launch Dayshade starts from the main city of your Mac's time zone instead of always Brussels, without the network or a location prompt (B-029)
+
 ### Changed
 
 - The Colours pane is now spelled the British way in the Settings sidebar and window title; `-settingsPane colours` works too (B-028)

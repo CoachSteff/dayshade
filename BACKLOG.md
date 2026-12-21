@@ -1,27 +1,19 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 32
+next_id: 33
 last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
-- Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
-- Done when:
-  1. A fresh install (no `settings.v1`) starts with a manual place derived from `TimeZone.current` (the zone's main city, its country, and its coordinates), not Brussels, and the sun and colours use those coordinates.
-  2. Unchanged: existing saved settings, including ones written before this change, keep their place exactly; a test decodes a saved settings blob and checks the place is not replaced.
-  3. The mapping is a pure function of a zone identifier outside the views; `Tests/` covers at least Europe/Brussels, Europe/London, America/New_York, Asia/Tokyo, Australia/Sydney, and an unknown zone (and `UTC`/`GMT`) falling back to Brussels.
-  4. No network and no location prompt; the user can still switch to "Use my location" or search.
-  5. Checked under the desktop lock: with the defaults domain backed up and emptied, `TZ=America/New_York` launch shows "New York" in Settings › Colours › Time of day (a `-snapshotSettings` of Colours and a `screencapture -l` of the real window); defaults restored afterwards; the lead reviews the pictures on Opus. README mentions the default.
-  6. `./build.sh` 0 warnings, `./test.sh` passes.
-- Notes: `Sources/Settings.swift:103-105` defaults to Brussels; macOS ships no zone-to-coordinate table, so a small built-in table of zone main cities is expected.
-- Sharpened: 2026-12-21 by sprint 261221-broad-puma
-- Started: 2026-12-21
-- Sprint: 261221-broad-puma · worker: 261221-steady-eclipse · attempt: 1 · model: claude-opus-5-5
-
 ## Ready
 ## Open
+### B-032 Let Reset All Settings start from the time-zone place too  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
+- Done when: after Settings › General › Reset All Settings, the place is `ZonePlace.forZone(TimeZone.current.identifier)` as on a fresh install, not always Brussels; a test covers it; `./test.sh` passes.
+- Notes: B-029 limited the time-zone place to fresh installs; Reset still uses `WallSettings()` (Brussels).
+- Checked: 2026-12-21
+
 ### B-031 Show the pane name as the Settings window title from the first moment  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
 - Done when: launched with `-openSettings YES -settingsPane colors`, the real window's title reads "Colours" before any pane switch (a `screencapture -l` under the desktop lock), as it already does after a switch; `./test.sh` passes.
@@ -53,6 +45,20 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
+- Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
+- Done when:
+  1. A fresh install (no `settings.v1`) starts with a manual place derived from `TimeZone.current` (the zone's main city, its country, and its coordinates), not Brussels, and the sun and colours use those coordinates.
+  2. Unchanged: existing saved settings, including ones written before this change, keep their place exactly; a test decodes a saved settings blob and checks the place is not replaced.
+  3. The mapping is a pure function of a zone identifier outside the views; `Tests/` covers at least Europe/Brussels, Europe/London, America/New_York, Asia/Tokyo, Australia/Sydney, and an unknown zone (and `UTC`/`GMT`) falling back to Brussels.
+  4. No network and no location prompt; the user can still switch to "Use my location" or search.
+  5. Checked under the desktop lock: with the defaults domain backed up and emptied, `TZ=America/New_York` launch shows "New York" in Settings › Colours › Time of day (a `-snapshotSettings` of Colours and a `screencapture -l` of the real window); defaults restored afterwards; the lead reviews the pictures on Opus. README mentions the default.
+  6. `./build.sh` 0 warnings, `./test.sh` passes.
+- Notes: `Sources/Settings.swift:103-105` defaults to Brussels; macOS ships no zone-to-coordinate table, so a small built-in table of zone main cities is expected.
+- Sharpened: 2026-12-21 by sprint 261221-broad-puma
+- Started: 2026-12-21
+- Done: 2026-12-21 · evidence: (1) `WallSettings.load()` uses `fresh(zone:)` only when `settings.v1` is absent (`Sources/Settings.swift:118-136`); lead saw the real window launched under `TZ=America/New_York` with an empty domain show "New York, United States 40.71°, -74.01°", sunrise 7:18 and sunset 16:32 (New York's for today); (2) tests keep a saved Ghent place and keep Brussels for an old blob without a place; Steff's own domain read back after the run as her own place, auto; (3) `Sources/ZonePlace.swift`, 243 zones, lead checked every coordinate falls in its region; tests cover the named zones, UTC, GMT, Etc and unknown; (4) no network or location API in the change, location and search tests unchanged; (5) snapshot and real-window pictures in sprint session data `b-029/`, README Time of day line; (6) after merge `./build.sh` 0 warnings, `./test.sh` 455/455 · commit 66606f2, merge 3fe407f
+
 ### B-027 Open each Settings pane at its top  `P2`
 - Added: 2026-12-21 · source: B-022 test on macOS 15
 - Done when:
