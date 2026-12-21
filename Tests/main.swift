@@ -20,6 +20,7 @@ MainActor.assumeIsolated {
     importTests()
     locationTests()
     renderArgumentsTests()
+    windowObserversTests()
 }
 
 print("\(passes) passed, \(failures) failed")
