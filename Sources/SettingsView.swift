@@ -6,7 +6,12 @@ import CoreLocation
 enum Pane: String, CaseIterable, Identifiable {
     case colors, logos, bars, general, about
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String { self == .colors ? "Colours" : rawValue.capitalized }
+    /// Parses a pane name from defaults or the command line; `colours` is an alias for `colors`.
+    static func parse(_ name: String?) -> Pane? {
+        guard let name = name?.lowercased() else { return nil }
+        return name == "colours" ? .colors : Pane(rawValue: name)
+    }
     var symbol: String {
         switch self {
         case .colors: "paintpalette.fill"
@@ -34,7 +39,7 @@ struct SettingsView: View {
     let updates: UpdateChecker
     var exportFrame: () -> Void
 
-    @State private var pane: Pane = Pane(rawValue: UserDefaults.standard.string(forKey: "settingsPane") ?? "") ?? .colors
+    @State private var pane: Pane = Pane.parse(UserDefaults.standard.string(forKey: "settingsPane")) ?? .colors
 
     var body: some View {
         NavigationSplitView {

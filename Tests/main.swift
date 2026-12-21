@@ -24,6 +24,7 @@ MainActor.assumeIsolated {
     gridPlacementTests()
     aboutTests()
     updateCheckTests()
+    paneTests()
 }
 
 print("\(passes) passed, \(failures) failed")
