@@ -226,6 +226,11 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 }
 .copy:hover { background: rgba(255, 255, 255, 0.22); }
 .note { color: var(--muted); font-size: 1rem; }
+.install h3 { margin-top: 0; }
+.steps { padding-left: 1.3em; margin: 0; }
+.steps li { margin-bottom: 14px; }
+.steps li::marker { color: var(--accent-text); font-weight: 700; }
+.install.build { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
 
 /* ---------- Made by ---------- */
 

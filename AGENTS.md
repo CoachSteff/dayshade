@@ -7,6 +7,7 @@ Pointers only; the substance lives in the documents below.
 - What changed per version: [CHANGELOG.md](CHANGELOG.md)
 - Build and install: `./build.sh` (add `install` to copy to ~/Applications and launch)
 - Signed and notarized build: `./build.sh release`, described in the README under "Release build"
+- Website: `tools/deploy-website.sh` after every release and every change in `website/`
 - Tests: `./test.sh`, described in the README
 - Badges and website pills: `swift tools/badges.swift` after a version bump or badge change; `./test.sh` checks them
 - Visual checks without screen recording: `--render` and `-snapshotSettings`, both in the README

@@ -50,8 +50,8 @@
       <p class="tagline">A calm, branded desktop for every screen you share.</p>
       <p class="lead">You switch screens or start sharing, and the whole room sees your desktop. Dayshade makes that moment look neat: soft colours that are easy on the eyes, your own logo in place, and a background that quietly follows the time of day.</p>
       <p class="buttons">
-        <a class="button primary" href="https://github.com/CoachSteff/dayshade">View on GitHub</a>
-        <a class="button" href="#install">How to install</a>
+        <a class="button primary" href="https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg">Download for Mac</a>
+        <a class="button" href="https://github.com/CoachSteff/dayshade">View on GitHub</a>
       </p>
       <!-- badges:start -->
       <ul class="pills" aria-label="Project facts">
@@ -186,10 +186,27 @@
 
     <section class="wrap" id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install</h2>
-      <p class="section-lead">For now you build Dayshade from its source code. It takes two commands and about a minute. There is no download yet.</p>
+      <p class="section-lead">Free, signed and notarized by Apple. For macOS 15 Sequoia or later on a Mac with Apple silicon. <a href="#build">Developers can build it from source</a>.</p>
       <div class="install">
         <div>
-          <h3>You need</h3>
+          <h3>Download</h3>
+          <p><a class="button primary" href="https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg">Download for Mac</a></p>
+          <p class="note">Always the latest version, as a disk image. Older versions and the changelog are on <a href="https://github.com/CoachSteff/dayshade/releases">GitHub</a>.</p>
+        </div>
+        <div>
+          <h3>Then</h3>
+          <ol class="steps">
+            <li><strong>Open <code>Dayshade.dmg</code></strong> and drag Dayshade onto the Applications folder.</li>
+            <li><strong>Open Dayshade from Applications.</strong> The first time, macOS says it was downloaded from the internet and that Apple checked it; click <em>Open</em>.</li>
+            <li><strong>Look for the sun icon</strong> in the menu bar. To start Dayshade with your Mac, turn on <em>Open at login</em> in Settings.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="install build" id="build">
+        <div>
+          <h3>Build it yourself</h3>
+          <p class="note">For developers who want to read or change the code. You need:</p>
           <ul class="checklist">
             <li>macOS 15 Sequoia or later</li>
             <li>A Mac with Apple silicon</li>
@@ -197,12 +214,12 @@
           </ul>
         </div>
         <div>
-          <h3>Then, in Terminal</h3>
+          <h3>In Terminal</h3>
           <p class="step">1. Download the code</p>
           <div class="code"><pre><code>git clone https://github.com/CoachSteff/dayshade.git</code></pre><button type="button" class="copy">Copy</button></div>
           <p class="step">2. Build, install and start it</p>
           <div class="code"><pre><code>cd dayshade &amp;&amp; ./build.sh install</code></pre><button type="button" class="copy">Copy</button></div>
-          <p class="note">Dayshade lands in your Applications folder and a sun icon appears in the menu bar. To start it with your Mac, turn on <em>Open at login</em> in Settings.</p>
+          <p class="note">It takes about a minute, with nothing else to download. Dayshade lands in your Applications folder and starts.</p>
         </div>
       </div>
     </section>

@@ -48,9 +48,13 @@ It runs as a small menu bar app. It sits at desktop level, so your desktop icons
 ## Requirements
 
 - macOS 15 Sequoia or later, on Apple silicon
-- Xcode command line tools to build it (`xcode-select --install`)
+- Xcode command line tools, only to build it yourself (`xcode-select --install`)
 
 ## Install
+
+**[Download Dayshade for Mac](https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg)** (always the latest version, signed and notarized by Apple). Open `Dayshade.dmg`, drag Dayshade onto Applications and open it from there. The first time, macOS asks whether to open an app downloaded from the internet; click **Open**. Older versions are on the [releases page](https://github.com/CoachSteff/dayshade/releases).
+
+### Build it yourself
 
 ```bash
 git clone https://github.com/CoachSteff/dayshade.git
@@ -258,6 +262,11 @@ It needs two things in the keychain of the Mac that builds:
 - a notarytool profile named `cs-workx-notary`, made once from an App Store Connect API key: `xcrun notarytool store-credentials cs-workx-notary --key <AuthKey.p8> --key-id <key id> --issuer <issuer id>`.
 
 `DAYSHADE_SIGN_IDENTITY` and `DAYSHADE_NOTARY_PROFILE` override both names. `Resources/Dayshade.entitlements` grants the hardened runtime access to Location Services; without it the location prompt never appears. To check a result: `spctl --assess --type execute -vv build/Dayshade.app` says `source=Notarized Developer ID`, and `xcrun stapler validate build/Dayshade.app` passes.
+
+Publishing a release, after the release skill's tag:
+
+1. `gh release create vX.Y.Z` with three files: `Dayshade.dmg` (exactly this name: the website's and README's download link, `releases/latest/download/Dayshade.dmg`, depends on it), `Dayshade-X.Y.Z.dmg` and `Dayshade-X.Y.Z.zip`.
+2. `tools/deploy-website.sh` publishes `website/` and checks that the live site matches it, shows the new version and has the download link. `tools/deploy-website.sh --check` only checks.
 
 Settings are stored in the user defaults domain `io.github.coachsteff.dayshade`. Logos you add are copied to `~/Library/Application Support/Dayshade/Logos`.
 
