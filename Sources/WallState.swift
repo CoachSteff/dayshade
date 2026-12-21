@@ -58,7 +58,7 @@ final class WallState {
             phaseAnchor += now.timeIntervalSince(phaseAnchorTime) * old.motion
             phaseAnchorTime = now
         }
-        if old.scheme != settings.scheme || old.latitude != settings.latitude || old.longitude != settings.longitude {
+        if old.scheme != settings.scheme || old.theme != settings.theme || old.latitude != settings.latitude || old.longitude != settings.longitude {
             fromPalette = basePalette(old, at: now)
             paletteChanged = now
         }
@@ -186,10 +186,7 @@ final class WallState {
 
     private func basePalette(_ s: WallSettings, at now: Date) -> (Palette, Double) {
         let sun = sunPosition(at: clock(at: now), latitude: s.latitude, longitude: s.longitude)
-        let lookup = { (id: String) in
-            s.schemes.first { $0.id == id }?.palette ?? ColorSchemeItem.builtins.first { $0.id == id }!.palette
-        }
-        let (cycle, night) = paletteForSun(sun, lookup)
+        let (cycle, night) = paletteForSun(sun, s.cyclePalette)
         if s.scheme == "cycle" { return (cycle, night) }
         return (s.schemes.first { $0.id == s.scheme }?.palette ?? cycle, night)
     }
@@ -197,7 +194,8 @@ final class WallState {
     /// The palette to draw now, crossfading for 1.5 s after the scheme changes.
     func palette(at now: Date) -> (Palette, Double) {
         let target = basePalette(settings, at: now)
-        guard let from = fromPalette else { return target }
+        // A frame for a moment before the change (a `--render --hour` of earlier today) has no crossfade to show.
+        guard let from = fromPalette, now >= paletteChanged else { return target }
         let p = min(1, max(0, now.timeIntervalSince(paletteChanged) / 1.5))
         if p >= 1 { return target }
         let s = p * p * (3 - 2 * p)

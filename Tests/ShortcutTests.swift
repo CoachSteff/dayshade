@@ -88,15 +88,15 @@ import Carbon.HIToolbox
 
     // Next colour scheme: Day Cycle, then each scheme in menu order, then back to Day Cycle.
     var order = WallSettings()
-    let ids = ["cycle"] + order.schemes.map(\.id)
-    check(order.schemeOrder == ids && ids.count > 2, "menu order is Day Cycle, then the schemes")
+    let ids = ["cycle"] + Theme.classic.schemeIDs
+    check(order.schemeOrder == ids && ids.count == 8, "menu order is Day Cycle, then the theme's schemes")
     var seen: [String] = []
     for _ in ids { seen.append(order.scheme); order.scheme = order.nextScheme }
     check(seen == ids && order.scheme == "cycle", "steps through every scheme in order and wraps to Day Cycle")
     order.scheme = "deleted-scheme"
     check(order.nextScheme == ids[1], "an unknown scheme counts as Day Cycle")
     order.schemes.append(ColorSchemeItem(id: "mine", name: "Mine", colors: order.schemes[0].colors))
-    order.scheme = order.schemes[order.schemes.count - 2].id
+    order.scheme = "night"
     check(order.nextScheme == "mine", "a scheme of your own comes after the built-ins")
     order.scheme = "mine"
     check(order.nextScheme == "cycle", "after the last scheme comes Day Cycle")

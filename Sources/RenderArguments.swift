@@ -7,6 +7,8 @@ struct RenderRequest: Equatable {
     var dark: Bool
     var width: Double
     var height: Double
+    /// `--theme dune`: renders that theme's day cycle instead of the saved scheme.
+    var theme: String? = nil
 }
 
 /// Why a `--render` command line was refused. Each case is a usage error (exit 2).
@@ -15,6 +17,7 @@ enum RenderArgumentError: Error, Equatable {
     case missingValue(String)
     case invalidSize(String)
     case invalidHour(String)
+    case invalidTheme(String)
 
     var message: String {
         switch self {
@@ -26,11 +29,13 @@ enum RenderArgumentError: Error, Equatable {
             return "--size must be WIDTHxHEIGHT with two positive numbers, for example 2560x1600, got '\(raw)'"
         case .invalidHour(let raw):
             return "--hour must be a number, for example 7.5, got '\(raw)'"
+        case .invalidTheme(let raw):
+            return "--theme must be one of " + Theme.all.map(\.id).joined(separator: ", ") + ", got '\(raw)'"
         }
     }
 }
 
-let renderUsage = "usage: Dayshade --render <out.png> [--hour <hours>] [--dark] [--size <width>x<height>]"
+let renderUsage = "usage: Dayshade --render <out.png> [--hour <hours>] [--dark] [--size <width>x<height>] [--theme <theme>]"
 
 /// Reads the `--render` options from the full argument list (including the program name).
 /// Returns nil when `--render` is absent, so the app launches as usual.
@@ -46,6 +51,7 @@ func parseRenderArguments(_ args: [String]) -> Result<RenderRequest, RenderArgum
     guard i + 1 < args.count, !args[i + 1].hasPrefix("-") else { return .failure(.missingPath) }
     if missing("--size") { return .failure(.missingValue("--size")) }
     if missing("--hour") { return .failure(.missingValue("--hour")) }
+    if missing("--theme") { return .failure(.missingValue("--theme")) }
 
     var width = 2560.0
     var height = 1600.0
@@ -60,8 +66,11 @@ func parseRenderArguments(_ args: [String]) -> Result<RenderRequest, RenderArgum
         hour = h
     }
 
+    let theme = value("--theme")
+    if let theme, !Theme.all.contains(where: { $0.id == theme }) { return .failure(.invalidTheme(theme)) }
+
     return .success(RenderRequest(path: args[i + 1], hour: hour, dark: args.contains("--dark"),
-                                  width: width, height: height))
+                                  width: width, height: height, theme: theme))
 }
 
 /// Parses "WIDTHxHEIGHT" into two finite, positive numbers.

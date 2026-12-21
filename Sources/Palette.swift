@@ -53,10 +53,20 @@ extension Lab {
 
     /// Deep, jewel-toned version for dark mode. Darkened oranges and yellows read as brown and darkened
     /// greens as olive, so warm hues slide towards wine-rose and greens towards teal.
-    func deepened(night: Double) -> Lab {
+    /// `natural` (the themes other than Classic, B-043) keeps blues, violets, roses and greens, and only moves the
+    /// two hues that go muddy when dark: ochre and yellow towards a softer copper, yellow-green towards leaf green.
+    /// The chroma stays calmer than Classic's; a grey (chroma 0) stays a grey either way.
+    func deepened(night: Double, natural: Bool = false) -> Lab {
         var hue = atan2(b, a) * 180 / .pi
         if hue < 0 { hue += 360 }
         let chroma = (a * a + b * b).squareRoot()
+        if natural {
+            var c = min(chroma * (0.95 - 0.2 * night), 0.11)
+            if hue >= 50 && hue < 115 { hue = 40 + (hue - 50) * 0.2; c *= 0.75 }
+            else if hue >= 115 && hue < 140 { hue = 140 + (hue - 115) * 0.2; c *= 0.8 }
+            let h = hue * .pi / 180
+            return Lab(L: 0.22 + L * 0.30 - 0.07 * night, a: c * cos(h), b: c * sin(h))
+        }
         if hue >= 20 && hue < 135 { hue = 0 + (hue - 20) * 0.15 }
         else if hue >= 135 && hue < 175 { hue = 175 + (hue - 135) * 0.1 }
         let c = min(chroma * (1.15 - 0.2 * night), 0.17)

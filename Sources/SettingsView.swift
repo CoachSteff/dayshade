@@ -242,13 +242,18 @@ struct SchemesCard: View {
 
     var body: some View {
         Card(title: "Colour schemes",
-             caption: "Day cycle blends Night, Dawn, Morning, Midday, Afternoon, Golden hour and Dusk with the sun, so editing those changes the cycle too. Pick any scheme to keep it all day.") {
+             caption: "Day cycle blends the theme's Night, Dawn, Morning, Midday, Afternoon, Golden hour and Dusk with the sun, so editing those changes the cycle too. Pick any scheme to keep it all day.") {
+            Picker("Theme", selection: Binding(get: { state.settings.theme }, set: { state.settings.selectTheme($0) })) {
+                ForEach(Theme.all) { Text($0.name).tag($0.id) }
+            }
+            .fixedSize()
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 5), spacing: 12) {
                 swatch(id: "cycle", name: "Day cycle") {
-                    LinearGradient(colors: ["dawn", "morning", "midday", "golden", "dusk", "night"].map { cyclePalette($0).colors[4].rgb.color },
+                    LinearGradient(colors: ["dawn", "morning", "midday", "golden", "dusk", "night"].map { state.settings.cyclePalette($0).colors[4].rgb.color },
                                    startPoint: .leading, endPoint: .trailing)
                 }
-                ForEach(state.settings.schemes) { scheme in
+                // The current theme's seven, then the user's own schemes, as in the menu.
+                ForEach(state.settings.schemes.filter { state.settings.schemeOrder.contains($0.id) }) { scheme in
                     swatch(id: scheme.id, name: scheme.name) { PaletteSwatch(palette: scheme.palette) }
                         .contextMenu { actions(for: scheme) }
                 }
@@ -277,13 +282,9 @@ struct SchemesCard: View {
         }
     }
 
-    private func cyclePalette(_ id: String) -> Palette {
-        state.settings.schemes.first { $0.id == id }?.palette ?? ColorSchemeItem.builtins.first { $0.id == id }!.palette
-    }
-
     private func swatch<S: View>(id: String, name: String, @ViewBuilder fill: () -> S) -> some View {
         let selected = state.settings.scheme == id
-        return Button { state.settings.scheme = id } label: {
+        return Button { state.settings.pickScheme(id) } label: {
             VStack(spacing: 6) {
                 fill()
                     .frame(height: 44)
@@ -340,7 +341,7 @@ struct SchemesCard: View {
 
     private func newScheme() {
         let (palette, _) = state.palette(at: Date())
-        let n = state.settings.schemes.filter { !$0.builtin }.count + 1
+        let n = state.settings.ownSchemes.count + 1
         add(ColorSchemeItem(id: UUID().uuidString, name: "My scheme \(n)", colors: palette.hexStrings))
     }
 

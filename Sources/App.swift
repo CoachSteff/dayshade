@@ -337,7 +337,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc private func toggleOverlays() { state.settings.overlaysHidden.toggle() }
     @objc private func previewDay() { state.playDay() }
     @objc private func nextScheme() { state.nextScheme() }
-    @objc private func pickScheme(_ sender: NSMenuItem) { state.settings.scheme = sender.representedObject as? String ?? "cycle" }
+    @objc private func pickScheme(_ sender: NSMenuItem) { state.settings.pickScheme(sender.representedObject as? String ?? "cycle") }
+    @objc private func pickThemeCycle(_ sender: NSMenuItem) {
+        state.settings.selectTheme(sender.representedObject as? String ?? "classic")
+        state.settings.scheme = "cycle"
+    }
 }
 
 extension AppDelegate: NSMenuDelegate {
@@ -375,9 +379,32 @@ extension AppDelegate: NSMenuDelegate {
         let schemes = NSMenu()
         _ = item("Next Colour Scheme", #selector(nextScheme), to: schemes, shortcut: .nextScheme)
         schemes.addItem(.separator())
-        for (id, name) in [("cycle", "Day Cycle")] + state.settings.schemes.map({ ($0.id, $0.name) }) {
+        // The current theme's schemes and the user's own on top; every theme, with its Day Cycle and seven
+        // schemes, one level down in Theme, so the list stays short however many themes there are (B-043).
+        let current = state.settings.currentTheme
+        for id in state.settings.schemeOrder {
+            let name = id == "cycle" ? "Day Cycle (\(current.name))" : state.settings.schemes.first { $0.id == id }?.name ?? id
             item(name, #selector(pickScheme(_:)), on: state.settings.scheme == id, to: schemes).representedObject = id
         }
+        schemes.addItem(.separator())
+        let themes = NSMenu()
+        for theme in Theme.all {
+            let sub = NSMenu()
+            item("Day Cycle", #selector(pickThemeCycle(_:)), on: current.id == theme.id && state.settings.scheme == "cycle",
+                 to: sub).representedObject = theme.id
+            sub.addItem(.separator())
+            for id in theme.schemeIDs {
+                let name = state.settings.schemes.first { $0.id == id }?.name ?? id
+                item(name, #selector(pickScheme(_:)), on: state.settings.scheme == id, to: sub).representedObject = id
+            }
+            let themeItem = NSMenuItem(title: theme.name, action: nil, keyEquivalent: "")
+            themeItem.state = current.id == theme.id ? .on : .off
+            themeItem.submenu = sub
+            themes.addItem(themeItem)
+        }
+        let themeMenu = NSMenuItem(title: "Theme", action: nil, keyEquivalent: "")
+        themeMenu.submenu = themes
+        schemes.addItem(themeMenu)
         let schemeItem = NSMenuItem(title: "Colour Scheme", action: nil, keyEquivalent: "")
         schemeItem.submenu = schemes
         menu.addItem(schemeItem)
