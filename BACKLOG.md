@@ -1,22 +1,11 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 31
+next_id: 32
 last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-027 Open each Settings pane at its top  `P2`
-- Added: 2026-12-21 · source: B-022 test on macOS 15
-- Done when:
-  1. After scrolling a pane's cards to the bottom, selecting another pane shows that pane from its first card; checked for Colours->Logos, Logos->General and General->Colours with a `screencapture -l` of the real Settings window before and after each switch (six captures), taken under the desktop lock; the lead reviews them on Opus.
-  2. Unchanged: the pinned preview card above the cards keeps its place and does not reload or flash on a switch, and scrolling within one pane still works.
-  3. `./build.sh` 0 warnings, `./test.sh` passes.
-- Notes: `Sources/SettingsView.swift:64` shares one ScrollView across panes; `.id(pane)` on the ScrollView or a `ScrollViewReader` reset.
-- Sharpened: 2026-12-21 by sprint 261221-broad-puma
-- Started: 2026-12-21
-- Sprint: 261221-broad-puma · worker: 261221-mild-horizon · attempt: 1 · model: claude-opus-5-5
-
 ### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
 - Done when:
@@ -33,6 +22,12 @@ last_groomed: 2026-12-15
 
 ## Ready
 ## Open
+### B-031 Show the pane name as the Settings window title from the first moment  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
+- Done when: launched with `-openSettings YES -settingsPane colors`, the real window's title reads "Colours" before any pane switch (a `screencapture -l` under the desktop lock), as it already does after a switch; `./test.sh` passes.
+- Notes: the B-027 capture `1-colors-scrolled-before.png` (session data of 261221-broad-puma) shows the title "Dayshade" on the first pane until the user switches.
+- Checked: 2026-12-21
+
 ### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-028 review
 - Done when: `-snapshotSettings x.png -settingsPane logos -snapshotSidebar YES` in light and in dark shows the selected row with its name and highlight like the real window (compared with a `screencapture -l`), not a black block; `./test.sh` passes.
@@ -58,6 +53,17 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-027 Open each Settings pane at its top  `P2`
+- Added: 2026-12-21 · source: B-022 test on macOS 15
+- Done when:
+  1. After scrolling a pane's cards to the bottom, selecting another pane shows that pane from its first card; checked for Colours->Logos, Logos->General and General->Colours with a `screencapture -l` of the real Settings window before and after each switch (six captures), taken under the desktop lock; the lead reviews them on Opus.
+  2. Unchanged: the pinned preview card above the cards keeps its place and does not reload or flash on a switch, and scrolling within one pane still works.
+  3. `./build.sh` 0 warnings, `./test.sh` passes.
+- Notes: `Sources/SettingsView.swift:64` shares one ScrollView across panes; `.id(pane)` on the ScrollView or a `ScrollViewReader` reset.
+- Sharpened: 2026-12-21 by sprint 261221-broad-puma
+- Started: 2026-12-21
+- Done: 2026-12-21 · evidence: (1) lead reviewed six real-window captures (worker run under the desktop lock): Colours, Logos and General scrolled down, then Logos, General and Colours each shown from the first card (Logos, Startup and menu bar, Appearance); (2) preview card in the same place in all six, sits outside the `.id(pane)` scope (`Sources/SettingsView.swift:83-85`), in-pane scroll read back 1; (3) after merge `./build.sh` 0 warnings, `./test.sh` 206/206 · commit d4a1a18, merge 371ac7f
+
 ### B-028 Spell the Colours pane the British way  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15
 - Done when:

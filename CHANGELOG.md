@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Fixed
+
+- Switching Settings panes now shows the new pane from its top instead of keeping the previous scroll position (B-027)
+
 ### Changed
 
 - The Colours pane is now spelled the British way in the Settings sidebar and window title; `-settingsPane colours` works too (B-028)
