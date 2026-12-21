@@ -9,8 +9,8 @@ struct Shortcut: Codable, Equatable {
     var modifiers: UInt32            // Carbon: cmdKey, shiftKey, optionKey, controlKey
 
     static let unset = Shortcut(keyCode: 0, modifiers: 0)
-    /// ⌃⌥⌘P, the shortcut *Hide desktop icons* has had since it existed.
-    static let presentingDefault = Shortcut(keyCode: UInt32(kVK_ANSI_P),
+    /// ⌃⌥⌘P: what the old on/off switch for *Hide desktop icons* registered, and the hint under its recorder.
+    static let presentingSuggestion = Shortcut(keyCode: UInt32(kVK_ANSI_P),
                                             modifiers: UInt32(controlKey | optionKey | cmdKey))
 
     var isSet: Bool { modifiers != 0 }

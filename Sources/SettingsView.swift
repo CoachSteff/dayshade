@@ -756,6 +756,7 @@ struct ShortcutRecorder: View {
     var shortcut: Shortcut
     @Binding var recording: Bool
     var message: String?
+    var suggestion: Shortcut? = nil         // shown as a hint while no shortcut is set
     var record: (Shortcut) -> Void
     var clear: () -> Void
     @State private var monitor: Any?
@@ -777,7 +778,12 @@ struct ShortcutRecorder: View {
                         .help("Remove this shortcut")
                 }
             }
-            if let message { Text(message).font(.callout).foregroundStyle(.red) }
+            if let message {
+                Text(message).font(.callout).foregroundStyle(.red)
+            } else if let suggestion, !shortcut.isSet, !recording {
+                Text("Off until you record one. \(suggestion.display()) is a good choice.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
         }
         .onChange(of: recording) { _, on in on ? start() : stop() }
         .onDisappear { recording = false; stop() }
@@ -825,6 +831,7 @@ struct GeneralPane: View {
             Toggle("Hide desktop icons", isOn: $state.presenting)
             ShortcutRecorder(title: "Keyboard shortcut", shortcut: state.settings.presentingKey,
                              recording: $state.recordingShortcut, message: state.shortcutMessage,
+                             suggestion: .presentingSuggestion,
                              record: { state.recordPresentingKey($0) }, clear: state.clearPresentingKey)
             Text("Covers the files on your desktop with the plain wallpaper, logos and bars, on every display, for meetings and screen sharing. Windows, the menu bar and the Dock stay on top. Quitting Dayshade always brings the icons back.")
                 .font(.callout).foregroundStyle(.secondary)

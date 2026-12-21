@@ -4,10 +4,10 @@ import Carbon.HIToolbox
 @MainActor func shortcutTests() {
     let us: (UInt32) -> String? = { Shortcut.ansi[$0] }
     let azerty: (UInt32) -> String? = { $0 == UInt32(kVK_ANSI_A) ? "q" : $0 == UInt32(kVK_ANSI_Q) ? "a" : Shortcut.ansi[$0] }
-    let p = Shortcut.presentingDefault
+    let p = Shortcut.presentingSuggestion
 
     // Encoding: Carbon key code and modifiers, from Cocoa flags and back.
-    check(p.keyCode == UInt32(kVK_ANSI_P) && p.modifiers == UInt32(controlKey | optionKey | cmdKey), "default is ⌃⌥⌘P")
+    check(p.keyCode == UInt32(kVK_ANSI_P) && p.modifiers == UInt32(controlKey | optionKey | cmdKey), "suggestion is ⌃⌥⌘P")
     let fromEvent = Shortcut(keyCode: UInt32(kVK_ANSI_P), flags: [.control, .option, .command])
     check(fromEvent == p, "Cocoa flags map to Carbon modifiers")
     check(fromEvent.flags == [.control, .option, .command], "Carbon modifiers map back to Cocoa flags")
@@ -19,7 +19,7 @@ import Carbon.HIToolbox
     } else { check(false, "a shortcut encodes") }
 
     // Display string and menu key equivalent.
-    check(p.display(layout: us) == "⌃⌥⌘P", "default shows as ⌃⌥⌘P")
+    check(p.display(layout: us) == "⌃⌥⌘P", "suggestion shows as ⌃⌥⌘P")
     let all = Shortcut(keyCode: UInt32(kVK_ANSI_K), flags: [.command, .shift, .option, .control])
     check(all.display(layout: us) == "⌃⌥⇧⌘K", "modifiers in menu order ⌃⌥⇧⌘")
     check(Shortcut(keyCode: UInt32(kVK_F5), flags: [.option]).display(layout: us) == "⌥F5", "function keys by name")
@@ -49,12 +49,13 @@ import Carbon.HIToolbox
           "invalid is refused")
     check(Shortcut.Problem.inUse.message(for: "⌃⌥⌘P").contains("⌃⌥⌘P"), "the message names the shortcut")
 
-    // Loading: before this version ⌃⌥⌘P was an on/off switch; every older blob loads as ⌃⌥⌘P.
+    // Loading: before this version ⌃⌥⌘P was an on/off switch, off by default; that choice is kept.
     func load(_ json: String) -> Shortcut { WallSettings.decoded(from: Data(json.utf8)).presentingKey }
-    check(WallSettings().presentingKey == p, "a fresh install has ⌃⌥⌘P")
+    check(WallSettings().presentingKey == .unset, "a fresh install has no shortcut (opt-in, as before)")
+    check(WallSettings.fresh(zone: "Europe/Brussels").presentingKey == .unset, "first launch registers nothing")
     check(load(#"{"presentingShortcut": true}"#) == p, "old settings with the switch on load as ⌃⌥⌘P")
-    check(load(#"{"presentingShortcut": false}"#) == p, "old settings with the switch off load as ⌃⌥⌘P")
-    check(load(#"{"place": "Gent"}"#) == p, "settings older than the switch load as ⌃⌥⌘P")
+    check(load(#"{"presentingShortcut": false}"#) == .unset, "old settings with the switch off load without one")
+    check(load(#"{"place": "Gent"}"#) == .unset, "settings older than the switch load without one")
     var saved = WallSettings(); saved.presentingKey = .unset
     check(WallSettings.decoded(from: try? JSONEncoder().encode(saved)).presentingKey == .unset, "a cleared shortcut stays cleared")
     saved.presentingKey = a
