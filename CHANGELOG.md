@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Changed
+
+- *About Dayshade* in the menu opens Settings on its About pane, also when Settings is already open on another pane, instead of the standard About panel (B-038)
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

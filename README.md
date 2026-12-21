@@ -72,7 +72,7 @@ To start it with your Mac, open Settings › General and turn on **Open at login
 
 Click the sun-on-the-horizon icon in the menu bar for:
 
-- **About Dayshade**: version, author and licence
+- **About Dayshade**: opens Settings on its About pane: version, author, licence and links
 - **Update to x.y.z available…**: shown only when a newer release is out; opens its release page
 - **Check for Updates…**: asks GitHub now and tells you whether a newer release is out
 - today's sunrise and sunset, and where the sun is now
