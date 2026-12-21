@@ -12,6 +12,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Changed
 
+- Settings › Feel › Motion now goes from Still up to 500% instead of 300%, with the slow end given more room on the slider; saved values up to 300% load unchanged and anything outside 0 to 500% is pulled into range (B-042)
 - The website's hero now shows Dayshade simply running: the wallpaper drifts slowly through a day in about 90 seconds, drawn in the browser from the app's own colour schemes, still with reduced motion, with a pause button; a short Hide Desktop Icons demo sits in "The moment everyone knows" (B-039, B-040)
 
 ## [1.9.0] - 2026-12-21

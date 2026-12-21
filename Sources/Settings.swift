@@ -95,7 +95,7 @@ struct WallSettings: Codable, Equatable {
     var appearance = AppearanceMode.auto
     var scheme = "cycle"             // "cycle" or the id of one of `schemes`
     var schemes = ColorSchemeItem.builtins
-    var motion = 1.0
+    var motion = 1.0                 // drift speed multiplier, 0...maxMotion (5 = 500%)
     var dayCycle = false             // "Cycle through the day" (B-041): the colours loop through a whole day
     var dayCycleSpeed = DayCycleSpeed.quick
     var vibrance = 1.0
@@ -120,6 +120,7 @@ struct WallSettings: Codable, Equatable {
     var checkForUpdates = false      // opt-in: once a day, asks GitHub for the latest release; a notice only
     /// Marks which one-time migrations a saved blob has been through. Absent in blobs saved before 1.9.0 (read as 0).
     var schemaVersion = WallSettings.currentSchema
+    static let maxMotion = 5.0
     static let currentSchema = 1     // 1: the automatic update check became opt-in and was switched off once
 
     private static let key = "settings.v1"
@@ -208,7 +209,10 @@ struct WallSettings: Codable, Equatable {
         guard let mergedData = try? JSONSerialization.data(withJSONObject: merged),
               let settings = try? JSONDecoder().decode(WallSettings.self, from: mergedData)
         else { return fallback }
-        return settings
+        var clamped = settings
+        // Motion runs from Still (0) to 500%; a hand-edited or newer value outside that is pulled in.
+        clamped.motion = min(max(clamped.motion, 0), maxMotion)
+        return clamped
     }
 
     /// Dayshade was called THOC Wall, with its own settings and logo folder. Bring both across once.

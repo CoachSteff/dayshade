@@ -133,11 +133,19 @@ struct SliderRow: View {
     let title: String
     @Binding var value: Double
     let range: ClosedRange<Double>
+    /// Bends only the knob's position: 1 is straight, 2 gives the low end more room. The value stays real.
+    var curve = 1.0
     var low = "", high = ""
     /// How the value reads; a percentage by default (1.0 = 100%).
     var format: (Double) -> String = { "\(Int(($0 * 100).rounded()))%" }
 
     @State private var editing = false
+
+    /// The knob's place along the track, 0...1.
+    private var position: Binding<Double> {
+        Binding(get: { pow(min(max((value - range.lowerBound) / max(0.0001, range.upperBound - range.lowerBound), 0), 1), 1 / curve) },
+                set: { value = range.lowerBound + (range.upperBound - range.lowerBound) * pow($0, curve) })
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -150,11 +158,11 @@ struct SliderRow: View {
             }
             HStack(spacing: 10) {
                 Text(low).font(.caption).foregroundStyle(.secondary).frame(width: 52, alignment: .trailing)
-                Slider(value: $value, in: range) { editing = $0 }
+                Slider(value: position, in: 0...1) { editing = $0 }
                     .overlay(alignment: .topLeading) {
                         // A bubble that rides above the knob while dragging.
                         GeometryReader { g in
-                            let f = (value - range.lowerBound) / max(0.0001, range.upperBound - range.lowerBound)
+                            let f = position.wrappedValue
                             Text(format(value))
                                 .font(.caption.weight(.semibold)).monospacedDigit()
                                 .foregroundStyle(.white)
@@ -227,7 +235,7 @@ struct ColorsPane: View {
         SchemesCard(state: state)
 
         Card(title: "Feel") {
-            SliderRow(title: "Motion", value: $state.settings.motion, range: 0...3, low: "Still", high: "Lively")
+            SliderRow(title: "Motion", value: $state.settings.motion, range: 0...WallSettings.maxMotion, curve: 2, low: "Still", high: "Lively")
             SliderRow(title: "Vibrance", value: $state.settings.vibrance, range: 0.4...1.3, low: "Muted", high: "Vivid")
             SliderRow(title: "Dark mode depth", value: $state.settings.depth, range: 0.4...1.15, low: "Dusky", high: "Deep")
             SliderRow(title: "Grain", value: $state.settings.grain, range: 0...1, low: "Clean", high: "Paper")
