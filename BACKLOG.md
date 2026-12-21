@@ -25,21 +25,6 @@ last_groomed: 2026-12-15
 - Started: 2026-12-21
 - Sprint: 261221-long-heron · worker: 261221-young-glade · attempt: 1 · model: claude-opus-5-5
 
-### B-007 Make logo and bar placement usable without a mouse  `P2`
-- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
-- Done when (original): keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
-- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
-  1. Move and resize clamping lives outside the views, shared by drag and keyboard; `Tests/GridPlacementTests.swift` covers all four edges, grid-edge and minimum-size resize, and a locked zone left unchanged.
-  2. Keyboard only: logo and custom-bar rows reachable and selectable (Tab with Full Keyboard Access, Space/Return); with the grid focused, arrows move one cell and a documented modifier plus arrows resizes one cell, within 24 x 16.
-  3. VoiceOver: label with the name, value with position and size, named move and resize actions; a system-following bar reads "follows the system" and has no such actions.
-  4. Drag and snap presets unchanged; existing tests pass.
-  5. `-snapshotSettings` of the logos and bars panes in light and dark; the lead reviews the images on Opus.
-  6. README says how to move and resize with the keyboard.
-  7. `./build.sh` 0 warnings (baseline 0), `./test.sh` passes.
-- Notes: `Sources/GridPicker.swift` provides drag gestures and snap presets but no equivalent precise move or resize control; Settings rows use tap gestures for selection.
-- Promoted: 2026-12-20 · by: 261220-fluid-heron
-- Started: 2026-12-21
-- Sprint: 261221-long-heron · worker: 261221-windy-flow · attempt: 1 · model: claude-opus-5-5
 
 
 ### B-011 Document how agents check the running app without a mouse  `P3`
@@ -63,6 +48,21 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-007 Make logo and bar placement usable without a mouse  `P2`
+- Added: 2026-12-20 · source: app review, session 261220-fluid-heron
+- Done when (original): keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
+- Done when (sharpened 2026-12-21, sprint 261221-long-heron):
+  1. Move and resize clamping lives outside the views, shared by drag and keyboard; `Tests/GridPlacementTests.swift` covers all four edges, grid-edge and minimum-size resize, and a locked zone left unchanged.
+  2. Keyboard only: logo and custom-bar rows reachable and selectable (Tab with Full Keyboard Access, Space/Return); with the grid focused, arrows move one cell and a documented modifier plus arrows resizes one cell, within 24 x 16.
+  3. VoiceOver: label with the name, value with position and size, named move and resize actions; a system-following bar reads "follows the system" and has no such actions.
+  4. Drag and snap presets unchanged; existing tests pass.
+  5. `-snapshotSettings` of the logos and bars panes in light and dark; the lead reviews the images on Opus.
+  6. README says how to move and resize with the keyboard.
+  7. `./build.sh` 0 warnings (baseline 0), `./test.sh` passes.
+- Notes: `Sources/GridPicker.swift` provides drag gestures and snap presets but no equivalent precise move or resize control; Settings rows use tap gestures for selection.
+- Promoted: 2026-12-20 · by: 261220-fluid-heron
+- Started: 2026-12-21
+- Done: 2026-12-21 · evidence: (1) `Sources/GridPlacement.swift` used by drag, snap, keys and actions; `Tests/GridPlacementTests.swift` edges, resize limits, locked and ghost zones; (2)(3) lead's live check of the b-007 build under the desktop lock, defaults restored and compared equal: the grid exposes label "CoachSteff, placement grid", value "column 10, row 7, 6 by 4 cells" and 8 named actions; Move right action, then Right, Down, Left, Up each move one cell, Shift-arrows resize one cell, 30x Left/Up stop at column 1 and row 1, 30x Shift-Right stops at 24 wide and Shift-Left at 1; the row Button for Tab/Space and the locked bar's "follows the system" with no actions checked in code and unit test only (no bars in the saved settings); (4) drag and snap call the shared maths, earlier tests pass; (5) lead reviewed /tmp/b007-{logos,bars}-{light,dark}.png on Opus: grid, hint, selection visible, nothing clipped; (6) README.md:96; (7) `./test.sh` 111 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit 1f0829e, merge 50f319e
 ### B-008 Release display observers when wallpaper windows are rebuilt  `P3`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): repeated display connect/disconnect and layout changes leave one occlusion observer per current wallpaper window and none for retired windows; current windows still pause and resume as visibility changes.

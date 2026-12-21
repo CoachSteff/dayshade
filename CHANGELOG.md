@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Added
+
+- Logos and custom bars can be moved and resized with the keyboard (arrows, Shift and arrows) and with VoiceOver actions, which also read each item's position and size (B-007).
+
 ### Fixed
 
 - Connecting, disconnecting or rearranging displays no longer leaves observers of old wallpaper windows behind (B-008).
