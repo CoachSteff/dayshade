@@ -1,12 +1,18 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 41
+next_id: 42
 last_groomed: 2026-12-15
 ---
 
 ## Doing
 ## Ready
+### B-041 Offer an animated background like the website hero, as an option  `P2`
+- Added: 2026-12-21 · source: Steff ("option to subtly animate the background, just like we see in the web site preview")
+- Done when: (1) Settings › Feel has a toggle "Cycle through the day" (name may change), off by default, that plays the wallpaper's colours through a whole day in a loop, as `website/hero.js` does (day in 90 s, mesh at Motion 3), with a speed choice (for example 90 s, 10 min, 1 h per day); off returns to the real time of day without a jump; (2) "Pause Animation" and the Motion slider still apply; older settings load with it off; tests cover the clock it drives (`WallState.clock(at:)`) and the load; (3) the system wallpaper still (Keep the system wallpaper in step) keeps showing the real time of day; (4) a short screen recording under the desktop lock shows the cycle; README Settings section updated; `./test.sh` passes; CPU use with the option on is measured and noted next to the off value.
+- Notes: the app already drifts its mesh (Motion slider, default 1; the website runs it at 3) and has a 60 s preview day (`previewStart`); what the website adds is the time of day moving. If Steff meant only a livelier drift, the item shrinks to a higher default or range for Motion: confirm at start.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
