@@ -30,6 +30,11 @@ func zonePlaceTests() {
     others.latitude = WallSettings().latitude; others.longitude = WallSettings().longitude
     check(others == WallSettings(), "only the place differs from the plain defaults")
     check(WallSettings.fresh(zone: "UTC") == WallSettings(), "fresh install in UTC is the Brussels default")
+    // Reset All Settings (SettingsView) uses the same path as a fresh install, with the Mac's current zone.
+    let reset = WallSettings.fresh(zone: TimeZone.current.identifier)
+    check(reset.place == ZonePlace.forZone(TimeZone.current.identifier).place, "reset takes the current zone's place")
+    check(WallSettings.fresh(zone: "America/New_York").place == "New York, United States", "reset in New York gives New York")
+    check(WallSettings.fresh(zone: "UTC").place == "Brussels, Belgium", "reset in UTC gives Brussels")
 
     // Saved settings keep their place, whatever the zone; an old blob without a place keeps Brussels.
     var ghent = WallSettings(); ghent.place = "Ghent, Belgium"; ghent.latitude = 51.05; ghent.longitude = 3.72
