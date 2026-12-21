@@ -36,7 +36,8 @@ Dayshade (formerly THOC Wall) is a living desktop wallpaper for macOS. Soft mesh
 ## What it does
 
 - **Follows the day.** The colours move through seven schemes with the real position of the sun: night, dawn, morning, midday, afternoon, golden hour and dusk. A winter day in Belgium looks softer than a summer one, because the sun stays lower.
-- **Follows light and dark mode.** Dark mode uses deep, jewel-toned versions of every scheme and crossfades when macOS switches.
+- **Themes for the day.** Eight themes each bring their own seven schemes: Classic (the original colours), Dune (sand, ochre and dusk violet), Monochrome (neutral greys only), Ocean (teals and deep blues), Forest (greens and moss), Mountain (slate, snow and alpine dusk), Sunflower (yellows and warm greens) and Greenfield (fresh greens and sky). Whichever you pick still shades with the sun.
+- **Follows light and dark mode.** Dark mode uses deep versions of every scheme (jewel tones for Classic; the other themes keep their own hues, and Monochrome stays grey) and crossfades when macOS switches.
 - **Your colour schemes.** Edit the built-in schemes, add as many of your own as you like, and share them as small JSON files.
 - **Logos.** The CoachSteff logo is in by default, and The House of Coaching logo is one click away. Add your own marks (SVG, PDF or PNG) and place each one on a grid.
 - **Bars and shelves.** Glassy panels on the wallpaper: a strip under the menu bar, a shelf behind the Dock, or zones for files on your desktop.
@@ -89,7 +90,7 @@ Click the sun-on-the-horizon icon in the menu bar for:
 - **Check for Updates…**: asks GitHub now and tells you whether a newer release is out
 - today's sunrise and sunset, and where the sun is now
 - **Hide Desktop Icons**: presenting mode. The wallpaper, logos and bars cover the files on your desktop, on every display, including one you plug in while it's on. Clicks on the desktop do nothing, so the hidden files can't be opened by accident; windows, the menu bar and the Dock work as usual. The menu bar sun turns solid while it's on. Turn it off, or quit Dayshade, and the icons are back. It never touches Finder or your macOS settings, and it always starts off.
-- **Colour Scheme**: switch schemes without opening Settings; *Next Colour Scheme* at its top steps to the next one
+- **Colour Scheme**: switch schemes without opening Settings: Day Cycle, the current theme's seven schemes and your own; *Theme* below them holds every theme's Day Cycle and schemes. *Next Colour Scheme* at its top steps to the next one
 - **Pause Animation**, **Show Logos and Bars**
 - **Preview a Whole Day**: 24 hours of colour in one minute
 - **Settings…** (⌘, unless you record another shortcut for it)
@@ -104,7 +105,7 @@ The live preview at the top shows every change as you make it.
 
 **Colours**
 - *Appearance*: Auto follows macOS. Light or Dark pins one.
-- *Colour schemes*: Day cycle, or any single scheme kept all day. Select a scheme to edit its name and its nine colours. The built-in schemes can be reset to their originals; your own can be duplicated, exported and deleted. Changing a built-in scheme also changes that part of the day cycle.
+- *Colour schemes*: pick a *Theme* (Classic, Dune, Monochrome, Ocean, Forest, Mountain, Sunflower or Greenfield), then Day cycle, which blends that theme's seven schemes with the sun, or any single scheme kept all day. Switching theme while a built-in scheme is kept all day moves to the same time of day in the new theme. Select a scheme to edit its name and its nine colours. The built-in schemes can be reset to their originals; your own can be duplicated, exported and deleted. Changing a built-in scheme also changes that part of the day cycle.
 - *Feel*: motion, vibrance, dark mode depth and a paper-like grain.
 - *Time of day*: use your location (approximate, city level, refreshed when your Mac wakes) or search for any place. On first launch the place is the main city of your Mac's time zone (Brussels when the zone is UTC or unknown), found without the network or a location prompt. *Try a time* scrubs through the day; *Play a day* runs through it in a minute.
 
@@ -122,7 +123,7 @@ Menu bar strips and Dock shelves follow the real menu bar and Dock, so they can 
 **General**
 Open at login, menu bar icon, *Hide desktop icons*, optional global keyboard shortcuts you record yourself for *Hide desktop icons*, *Pause animation*, *Next colour scheme* and *Open Settings* (each off by default, ⌃⌥⌘P suggested for the first; no extra permissions needed), pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
 
-To set or change a shortcut, click its button under *Keyboard shortcuts* and press the new combination; Esc keeps the old one, and ✕ removes it. A shortcut needs ⌘, ⌃ or ⌥, so it can't fire while you type. If another app or macOS already uses the combination, Settings says so and the old shortcut stays. A combination can belong to one action only: recording one that another action has names that action and changes nothing, so clear it there first. *Next colour scheme* steps through Day Cycle and then each scheme in the order of the *Colour Scheme* menu, and wraps back to Day Cycle. The menu shows each recorded shortcut next to its item (*Hide Desktop Icons*, *Pause Animation*, *Colour Scheme › Next Colour Scheme*, *Settings…*; Settings… keeps ⌘, when it has none). If you had the old ⌃⌥⌘P switch on, you keep ⌃⌥⌘P for *Hide desktop icons*; if it was off, there is still no shortcut until you record one.
+To set or change a shortcut, click its button under *Keyboard shortcuts* and press the new combination; Esc keeps the old one, and ✕ removes it. A shortcut needs ⌘, ⌃ or ⌥, so it can't fire while you type. If another app or macOS already uses the combination, Settings says so and the old shortcut stays. A combination can belong to one action only: recording one that another action has names that action and changes nothing, so clear it there first. *Next colour scheme* steps through Day Cycle, the current theme's schemes and then your own, in the order of the *Colour Scheme* menu, and wraps back to Day Cycle. The menu shows each recorded shortcut next to its item (*Hide Desktop Icons*, *Pause Animation*, *Colour Scheme › Next Colour Scheme*, *Settings…*; Settings… keeps ⌘, when it has none). If you had the old ⌃⌥⌘P switch on, you keep ⌃⌥⌘P for *Hide desktop icons*; if it was off, there is still no shortcut until you record one.
 
 **Updates**
 *Check for updates automatically* is off by default; turn it on if you want the daily check. Existing users were switched off once when this changed. See [Update check](#update-check) below for what it asks and why.
@@ -154,7 +155,7 @@ The app binary doubles as a renderer, handy for previews or a matching lock-scre
 "build/Dayshade.app/Contents/MacOS/Dayshade" --render out.png --hour 7.5 --size 3024x1964
 ```
 
-Add `--dark` for dark mode. It uses your saved settings. `--size` takes `WIDTHxHEIGHT` (default `2560x1600`) and `--hour` takes a number. Bad input prints the problem and a usage line to standard error and exits with status 2. A path that cannot be written prints the path and the reason and exits with status 1. These options help when testing:
+Add `--dark` for dark mode. It uses your saved settings; `--theme dune` (or any theme: `classic`, `dune`, `monochrome`, `ocean`, `forest`, `mountain`, `sunflower`, `greenfield`) renders that theme's day cycle instead of your saved scheme. `--size` takes `WIDTHxHEIGHT` (default `2560x1600`) and `--hour` takes a number. Bad input prints the problem and a usage line to standard error and exits with status 2. A path that cannot be written prints the path and the reason and exits with status 1. These options help when testing:
 
 | Option | Effect |
 |---|---|
