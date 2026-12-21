@@ -1,11 +1,38 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 25
+next_id: 27
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+## Ready
+### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
+- Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
+- Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
+- Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
+## Open
+### B-025 Draw vibrant controls in dark page snapshots  `P3`
+- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
+- Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
+- Notes: same cause as B-012 (vibrant layers skipped by `cacheDisplay`); the B-012 fix runs only with `-snapshotSidebar`.
+- Checked: 2026-12-21
+
+### B-026 Honour -forceAppearance for the Settings window on a normal launch  `P3`
+- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
+- Done when: `-openSettings YES -forceAppearance dark` opens a dark Settings window while the system is light, so live checks can capture dark without touching the system setting; normal launch without the argument unchanged.
+- Notes: macOS 27 ignores `-AppleInterfaceStyle Dark`; `Sources/App.swift` applies `forceAppearance` only to snapshots.
+- Checked: 2026-12-21
+
+### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
+- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
+- Done when: `./build.sh release` builds and mounts no image with `hdiutil` (macOS 27 prints "'hdiutil create' is deprecated, use 'diskutil image create'"), and the resulting DMG still passes B-018's checks 2 and 4.
+- Checked: 2026-12-21
+
+## Blocked
+## Done
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
 - Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
@@ -19,22 +46,8 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: 261221-long-heron
 - Started: 2026-12-21
 - Sprint: 261221-sharp-gem · worker: 261221-wise-swan · attempt: 1 · model: claude-opus-5-5
+- Done: 2026-12-21 · evidence: (1) cause: sidebar labels draw black and rely on the window server's `vibrantColorMatrix` filter, which `cacheDisplay` skips; `Sources/App.swift` snapshot branch applies each filter's matrix to the cached pixels; lead compared after-sidebar-dark with a `screencapture -l` of the real dark window on Opus: all names white, About selected blue with white text (real window adds a faint glass tint); (2) light sidebar byte-equal before and after (cmp, lead); (3) about and general page snapshots byte-equal in light and dark (cmp, lead); (4) after merge `./build.sh` 0 warnings, `./test.sh` 199/199, dark sidebar from main byte-equal to the worker's · commit acf22ee, merge on main
 
-## Ready
-### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
-- Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
-- Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
-- Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
-
-## Open
-### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
-- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
-- Done when: `./build.sh release` builds and mounts no image with `hdiutil` (macOS 27 prints "'hdiutil create' is deprecated, use 'diskutil image create'"), and the resulting DMG still passes B-018's checks 2 and 4.
-- Checked: 2026-12-21
-
-## Blocked
-## Done
 ### B-020 Tell the user in the app when a newer version is out  `P2`
 - Added: 2026-12-21 · source: Steff (decision: update notice in the app)
 - Done when:
