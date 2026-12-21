@@ -6,17 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-
-## Ready
-### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
-- Added: 2026-12-21 · source: Steff
-- Done when:
-  1. The footer's last item is the signature copied from designed-by-coachsteff `components/html/designed-by.html` (mark, words and link to https://coachsteff.live together, ink not accent, "Designed by CoachSteff" in English), replacing today's words-only line.
-  2. Above the footer a signature block in the style of the design system's About card: the CoachSteff wordmark, "Designed by CoachSteff" as heading, the sentence "Dayshade is designed and built by Steff Vanhaverbeke, aka CoachSteff, who builds tools with AI and teaches others to do the same.", and a pill link "Visit coachsteff.live".
-  3. Both follow light and dark (mark in ink, wordmark masked to text colour); Dayshade's own colours stay (DESIGN_RULES rule 12); no third-party requests; renders reviewed in light, dark and at 390 px; deployed, live equals `website/`.
-- Notes: rules in designed-by-coachsteff `ai-context/DESIGN_RULES.md` section 7; wordmark is `assets/brand/coachsteff-mark.svg` there. Copy the mark, never retype it.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
-
 ### B-020 Tell the user in the app when a newer version is out  `P2`
 - Added: 2026-12-21 · source: Steff (decision: update notice in the app)
 - Done when:
@@ -24,19 +13,56 @@ last_groomed: 2026-12-15
   2. When the latest version is newer (semantic comparison, tested in `Tests/`), the menu shows "Update to x.y.z available…" and Settings › About shows the same with a button that opens the release page; no automatic install.
   3. Settings › General has "Check for updates automatically", on by default; README says what is requested and why.
   4. `./test.sh` passes; checked by running a build whose version is lower than the latest release.
+- Done when (sharpened 2026-12-21, sprint 261221-sharp-gem):
+  1. Version parsing, comparison (tags `v1.6.0`, `1.6`, `1.6.0-beta.1` lower than `1.6.0`, malformed gives no notice) and the once-a-day decision live in a type outside the views; `Tests/UpdateCheckTests.swift` covers them; the network sits behind a seam like `LocationBackend`.
+  2. One GET to `https://api.github.com/repos/CoachSteff/dayshade/releases/latest` with a `User-Agent: Dayshade/<version>` header and a timeout; no other data sent; failure, non-200 and bad JSON change nothing visible; the last-check time is stored in user defaults.
+  3. Menu: "Check for Updates…" item; when newer, an "Update to x.y.z available…" item opening the release page (`html_url`). About pane shows the same line with a button. No download or install.
+  4. General pane toggle "Check for updates automatically", default on, stored in `WallSettings` (older saved settings load with it on); off stops the daily check, the menu item still works.
+  5. Launch arguments `-simulatedAppVersion 1.5.0` and `-simulatedLatestVersion 9.9.9` (no network) exist for checks, listed in the README table; README says what is requested and why.
+  6. `-snapshotSettings` of About (with an update shown) and General in light and dark, and a `screencapture -l` of the open menu under the desktop lock; the lead reviews them on Opus. One real run with `-simulatedAppVersion 1.5.0` against the live API shows "Update to 1.6.0 available…".
+  7. `./build.sh` 0 warnings, `./test.sh` passes.
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-fleet-slate · attempt: 1 · model: claude-opus-5-5
 
-### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
-- Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
-- Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
-- Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
+### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when:
+  1. The footer's last item is the signature copied from designed-by-coachsteff `components/html/designed-by.html` (mark, words and link to https://coachsteff.live together, ink not accent, "Designed by CoachSteff" in English), replacing today's words-only line.
+  2. Above the footer a signature block in the style of the design system's About card: the CoachSteff wordmark, "Designed by CoachSteff" as heading, the sentence "Dayshade is designed and built by Steff Vanhaverbeke, aka CoachSteff, who builds tools with AI and teaches others to do the same.", and a pill link "Visit coachsteff.live".
+  3. Both follow light and dark (mark in ink, wordmark masked to text colour); Dayshade's own colours stay (DESIGN_RULES rule 12); no third-party requests; renders reviewed in light, dark and at 390 px; deployed, live equals `website/`.
+- Done when (sharpened 2026-12-21, sprint 261221-sharp-gem):
+  1. Footer's last child is the `.designed-by` link from designed-by-coachsteff `components/html/designed-by.html`, its `<svg>` path identical to the snippet (a diff of the two `d` attributes is empty); the old words-only `<p>` is gone.
+  2. The existing maker section (`#maker-title`) is the About-card signature block: wordmark from `assets/brand/coachsteff-mark.svg` (copied into `website/img/`), heading, the exact sentence from criterion 2 above, and a pill link "Visit coachsteff.live" to https://coachsteff.live.
+  3. Mark and wordmark take the text colour (`currentColor` / CSS `mask-image`), never the accent; Dayshade's colour tokens unchanged (`git diff` of `style.css` touches no existing colour value).
+  4. No third-party request: every `src`, `href` of stylesheets and `url()` in `website/` is relative, except plain links.
+  5. Playwright renders (`playwright screenshot --channel=chrome --color-scheme=light|dark`) at 1280 px light, 1280 px dark and 390 px; the lead reviews all three.
+  6. Deployed with `tools/deploy-website.sh`, which passes (live equals `website/`): only with Steff's grant for this sprint.
+- Notes: rules in designed-by-coachsteff `ai-context/DESIGN_RULES.md` section 7; wordmark is `assets/brand/coachsteff-mark.svg` there. Copy the mark, never retype it.
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-focal-orbit · attempt: 1 · model: claude-sonnet-5-5
 
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
 - Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
 - Notes: `Sources/App.swift` snapshot branch caches the sidebar's document view off screen; in dark the labels render black and the selected row blank, likely because vibrancy is not drawn by `cacheDisplay`. Capturing the real window with `screencapture -l` is the alternative.
+- Done when (sharpened 2026-12-21, sprint 261221-sharp-gem):
+  1. Dark sidebar snapshot: every pane name readable, the selected row shows name and highlight like the real window; compared side by side with a `screencapture -l` of the real Settings window in dark (taken under the desktop lock).
+  2. Light sidebar snapshot looks the same as before the change (lead compares old and new images).
+  3. `-snapshotSettings` page output (no `-snapshotSidebar`) unchanged in both appearances.
+  4. `./build.sh` 0 warnings, `./test.sh` passes.
+- Changelog: none, internal
 - Promoted: 2026-12-21 · by: 261221-long-heron
+- Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-wise-swan · attempt: 1 · model: claude-opus-5-5
+
+## Ready
+### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
+- Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
+- Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
+- Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
 
 ## Open
 ### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
