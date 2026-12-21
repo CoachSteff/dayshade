@@ -6,13 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
-- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-028 review
-- Done when: `-snapshotSettings x.png -settingsPane logos -snapshotSidebar YES` in light and in dark shows the selected row with its name and highlight like the real window (compared with a `screencapture -l`), not a black block; `./test.sh` passes.
-- Notes: B-012 fixed this; on main 11cbebe (macOS 27.0.1) the selected row is a solid black block again in both appearances, label gone (lead capture in session data `b-028/lead-main-sidebar-dark.png`). Unselected rows are fine.
-- Checked: 2026-12-21
-- Sprint: 261221-strong-cherry · worker: 261221-misty-stream · attempt: 1 · model: claude-opus-5-5 · branch b-030
-
 ## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
@@ -52,6 +45,14 @@ last_groomed: 2026-12-15
 - Blocked: (4) waits on Steff publishing the tap (B-034) and the v1.9.0 release; then run `tools/deploy-website.sh`. Do not deploy before the tap is public.
 
 ## Done
+### B-030 Show the selected sidebar row's name in Settings snapshots again  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-028 review
+- Done when: `-snapshotSettings x.png -settingsPane logos -snapshotSidebar YES` in light and in dark shows the selected row with its name and highlight like the real window (compared with a `screencapture -l`), not a black block; `./test.sh` passes.
+- Notes: B-012 fixed this; on main 11cbebe (macOS 27.0.1) the selected row is a solid black block again in both appearances, label gone (lead capture in session data `b-028/lead-main-sidebar-dark.png`). Unselected rows are fine.
+- Checked: 2026-12-21
+- Sprint: 261221-strong-cherry · worker: 261221-misty-stream · attempt: 1 · model: claude-opus-5-5 · branch b-030
+- Done: 2026-12-21 · evidence: cause: on macOS 27 the selected row's highlight is a black fill with a vibrant compositing matrix that `cacheDisplay` skips; fix `Sources/VibrantSnapshot.swift` (bakes the highlight matrix, applies label matrices to the backdrop), sidebar only (`Sources/App.swift:49-55`); lead viewed sprint session data `b-030/compare-after-real.png`: logos, colours, about in light and dark show the selected name on a grey highlight like the worker's real-window `screencapture -l` (dark pixels within 4 levels; light snapshot sidebar on white 255 vs real 242); page snapshots byte-equal to main (worker `cmp`); tests `Tests/VibrantSnapshotTests.swift`; merged b-030 (da85679), `./test.sh` 551 passed.
+
 ### B-037 Add recordable shortcuts for more actions  `P3`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
