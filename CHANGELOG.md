@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Changed
+
+- The website's hero now simulates Dayshade in a quiet 22-second loop drawn in the browser from the app's own colour schemes: the wallpaper shading through a day, the menu bar menu hiding the desktop icons, and the Settings window; still with reduced motion, with a pause button (B-039)
+
 ## [1.9.0] - 2026-12-21
 
 ### Added
