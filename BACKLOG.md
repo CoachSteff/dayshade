@@ -6,11 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-021 Replace the website hero's placeholder with a clean desktop mock-up  `P2`
-- Added: 2026-12-21 · source: readiness review; placeholder comment in `website/index.html`
-- Done when: the hero shows a Dayshade render under a minimal macOS menu bar drawn in HTML (Apple logo and Finder menus left; Dayshade's sun icon, Wi-Fi, battery, Control Centre and the time right; no Dock), scaled with the picture, in light (midday) and dark (night); the placeholder comment is gone; renders reviewed at 1280 px and 390 px in both schemes; deployed, live equals `website/`.
-- Notes: Steff, 2026-12-21: use a mock-up rather than her real screenshot, with fewer menu icons and no Dock.
-- Started: 2026-12-21 · session 261221-lean-bamboo
 
 ## Ready
 ### B-018 Release 1.6.0 with the notarized app as a download  `P1`
@@ -64,6 +59,10 @@ last_groomed: 2026-12-15
 ## Open
 ## Blocked
 ## Done
+### B-021 Replace the website hero's placeholder with a clean desktop mock-up  `P2`
+- Added: 2026-12-21 · source: readiness review; Steff chose a mock-up over her real screenshot
+- Done: 2026-12-21 · evidence: HTML menu bar over the render (Apple logo, Finder menus; Dayshade sun, Wi-Fi, battery, Control Centre, time; no Dock), 12:30 light and 21:30 dark, scales via container units, menus fold at narrow widths; reviewed at 1280 px light and dark and 390 px, and live in light; placeholder comment gone (0 on the live page); rsync checksum dry run lists nothing, `/` 200 · commit 026b107
+
 ### B-017 Show the README's badges as pills on the website, kept in step  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done: 2026-12-21 · evidence: (1) nine pills under the hero buttons with the README's links (GitHub URLs on the site), plain HTML/CSS with inline Simple Icons, no third-party requests; renders reviewed locally and live in light, dark and at 390 px; (2) `swift tools/badges.swift` regenerates the README block byte for byte and writes the site block, version from `build.sh`; (3) `./test.sh` 134/134 plus "Badges in step"; exits 1 with VERSION changed to 9.9.9; (4) rsync deploy, checksum dry run lists nothing, `/` and `style.css` answer 200, live page has 9 pills and v1.5.0 · commit 727a66d
