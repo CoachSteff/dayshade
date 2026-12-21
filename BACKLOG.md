@@ -25,25 +25,6 @@ last_groomed: 2026-12-15
 - Started: 2026-12-21
 - Sprint: 261221-sharp-gem · worker: 261221-fleet-slate · attempt: 1 · model: claude-opus-5-5
 
-### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
-- Added: 2026-12-21 · source: Steff
-- Done when:
-  1. The footer's last item is the signature copied from designed-by-coachsteff `components/html/designed-by.html` (mark, words and link to https://coachsteff.live together, ink not accent, "Designed by CoachSteff" in English), replacing today's words-only line.
-  2. Above the footer a signature block in the style of the design system's About card: the CoachSteff wordmark, "Designed by CoachSteff" as heading, the sentence "Dayshade is designed and built by Steff Vanhaverbeke, aka CoachSteff, who builds tools with AI and teaches others to do the same.", and a pill link "Visit coachsteff.live".
-  3. Both follow light and dark (mark in ink, wordmark masked to text colour); Dayshade's own colours stay (DESIGN_RULES rule 12); no third-party requests; renders reviewed in light, dark and at 390 px; deployed, live equals `website/`.
-- Done when (sharpened 2026-12-21, sprint 261221-sharp-gem):
-  1. Footer's last child is the `.designed-by` link from designed-by-coachsteff `components/html/designed-by.html`, its `<svg>` path identical to the snippet (a diff of the two `d` attributes is empty); the old words-only `<p>` is gone.
-  2. The existing maker section (`#maker-title`) is the About-card signature block: wordmark from `assets/brand/coachsteff-mark.svg` (copied into `website/img/`), heading, the exact sentence from criterion 2 above, and a pill link "Visit coachsteff.live" to https://coachsteff.live.
-  3. Mark and wordmark take the text colour (`currentColor` / CSS `mask-image`), never the accent; Dayshade's colour tokens unchanged (`git diff` of `style.css` touches no existing colour value).
-  4. No third-party request: every `src`, `href` of stylesheets and `url()` in `website/` is relative, except plain links.
-  5. Playwright renders (`playwright screenshot --channel=chrome --color-scheme=light|dark`) at 1280 px light, 1280 px dark and 390 px; the lead reviews all three.
-  6. Deployed with `tools/deploy-website.sh`, which passes (live equals `website/`): only with Steff's grant for this sprint.
-- Notes: rules in designed-by-coachsteff `ai-context/DESIGN_RULES.md` section 7; wordmark is `assets/brand/coachsteff-mark.svg` there. Copy the mark, never retype it.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
-- Started: 2026-12-21
-- Sprint: 261221-sharp-gem · worker: 261221-focal-orbit · attempt: 1 · model: claude-sonnet-5-5
-- Review: 2026-12-21 lead checked (1)-(5): footer `.designed-by` last, svg path equal to the snippet; mark file byte-equal to designed-by-coachsteff; sentence and pill link; renders over http at 1280 light/dark and 390 show mark and wordmark in ink; no remote src/url(); `./test.sh` 134/134 after merge. (6) deploy waits on Steff's grant.
-
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
 - Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
@@ -73,6 +54,26 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when:
+  1. The footer's last item is the signature copied from designed-by-coachsteff `components/html/designed-by.html` (mark, words and link to https://coachsteff.live together, ink not accent, "Designed by CoachSteff" in English), replacing today's words-only line.
+  2. Above the footer a signature block in the style of the design system's About card: the CoachSteff wordmark, "Designed by CoachSteff" as heading, the sentence "Dayshade is designed and built by Steff Vanhaverbeke, aka CoachSteff, who builds tools with AI and teaches others to do the same.", and a pill link "Visit coachsteff.live".
+  3. Both follow light and dark (mark in ink, wordmark masked to text colour); Dayshade's own colours stay (DESIGN_RULES rule 12); no third-party requests; renders reviewed in light, dark and at 390 px; deployed, live equals `website/`.
+- Done when (sharpened 2026-12-21, sprint 261221-sharp-gem):
+  1. Footer's last child is the `.designed-by` link from designed-by-coachsteff `components/html/designed-by.html`, its `<svg>` path identical to the snippet (a diff of the two `d` attributes is empty); the old words-only `<p>` is gone.
+  2. The existing maker section (`#maker-title`) is the About-card signature block: wordmark from `assets/brand/coachsteff-mark.svg` (copied into `website/img/`), heading, the exact sentence from criterion 2 above, and a pill link "Visit coachsteff.live" to https://coachsteff.live.
+  3. Mark and wordmark take the text colour (`currentColor` / CSS `mask-image`), never the accent; Dayshade's colour tokens unchanged (`git diff` of `style.css` touches no existing colour value).
+  4. No third-party request: every `src`, `href` of stylesheets and `url()` in `website/` is relative, except plain links.
+  5. Playwright renders (`playwright screenshot --channel=chrome --color-scheme=light|dark`) at 1280 px light, 1280 px dark and 390 px; the lead reviews all three.
+  6. Deployed with `tools/deploy-website.sh`, which passes (live equals `website/`): only with Steff's grant for this sprint.
+- Notes: rules in designed-by-coachsteff `ai-context/DESIGN_RULES.md` section 7; wordmark is `assets/brand/coachsteff-mark.svg` there. Copy the mark, never retype it.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Started: 2026-12-21
+- Sprint: 261221-sharp-gem · worker: 261221-focal-orbit · attempt: 1 · model: claude-sonnet-5-5
+- Review: 2026-12-21 lead checked (1)-(5): footer `.designed-by` last, svg path equal to the snippet; mark file byte-equal to designed-by-coachsteff; sentence and pill link; renders over http at 1280 light/dark and 390 show mark and wordmark in ink; no remote src/url(); `./test.sh` 134/134 after merge. (6) deployed under Steff's grant with `tools/deploy-website.sh`: live in step, live page has the `.designed-by` link, `img/coachsteff-mark.svg` 200.
+- Done: 2026-12-21 · evidence: see Review line · commit 4b2ee0b, merge b787e2f
+
 ### B-019 Offer the download on the website, with build from source for developers  `P1`
 - Added: 2026-12-21 · source: Steff (decision: both)
 - Done: 2026-12-21 · evidence: (1) hero primary "Download for Mac" and Install section's download point at `releases/latest/download/Dayshade.dmg` (200), with macOS 15, Apple silicon and the first-open dialog explained; version shown by the release pill rather than hard-coded; (2) "Build it yourself" below for developers, "no download yet" gone; (3) README Install leads with the download; renders reviewed at 1280 px light and dark and 390 px; `tools/deploy-website.sh` deployed and verified live equals `website/`, v1.6.0 and the download link present · commit 0a745ba
