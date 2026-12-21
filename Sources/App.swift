@@ -6,6 +6,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let state = WallState()
     private var windows: [(NSWindow, WindowState)] = []
+    private let occlusionObservers = WindowObservers()
     private var statusItem: NSStatusItem!
     private var settingsWindow: NSWindow?
     private let previewWindow = WindowState(screen: NSScreen.screens.first)
@@ -66,6 +67,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if UserDefaults.standard.bool(forKey: "openSettings") { openSettings() }
     }
 
+    func applicationWillTerminate(_ note: Notification) {
+        occlusionObservers.removeAll()
+    }
+
     /// Opening the app again from Finder (e.g. with the menu bar icon hidden) brings up Settings.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         openSettings()
@@ -117,7 +122,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func buildWindows() {
-        windows.forEach { $0.0.orderOut(nil) }
+        occlusionObservers.removeAll()
+        windows.forEach { $0.0.orderOut(nil); $0.0.close() }
         previewWindow.update(from: NSScreen.screens.first ?? NSScreen.main!)
         windows = NSScreen.screens.map { screen in
             let win = NSPanel(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel],
@@ -132,8 +138,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             win.isReleasedWhenClosed = false
             let ws = WindowState(screen: screen)
             win.contentView = NSHostingView(rootView: WallpaperView(state: state, window: ws))
-            NotificationCenter.default.addObserver(forName: NSWindow.didChangeOcclusionStateNotification,
-                                                   object: win, queue: .main) { [weak win] _ in
+            occlusionObservers.observe(win, name: NSWindow.didChangeOcclusionStateNotification) { [weak win] _ in
                 Task { @MainActor in ws.visible = win?.occlusionState.contains(.visible) ?? true }
             }
             win.orderFront(nil)
