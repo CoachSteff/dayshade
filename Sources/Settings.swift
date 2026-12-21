@@ -109,6 +109,9 @@ struct WallSettings: Codable, Equatable {
     var overlaysHidden = false
     var showMenuIcon = true
     var presentingKey = Shortcut.unset   // toggles presenting mode from anywhere; opt-in, so none by default
+    var pauseKey = Shortcut.unset        // the other recordable shortcuts (B-037), each opt-in too
+    var nextSchemeKey = Shortcut.unset
+    var openSettingsKey = Shortcut.unset
     var syncSystemWallpaper = false
     var loginScreenLogos = false     // only used by the system wallpaper sync
     var loginScreenBars = false
@@ -118,6 +121,43 @@ struct WallSettings: Codable, Equatable {
     static let currentSchema = 1     // 1: the automatic update check became opt-in and was switched off once
 
     private static let key = "settings.v1"
+
+    /// The shortcut stored for `action`; `.unset` when it has none.
+    subscript(shortcut action: ShortcutAction) -> Shortcut {
+        get {
+            switch action {
+            case .presenting: presentingKey
+            case .pause: pauseKey
+            case .nextScheme: nextSchemeKey
+            case .openSettings: openSettingsKey
+            }
+        }
+        set {
+            switch action {
+            case .presenting: presentingKey = newValue
+            case .pause: pauseKey = newValue
+            case .nextScheme: nextSchemeKey = newValue
+            case .openSettings: openSettingsKey = newValue
+            }
+        }
+    }
+
+    /// The action other than `except` that already has `shortcut`, if any. Never matches an unset one.
+    func action(holding shortcut: Shortcut, except: ShortcutAction? = nil) -> ShortcutAction? {
+        guard shortcut.isSet else { return nil }
+        return ShortcutAction.allCases.first { $0 != except && self[shortcut: $0] == shortcut }
+    }
+
+    /// The colour schemes in menu order: Day Cycle, then each scheme.
+    var schemeOrder: [String] { ["cycle"] + schemes.map(\.id) }
+
+    /// The scheme after the current one in menu order, wrapping from the last back to Day Cycle.
+    /// An id that is no longer in the list counts as Day Cycle, which it falls back to.
+    var nextScheme: String {
+        let order = schemeOrder
+        let index = order.firstIndex(of: scheme) ?? 0
+        return order[(index + 1) % order.count]
+    }
 
     /// Stored values are laid over the defaults, so settings saved by an older version still load.
     /// With nothing stored (a fresh install) the place comes from the Mac's time zone.

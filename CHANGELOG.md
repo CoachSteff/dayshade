@@ -10,6 +10,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 - Install and upgrade with Homebrew from the CoachSteff tap: `brew install --cask coachsteff/tap/dayshade`; `./build.sh release` keeps the tap's cask in step (B-034)
 - Settings › General records your own keyboard shortcut for *Hide desktop icons* instead of the fixed ⌃⌥⌘P switch; still off until you record one, and an existing ⌃⌥⌘P is kept; a combination another app holds is refused with a message (B-036)
+- Settings › General records system-wide shortcuts for *Pause animation*, *Next colour scheme* and *Open Settings* too, each off until you record one and shown in the menu; a combination another action has is refused with a message that names it; the menu's *Colour Scheme* gains *Next Colour Scheme* (B-037)
 
 ### Changed
 

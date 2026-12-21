@@ -63,23 +63,95 @@ import Carbon.HIToolbox
     check(load(#"{"presentingShortcut": true, "presentingKey": {"keyCode": 0, "modifiers": 0}}"#) == .unset,
           "the new key wins over the old switch")
 
+    // Storage of the other actions (B-037): opt-in, kept through a save, and absent from every older blob.
+    let others: [ShortcutAction] = [.pause, .nextScheme, .openSettings]
+    check(ShortcutAction.allCases.map(\.hotKeyID) == [1, 2, 3, 4], "one Carbon id per action; Hide desktop icons keeps 1")
+    check(others.allSatisfy { WallSettings()[shortcut: $0] == .unset }, "a fresh install has none of the new shortcuts")
+    check(others.allSatisfy { WallSettings.fresh(zone: "America/New_York")[shortcut: $0] == .unset }, "first launch registers none")
+    for json in [#"{"place": "Gent"}"#, #"{"presentingShortcut": true}"#,
+                 #"{"presentingKey": {"keyCode": 35, "modifiers": 6400}, "schemaVersion": 1}"#] {
+        let old = WallSettings.decoded(from: Data(json.utf8))
+        check(others.allSatisfy { old[shortcut: $0] == .unset }, "older settings load without the new shortcuts: \(json)")
+    }
+    check(load(#"{"presentingKey": {"keyCode": 35, "modifiers": 6400}, "schemaVersion": 1}"#) == p,
+          "settings saved by B-036 keep their Hide desktop icons shortcut")
+    var four = WallSettings()
+    let keys = [p, a, Shortcut(keyCode: UInt32(kVK_ANSI_N), flags: [.control, .option]),
+                Shortcut(keyCode: UInt32(kVK_ANSI_Comma), flags: [.control, .option])]
+    for (action, key) in zip(ShortcutAction.allCases, keys) { four[shortcut: action] = key }
+    check(four.presentingKey == p && four.pauseKey == a && four.nextSchemeKey == keys[2] && four.openSettingsKey == keys[3],
+          "each action has its own field")
+    let reloaded = WallSettings.decoded(from: try? JSONEncoder().encode(four))
+    check(ShortcutAction.allCases.map { reloaded[shortcut: $0] } == keys, "all four survive a save and load")
+    check(four.action(holding: a) == .pause && four.action(holding: a, except: .pause) == nil
+          && four.action(holding: .unset) == nil, "finds the action holding a combination")
+
+    // Next colour scheme: Day Cycle, then each scheme in menu order, then back to Day Cycle.
+    var order = WallSettings()
+    let ids = ["cycle"] + order.schemes.map(\.id)
+    check(order.schemeOrder == ids && ids.count > 2, "menu order is Day Cycle, then the schemes")
+    var seen: [String] = []
+    for _ in ids { seen.append(order.scheme); order.scheme = order.nextScheme }
+    check(seen == ids && order.scheme == "cycle", "steps through every scheme in order and wraps to Day Cycle")
+    order.scheme = "deleted-scheme"
+    check(order.nextScheme == ids[1], "an unknown scheme counts as Day Cycle")
+    order.schemes.append(ColorSchemeItem(id: "mine", name: "Mine", colors: order.schemes[0].colors))
+    order.scheme = order.schemes[order.schemes.count - 2].id
+    check(order.nextScheme == "mine", "a scheme of your own comes after the built-ins")
+    order.scheme = "mine"
+    check(order.nextScheme == "cycle", "after the last scheme comes Day Cycle")
+
     // Recording through WallState: rejected combinations leave the old one in place with a message.
     let state = WallState()
     state.persist = false
     state.settings.presentingKey = p
     var status = noErr
-    var asked: [Shortcut] = []
-    state.registerPresentingKey = { asked.append($0); return status }
-    check(!state.recordPresentingKey(Shortcut(keyCode: UInt32(kVK_ANSI_P), flags: [.shift])), "shift-only is refused")
-    check(state.settings.presentingKey == p && asked.isEmpty && state.shortcutMessage != nil,
+    var asked: [(ShortcutAction, Shortcut)] = []
+    state.registerShortcut = { asked.append(($0, $1)); return status }
+    check(!state.recordShortcut(Shortcut(keyCode: UInt32(kVK_ANSI_P), flags: [.shift]), for: .presenting), "shift-only is refused")
+    check(state.settings.presentingKey == p && asked.isEmpty && state.shortcutMessage(for: .presenting) != nil,
           "shift-only keeps the old one and is never registered")
     status = OSStatus(eventHotKeyExistsErr)
-    check(!state.recordPresentingKey(a), "a combination in use is refused")
-    check(state.settings.presentingKey == p && state.shortcutMessage?.contains("already used") == true,
+    check(!state.recordShortcut(a, for: .presenting), "a combination in use is refused")
+    check(state.settings.presentingKey == p && state.shortcutMessage(for: .presenting)?.contains("already used") == true,
           "in use keeps the old one, with a message")
     status = noErr
-    check(state.recordPresentingKey(a) && state.settings.presentingKey == a && state.shortcutMessage == nil,
-          "a free combination is taken")
-    state.clearPresentingKey()
+    check(state.recordShortcut(a, for: .presenting) && state.settings.presentingKey == a
+          && state.shortcutMessage(for: .presenting) == nil, "a free combination is taken")
+    check(asked.last.map { $0.0 == .presenting && $0.1 == a } == true, "registered under its own action")
+    state.clearShortcut(for: .presenting)
     check(state.settings.presentingKey == .unset, "clear leaves it unset")
+
+    // The duplicate check: a combination another action has is refused, names that action, and changes nothing.
+    state.settings.presentingKey = p
+    state.settings.pauseKey = a
+    asked = []
+    let before = state.settings
+    check(!state.recordShortcut(p, for: .nextScheme), "a combination another action has is refused")
+    check(state.settings == before && asked.isEmpty, "nothing changes and nothing is registered")
+    check(state.shortcutMessage(for: .nextScheme)?.contains("Hide desktop icons") == true
+          && state.shortcutMessage(for: .nextScheme)?.contains("⌃⌥⌘P") == true, "the message names the action that has it")
+    check(state.shortcutMessage(for: .presenting) == nil, "the action that has it shows no message")
+    check(state.recordShortcut(a, for: .pause) && state.settings.pauseKey == a, "an action may record its own combination again")
+    state.clearShortcut(for: .presenting)
+    check(state.recordShortcut(p, for: .nextScheme) && state.settings.nextSchemeKey == p && state.shortcutMessage(for: .nextScheme) == nil,
+          "once cleared there, it can be given to another action")
+    check(state.settings.pauseKey == a && state.settings.presentingKey == .unset, "clearing one leaves the others")
+
+    // What the app registers: each action its own, none while recording, never a saved duplicate twice.
+    state.settings.openSettingsKey = p                       // hand-edited: same as Next colour scheme
+    let wanted = state.shortcutsToRegister()
+    check(wanted.map(\.0) == ShortcutAction.allCases, "one entry per action")
+    check(wanted.map(\.1) == [.unset, a, p, .unset], "a saved duplicate is registered once, for the first action")
+    check(state.shortcutMessage(for: .openSettings)?.contains("Next colour scheme") == true, "and the later one says why")
+    state.recordingShortcut = .pause
+    check(state.shortcutsToRegister().allSatisfy { !$0.1.isSet }, "nothing is registered while Settings records")
+    state.recordingShortcut = nil
+    state.clearShortcut(for: .openSettings)
+    check(state.shortcutMessage(for: .openSettings) == nil, "the message goes once the duplicate is cleared")
+
+    // Next colour scheme through WallState.
+    state.settings.scheme = "cycle"
+    state.nextScheme()
+    check(state.settings.scheme == state.settings.schemes[0].id, "Next colour scheme moves on from Day Cycle")
 }

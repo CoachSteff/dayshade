@@ -16,7 +16,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private lazy var location = LocationService(state: state)
     private lazy var updates = UpdateChecker.forApp()
     private var updateTimer: Timer?
-    private lazy var hotKey = HotKey(id: 1) { [weak self] in self?.state.presenting.toggle() }
+    /// One system-wide hot key per recordable action, each under its own Carbon id.
+    private lazy var hotKeys: [ShortcutAction: HotKey] = Dictionary(uniqueKeysWithValues: ShortcutAction.allCases.map { action in
+        (action, HotKey(id: action.hotKeyID) { [weak self] in self?.run(action) })
+    })
 
     func applicationDidFinishLaunching(_ note: Notification) {
         applyAppearance(animated: false)
@@ -106,7 +109,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         state.onSettingsChange = { [weak self] in self?.applySettings() }
         state.onPresentingChange = { [weak self] in self?.applyPresenting() }
         state.onRecordingChange = { [weak self] in self?.applyShortcuts() }
-        state.registerPresentingKey = { [weak self] in self?.hotKey.set($0) ?? noErr }
+        state.registerShortcut = { [weak self] in self?.hotKeys[$0]?.set($1) ?? noErr }
         // Testing aid: `-presenting YES` starts with the desktop icons covered.
         state.presenting = UserDefaults.standard.bool(forKey: "presenting")
         applySettings()
@@ -157,12 +160,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private var lastLoginOverlays: [Bool] = []
 
-    /// Registers the saved shortcut, or none while Settings records one. If macOS refuses the saved one
-    /// (another app holds it), Settings says so; the setting stays, so it works again after a relaunch.
+    /// Registers each action's saved shortcut, or none while Settings records one. Changed ones are let go first,
+    /// so a combination moving from one action to another is free when it is registered again. If macOS refuses a
+    /// saved one (another app holds it), Settings says so; the setting stays, so it works again after a relaunch.
     private func applyShortcuts() {
-        let key = state.recordingShortcut ? .unset : state.settings.presentingKey
-        if let problem = Shortcut.problem(status: hotKey.set(key)) {
-            state.shortcutMessage = problem.message(for: key.display())
+        let wanted = state.shortcutsToRegister()
+        for (action, key) in wanted where hotKeys[action]?.current != key { hotKeys[action]?.set(.unset) }
+        for (action, key) in wanted {
+            if let problem = Shortcut.problem(status: hotKeys[action]?.set(key) ?? noErr) {
+                state.shortcutMessages[action] = problem.message(for: key.display())
+            }
+        }
+    }
+
+    /// What a recorded shortcut does: the same as its menu item.
+    private func run(_ action: ShortcutAction) {
+        switch action {
+        case .presenting: togglePresenting()
+        case .pause: togglePause()
+        case .nextScheme: nextScheme()
+        case .openSettings: openSettings()
         }
     }
 
@@ -343,15 +360,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc private func togglePause() { state.userPaused.toggle() }
     @objc private func toggleOverlays() { state.settings.overlaysHidden.toggle() }
     @objc private func previewDay() { state.playDay() }
+    @objc private func nextScheme() { state.nextScheme() }
     @objc private func pickScheme(_ sender: NSMenuItem) { state.settings.scheme = sender.representedObject as? String ?? "cycle" }
 }
 
 extension AppDelegate: NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        func item(_ title: String, _ action: Selector, on: Bool? = nil, key: String = "", to target: NSMenu? = nil) -> NSMenuItem {
+        func item(_ title: String, _ action: Selector, on: Bool? = nil, key: String = "", to target: NSMenu? = nil,
+                  shortcut: ShortcutAction? = nil) -> NSMenuItem {
             let i = NSMenuItem(title: title, action: action, keyEquivalent: key)
             i.target = self
+            // A recorded shortcut shows as the item's key equivalent, in place of any local one.
+            if let shortcut, case let recorded = state.settings[shortcut: shortcut], recorded.isSet {
+                i.keyEquivalent = recorded.menuKeyEquivalent()
+                i.keyEquivalentModifierMask = recorded.flags
+            }
             if let on { i.state = on ? .on : .off }
             (target ?? menu).addItem(i)
             return i
@@ -369,23 +393,23 @@ extension AppDelegate: NSMenuDelegate {
         menu.addItem(info)
         menu.addItem(.separator())
 
-        let hide = item("Hide Desktop Icons", #selector(togglePresenting), on: state.presenting,
-                        key: state.settings.presentingKey.menuKeyEquivalent())
-        hide.keyEquivalentModifierMask = state.settings.presentingKey.flags
+        _ = item("Hide Desktop Icons", #selector(togglePresenting), on: state.presenting, shortcut: .presenting)
         menu.addItem(.separator())
 
         let schemes = NSMenu()
+        _ = item("Next Colour Scheme", #selector(nextScheme), to: schemes, shortcut: .nextScheme)
+        schemes.addItem(.separator())
         for (id, name) in [("cycle", "Day Cycle")] + state.settings.schemes.map({ ($0.id, $0.name) }) {
             item(name, #selector(pickScheme(_:)), on: state.settings.scheme == id, to: schemes).representedObject = id
         }
         let schemeItem = NSMenuItem(title: "Colour Scheme", action: nil, keyEquivalent: "")
         schemeItem.submenu = schemes
         menu.addItem(schemeItem)
-        _ = item("Pause Animation", #selector(togglePause), on: state.userPaused)
+        _ = item("Pause Animation", #selector(togglePause), on: state.userPaused, shortcut: .pause)
         _ = item("Show Logos and Bars", #selector(toggleOverlays), on: !state.settings.overlaysHidden)
         _ = item("Preview a Whole Day (1 min)", #selector(previewDay))
         menu.addItem(.separator())
-        _ = item("Settings…", #selector(openSettings), key: ",")
+        _ = item("Settings…", #selector(openSettings), key: ",", shortcut: .openSettings)
         menu.addItem(NSMenuItem(title: "Quit Dayshade", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 }
