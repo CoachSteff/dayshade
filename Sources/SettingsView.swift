@@ -31,6 +31,7 @@ struct SettingsView: View {
     @Bindable var state: WallState
     let preview: WindowState
     let location: LocationService
+    let updates: UpdateChecker
     var exportFrame: () -> Void
 
     @State private var pane: Pane = Pane(rawValue: UserDefaults.standard.string(forKey: "settingsPane") ?? "") ?? .colors
@@ -67,7 +68,7 @@ struct SettingsView: View {
                     case .logos: LogosPane(state: state, preview: preview)
                     case .bars: BarsPane(state: state, preview: preview)
                     case .general: GeneralPane(state: state, exportFrame: exportFrame)
-                    case .about: AboutPane(info: .current)
+                    case .about: AboutPane(info: .current, updates: updates)
                     }
                 }
                 .padding(24)
@@ -787,6 +788,12 @@ struct GeneralPane: View {
             Button("Export Current Frame…", systemImage: "square.and.arrow.up", action: exportFrame)
         }
 
+        Card(title: "Updates") {
+            Toggle("Check for updates automatically", isOn: $state.settings.checkForUpdates)
+            Text("Once a day, Dayshade asks GitHub for the number of the latest release and tells you when a newer one is out. It sends nothing else and installs nothing. Check for Updates… in the menu works either way.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+
         Card {
             HStack {
                 Text("Dayshade \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
@@ -815,6 +822,7 @@ struct GeneralPane: View {
 
 struct AboutPane: View {
     let info: AboutInfo
+    let updates: UpdateChecker
 
     var body: some View {
         VStack(spacing: 6) {
@@ -826,6 +834,16 @@ struct AboutPane: View {
                 .multilineTextAlignment(.center).padding(.top, 6)
         }
         .frame(maxWidth: .infinity)
+
+        if let release = updates.available, let title = updates.menuTitle {
+            Card {
+                HStack {
+                    Label(title, systemImage: "arrow.down.circle")
+                    Spacer()
+                    Button("View Release") { NSWorkspace.shared.open(release.url) }
+                }
+            }
+        }
 
         Card {
             HStack(spacing: 4) {

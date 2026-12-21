@@ -73,6 +73,8 @@ To start it with your Mac, open Settings › General and turn on **Open at login
 Click the sun-on-the-horizon icon in the menu bar for:
 
 - **About Dayshade**: version, author and licence
+- **Update to x.y.z available…**: shown only when a newer release is out; opens its release page
+- **Check for Updates…**: asks GitHub now and tells you whether a newer release is out
 - today's sunrise and sunset, and where the sun is now
 - **Hide Desktop Icons**: presenting mode. The wallpaper, logos and bars cover the files on your desktop, on every display, including one you plug in while it's on. Clicks on the desktop do nothing, so the hidden files can't be opened by accident; windows, the menu bar and the Dock work as usual. The menu bar sun turns solid while it's on. Turn it off, or quit Dayshade, and the icons are back. It never touches Finder or your macOS settings, and it always starts off.
 - **Colour Scheme**: switch schemes without opening Settings
@@ -106,6 +108,13 @@ Menu bar strips and Dock shelves follow the real menu bar and Dock, so they can 
 **General**
 Open at login, menu bar icon, *Hide desktop icons* with an optional global shortcut (⌃⌥⌘P, off by default, no extra permissions needed), pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
 
+**Updates**
+*Check for updates automatically* is on by default. See [Update check](#update-check) below for what it asks and why.
+
+### Update check
+
+Dayshade tells you when a newer release is out; it never downloads or installs anything. Once a day at most, while *Check for updates automatically* is on, and whenever you choose *Check for Updates…*, it sends one request: `GET https://api.github.com/repos/CoachSteff/dayshade/releases/latest`, with the header `User-Agent: Dayshade/<version>` because GitHub refuses API requests without one. Nothing else is sent: no cookies, no account, no settings. From the answer it reads only the release number (`tag_name`) and the release page (`html_url`). When the release is newer than the one you run, the menu shows *Update to x.y.z available…* and Settings › About shows the same line with a *View Release* button; both open the release page, where you download it yourself. When you are offline or GitHub answers with an error, nothing changes. The time of the last check is kept in the app's user defaults (`updateLastCheck`), so a restart does not ask again. Turn the option off and Dayshade only asks when you choose *Check for Updates…*.
+
 ### Colour scheme files
 
 Export and Import use plain JSON. One scheme:
@@ -137,6 +146,8 @@ Add `--dark` for dark mode. It uses your saved settings. `--size` takes `WIDTHxH
 | `-forceAppearance dark` | Ignores the system appearance |
 | `-presenting YES` | Starts with the desktop icons hidden |
 | `-openSettings YES -settingsPane colors` | Opens Settings at launch, on that pane (`colors`, `logos`, `bars`, `general` or `about`) |
+| `-simulatedAppVersion 1.5.0` | Compares releases as if this version were running (the request itself still names the real version) |
+| `-simulatedLatestVersion 9.9.9` | Answers the update check with this release instead of asking GitHub: no network, nothing stored. With `-snapshotSettings` it is the only way an update notice appears in the picture |
 | `-snapshotSettings out.png -settingsPane logos` | Saves a picture of a Settings pane (`colors`, `logos`, `bars`, `general`, `about`) and quits; it follows `-forceAppearance`, `-snapshotSidebar YES` saves the sidebar instead, and `-snapshotScale 2` renders at twice the size for Retina screens |
 
 ### Checking the running app without a mouse

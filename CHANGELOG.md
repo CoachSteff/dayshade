@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Added
+
+- Update notice: once a day (on by default, switch in Settings › General) and from *Check for Updates…* in the menu, Dayshade asks GitHub for the latest release and shows *Update to x.y.z available…* in the menu and in Settings › About when it is newer; it opens the release page and never downloads or installs anything (B-020).
+
 ### Changed
 
 - The website and README lead with "Download for Mac" (the notarized DMG of the latest release), with build from source kept below for developers; `tools/deploy-website.sh` publishes the site and checks it shows the current version (B-019).

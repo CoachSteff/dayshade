@@ -13,6 +13,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var appearanceObservation: NSKeyValueObservation?
     private var syncTimer: Timer?
     private lazy var location = LocationService(state: state)
+    private lazy var updates = UpdateChecker.forApp()
+    private var updateTimer: Timer?
     private lazy var hotKey = HotKey { [weak self] in self?.state.presenting.toggle() }
 
     func applicationDidFinishLaunching(_ note: Notification) {
@@ -24,6 +26,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             if let forced = UserDefaults.standard.string(forKey: "forceAppearance") {
                 NSApp.appearance = NSAppearance(named: forced == "dark" ? .darkAqua : .aqua)
             }
+            // Only a simulated answer (`-simulatedLatestVersion`) shows a notice here: a snapshot never asks GitHub.
+            if UserDefaults.standard.string(forKey: "simulatedLatestVersion") != nil { updates.checkNow() }
             openSettings()
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                 func scrollers(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrollers) }
@@ -85,12 +89,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             ws.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 Task { @MainActor in
                     self?.state.systemAsleep = asleep
-                    if !asleep { self?.location.refreshIfAuto() }
+                    if !asleep { self?.location.refreshIfAuto(); self?.checkForUpdatesIfDue() }
                 }
             }
         }
 
         location.refreshIfAuto()
+        // The daily check runs at launch, on wake and from this hourly timer; each asks only when a day has passed.
+        updateTimer = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.checkForUpdatesIfDue() }
+        }
         if UserDefaults.standard.bool(forKey: "openSettings") { openSettings() }
     }
 
@@ -104,6 +112,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         return false
     }
 
+    private func checkForUpdatesIfDue() { updates.checkIfDue(automatic: state.settings.checkForUpdates) }
+
     private func applyAppearance(animated: Bool) {
         let forced = UserDefaults.standard.string(forKey: "forceAppearance")
         let dark = forced.map { $0 == "dark" }
@@ -116,6 +126,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func applySettings() {
         statusItem?.isVisible = state.settings.showMenuIcon
         if state.settings.presentingShortcut { hotKey.register() } else { hotKey.unregister() }
+        checkForUpdatesIfDue()
         let login = [state.settings.loginScreenLogos, state.settings.loginScreenBars]
         if state.settings.syncSystemWallpaper {
             if syncTimer == nil {
@@ -185,7 +196,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func openSettings() {
         if settingsWindow == nil {
             let host = NSHostingController(rootView: SettingsView(state: state, preview: previewWindow, location: location,
-                                                                  exportFrame: { [weak self] in self?.exportFrame() }))
+                                                                  updates: updates, exportFrame: { [weak self] in self?.exportFrame() }))
             let win = NSWindow(contentViewController: host)
             win.title = "Dayshade"
             win.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
@@ -261,6 +272,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationName: "Dayshade"])
     }
 
+    /// The menu item: always asks, whatever the automatic setting, and says what it found.
+    @objc private func checkForUpdates() {
+        updates.checkNow { outcome in
+            let alert = NSAlert()
+            switch outcome {
+            case .available(let release):
+                alert.messageText = "Dayshade \(release.version.display) is available"
+                alert.informativeText = "You have \(AboutInfo.current.version). The release page has the download."
+                alert.addButton(withTitle: "View Release")
+                alert.addButton(withTitle: "Later")
+            case .upToDate:
+                alert.messageText = "Dayshade is up to date"
+                alert.informativeText = "Version \(AboutInfo.current.version) is the latest release."
+            case .failed:
+                alert.messageText = "Could not check for updates"
+                alert.informativeText = "GitHub did not answer. Try again later."
+            }
+            NSApp.activate()
+            if alert.runModal() == .alertFirstButtonReturn, case .available(let release) = outcome {
+                NSWorkspace.shared.open(release.url)
+            }
+        }
+    }
+
+    @objc private func openRelease() {
+        if let url = updates.available?.url { NSWorkspace.shared.open(url) }
+    }
+
     @objc private func togglePresenting() { state.presenting.toggle() }
     @objc private func togglePause() { state.userPaused.toggle() }
     @objc private func toggleOverlays() { state.settings.overlaysHidden.toggle() }
@@ -279,6 +318,8 @@ extension AppDelegate: NSMenuDelegate {
             return i
         }
         _ = item("About Dayshade", #selector(showAbout))
+        if let title = updates.menuTitle { _ = item(title, #selector(openRelease)) }
+        _ = item("Check for Updates…", #selector(checkForUpdates))
         menu.addItem(.separator())
         let sun = state.sun(at: Date())
         let times = sunTimes(on: Date(), latitude: state.settings.latitude, longitude: state.settings.longitude)
