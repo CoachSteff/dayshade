@@ -197,7 +197,7 @@ You need: a build (`./build.sh`), Accessibility permission for the app that runs
    -- osascript /tmp/dayshade-time.applescript <pid> play|now|state|<hour>
    on run {pid, cmd}
      tell application "System Events" to tell (first process whose unix id is (pid as integer))
-       set els to entire contents of window "Dayshade"
+       set els to entire contents of (first window whose subrole is "AXStandardWindow")
        set sliderIdx to 0
        repeat with i from 1 to count of els
          try
@@ -238,20 +238,23 @@ You need: a build (`./build.sh`), Accessibility permission for the app that runs
    ```bash
    cat > /tmp/dayshade-windows.swift <<'EOF'
    import CoreGraphics
+   // swift /tmp/dayshade-windows.swift <pid>: only the windows of that process
+   let pid = CommandLine.arguments.count > 1 ? Int(CommandLine.arguments[1]) : nil
    let list = CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String: Any]]
-   for w in list where (w[kCGWindowOwnerName as String] as? String) == "Dayshade" {
+   for w in list where (w[kCGWindowOwnerName as String] as? String) == "Dayshade"
+       && (pid == nil || (w[kCGWindowOwnerPID as String] as? Int) == pid) {
        let b = w[kCGWindowBounds as String] as! [String: Any]
        print(w[kCGWindowNumber as String]!, w[kCGWindowLayer as String]!, b["Width"]!, b["Height"]!, w[kCGWindowName as String] ?? "")
    }
    EOF
-   swift /tmp/dayshade-windows.swift   # id, layer, width, height, title
+   swift /tmp/dayshade-windows.swift $pid   # id, layer, width, height, title
    ```
 
-   The Settings window has layer 0 and title `Dayshade`; each wallpaper window has a large negative layer and the size of its screen. Then:
+   The Settings window has layer 0 and the name of its pane as title (`Colours`, `About`, …), so find it by layer and by your own pid, not by title or owner name (a `-snapshotSettings` run elsewhere makes layer-0 Dayshade windows too); each wallpaper window has a large negative layer and the size of its screen. Then:
 
    ```bash
-   settings=$(swift /tmp/dayshade-windows.swift | awk '$2==0 && $5=="Dayshade" {print $1; exit}')
-   wallpaper=$(swift /tmp/dayshade-windows.swift | awk '$2<0 {print $1; exit}')
+   settings=$(swift /tmp/dayshade-windows.swift $pid | awk '$2==0 && $5!="" {print $1; exit}')
+   wallpaper=$(swift /tmp/dayshade-windows.swift $pid | awk '$2<0 {print $1; exit}')
    screencapture -x -o -l "$settings" /tmp/settings.png
    screencapture -x -o -l "$wallpaper" /tmp/desktop.png
    ```

@@ -19,6 +19,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 ### Fixed
 
 - *Reset All Settings* starts from the place of your Mac's time zone, as a fresh install does, instead of always Brussels (B-032)
+- The Settings window title shows the pane name, such as *Colours*, from the moment it opens instead of *Dayshade* until the first pane switch (B-031)
 
 ## [1.8.0] - 2026-12-21
 

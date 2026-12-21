@@ -241,7 +241,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let host = NSHostingController(rootView: SettingsView(state: state, preview: previewWindow, location: location,
                                                                   updates: updates, navigator: settingsNavigator, exportFrame: { [weak self] in self?.exportFrame() }))
             let win = NSWindow(contentViewController: host)
-            win.title = "Dayshade"
             win.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             win.setContentSize(NSSize(width: 860, height: 760))
             win.minSize = NSSize(width: 720, height: 520)
@@ -254,6 +253,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
             settingsWindow = win
         }
+        settingsWindow?.title = settingsNavigator.windowTitle
         NSApp.activate()
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
