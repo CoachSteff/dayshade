@@ -6,17 +6,17 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-
-## Ready
 ### B-018 Release 1.6.0 with the notarized app as a download  `P1`
 - Added: 2026-12-21 · source: Steff (readiness review, session 261221-lean-bamboo)
 - Done when:
   1. `build.sh` says 1.6.0, `swift tools/badges.swift` run, `./test.sh` passes; CHANGELOG has a 1.6.0 section from Unreleased.
-  2. Tag v1.6.0 and a GitHub release whose assets include the zip from `./build.sh release` under a versioned name and a stable `Dayshade.zip`, so `https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.zip` always gets the newest.
-  3. That URL, downloaded with curl and quarantined, unzips to an app where `spctl` says "Notarized Developer ID" and `stapler validate` passes.
-- Notes: release skill; pushing the tag and publishing the release need Steff's go.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+  2. `./build.sh release` also makes a signed, notarized and stapled DMG (Dayshade plus an Applications shortcut); `spctl -a -t open --context context:primary-signature` accepts it.
+  3. Tag v1.6.0 and a GitHub release with `Dayshade.dmg` (stable name), `Dayshade-1.6.0.dmg` and `Dayshade-1.6.0.zip`, so `https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg` always gets the newest.
+  4. That URL, downloaded with curl and quarantined, mounts; the app inside gets "Notarized Developer ID" from `spctl` and `stapler validate` passes on DMG and app.
+- Notes: Steff, 2026-12-21: DMG is the default download, zip alongside; go to publish the release given.
+- Started: 2026-12-21 · session 261221-lean-bamboo
 
+## Ready
 ### B-019 Offer the download on the website, with build from source for developers  `P1`
 - Added: 2026-12-21 · source: Steff (decision: both)
 - Done when:
