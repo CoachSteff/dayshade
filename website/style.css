@@ -127,9 +127,10 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
   background: #000;
 }
 .screen { container-type: inline-size; position: relative; }
+/* The menu bar height, which the menu and the desktop icons measure by. It scales with the picture:
+   about 24 pt on a 1512 pt wide screen, like a real MacBook menu bar. */
+.screen > * { --mb: clamp(16px, 2.2cqw, 26px); }
 .menubar {
-  /* Scales with the picture: about 24 pt on a 1512 pt wide screen, like a real MacBook menu bar. */
-  --mb: clamp(16px, 2.2cqw, 26px);
   position: absolute; inset: 0 0 auto 0; z-index: 1;
   height: var(--mb);
   display: flex; justify-content: space-between; align-items: center;
@@ -156,6 +157,173 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
   .mb-day { display: none; }
   .mb-night { display: inline; }
 }
+
+/* The hero simulation (hero.js). Without JavaScript the wallpaper is a still CSS version of
+   midday (light) or night (dark), with the same colours. */
+.wall {
+  position: relative;
+  aspect-ratio: 2400 / 1558;   /* the box exists before anything is drawn: no layout shift */
+  background:
+    radial-gradient(60% 60% at 55% 55%, #aae6da, transparent 70%),
+    radial-gradient(55% 55% at 0% 0%, #00cabf, transparent 75%),
+    radial-gradient(55% 55% at 100% 0%, #1894e9, transparent 75%),
+    radial-gradient(55% 55% at 0% 100%, #a1fcfe, transparent 75%),
+    radial-gradient(55% 55% at 100% 100%, #bd5efa, transparent 75%),
+    #8fc6e6;
+}
+.wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wall-logo {
+  position: absolute; left: 50%; top: 50%; width: 25%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 1cqw rgba(255, 255, 255, 0.22));
+}
+@media (prefers-color-scheme: dark) {
+  .wall {
+    background:
+      radial-gradient(60% 60% at 55% 55%, #172673, transparent 70%),
+      radial-gradient(55% 55% at 0% 0%, #151977, transparent 75%),
+      radial-gradient(55% 55% at 100% 0%, #490071, transparent 75%),
+      radial-gradient(55% 55% at 0% 100%, #004e43, transparent 75%),
+      radial-gradient(55% 55% at 100% 100%, #301476, transparent 75%),
+      #1b1f6a;
+  }
+  .wall-logo { opacity: 0.9; filter: none; }
+}
+
+/* The status item gets the usual rounded highlight while its menu is open. */
+.mb-status { display: inline-flex; align-items: center; padding: 0 calc(var(--mb) * 0.25); margin: 0 calc(var(--mb) * -0.25);
+  height: calc(var(--mb) * 0.85); border-radius: calc(var(--mb) * 0.3); }
+.menu-open .mb-status { background: rgba(255, 255, 255, 0.45); }
+@media (prefers-color-scheme: dark) { .menu-open .mb-status { background: rgba(255, 255, 255, 0.2); } }
+
+/* Generic desktop files in a column on the right, the way Finder lines them up. */
+.desk {
+  position: absolute; z-index: 1;
+  top: calc(var(--mb) + 1.4cqw); right: 1.2cqw;
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 1.5cqw;
+  width: max(9cqw, 52px);
+  opacity: 0;
+  pointer-events: none;
+}
+.desk li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.desk svg { width: max(5cqw, 20px); height: auto; filter: drop-shadow(0 0.15cqw 0.25cqw rgba(0, 0, 0, 0.18)); }
+.desk span {
+  margin-top: 0.3cqw;
+  font-size: clamp(6px, 0.85cqw, 12px); line-height: 1.2; font-weight: 500;
+  color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+@container (max-width: 520px) {
+  .desk { gap: 6px; }
+  .desk li:nth-child(n + 5) { display: none; }
+  .screen-pause { width: 24px; height: 24px; padding: 6px; }
+  .screen-pause svg { width: 12px; height: 12px; }
+}
+.desk .f-back { fill: #6fb1e8; }
+.desk .f-front { fill: #92c8f2; }
+.desk .d-page { fill: #fdfdfd; }
+.desk .d-fold { fill: #e4e4ea; }
+.desk .d-line { fill: none; stroke: #c3c3cc; stroke-width: 2; stroke-linecap: round; }
+.desk .d-tag { fill: #d9534f; }
+.desk .d-pic { fill: #8fb9d8; }
+.desk .d-sun { fill: #f1c76b; }
+
+/* The Dayshade status menu. Text stays HTML, so it is sharp at every size. */
+.ds-menu {
+  position: absolute; z-index: 3; left: 0;
+  top: calc(var(--mb) + 3px);
+  min-width: calc(var(--mb) * 10);
+  padding: calc(var(--mb) * 0.2);
+  font-size: calc(var(--mb) * 0.52); line-height: 1.25;
+  color: #1d1a26;
+  background: rgba(246, 245, 250, 0.84);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border-radius: calc(var(--mb) * 0.45);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 10px 30px rgba(20, 10, 40, 0.25);
+  opacity: 0; visibility: hidden;
+  user-select: none;
+}
+.ds-item {
+  position: relative;
+  padding: calc(var(--mb) * 0.14) calc(var(--mb) * 1.1) calc(var(--mb) * 0.14) calc(var(--mb) * 0.9);
+  border-radius: calc(var(--mb) * 0.25);
+  white-space: nowrap;
+}
+.ds-info { color: rgba(29, 26, 38, 0.5); }
+.ds-check::before { content: "✓"; position: absolute; left: calc(var(--mb) * 0.3); }
+.ds-sub::after { content: "›"; position: absolute; right: calc(var(--mb) * 0.4); }
+.ds-menu hr { border: 0; height: 1px; margin: calc(var(--mb) * 0.14) calc(var(--mb) * 0.45); background: rgba(0, 0, 0, 0.1); }
+.ds-hide.on { background: #7c45d0; color: #fff; }
+
+/* A simplified Settings window on the Colours pane. */
+.ds-settings {
+  position: absolute; z-index: 2; left: 50%; top: 54%;
+  width: 60cqw;
+  transform: translate(-50%, -50%);
+  display: flex;
+  font-size: clamp(6px, 1.1cqw, 14px); line-height: 1.3;
+  color: #1d1a26;
+  background: #fbfbfd;
+  border-radius: 1.2cqw;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 2cqw 5cqw rgba(20, 10, 40, 0.35);
+  opacity: 0; visibility: hidden;
+  user-select: none;
+}
+.ds-side { width: 24%; padding: 1em 0.6em; background: #ecebf2; }
+.ds-lights { margin: 0 0 1.2em 0.4em; display: flex; gap: 0.45em; }
+.ds-lights i { width: 0.9em; height: 0.9em; border-radius: 50%; background: #ff5f57; }
+.ds-lights i + i { background: #febc2e; }
+.ds-lights i + i + i { background: #28c840; }
+.ds-nav { padding: 0.3em 0.6em; border-radius: 0.45em; }
+.ds-nav.on { background: rgba(29, 26, 38, 0.09); font-weight: 600; }
+.ds-pane { flex: 1; min-width: 0; padding: 0.9em 1.2em 1.1em; }
+.ds-title { font-weight: 700; font-size: 1.15em; margin-bottom: 0.6em; }
+.ds-card { padding: 0.7em 0.9em; margin-bottom: 0.7em; border-radius: 0.8em; background: #f4f3f8; border: 1px solid rgba(0, 0, 0, 0.06); }
+.ds-card:last-child { margin-bottom: 0; }
+.ds-card b { display: block; }
+.ds-card small { display: block; margin-bottom: 0.6em; font-size: 0.85em; color: #6a657c; }
+.ds-seg { display: inline-flex; padding: 0.15em; border-radius: 0.5em; background: rgba(0, 0, 0, 0.06); }
+.ds-seg span { padding: 0.15em 0.8em; border-radius: 0.4em; }
+.ds-seg .on { background: #9b5de5; color: #fff; }
+.ds-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6em 0.8em; font-size: 0.85em; text-align: center; color: #6a657c; }
+.ds-swatch canvas { display: block; width: 100%; aspect-ratio: 2.3; margin-bottom: 0.3em; border-radius: 0.5em; }
+.ds-swatch.on { color: #1d1a26; font-weight: 600; }
+.ds-swatch.on canvas { outline: 0.18em solid #9b5de5; outline-offset: 0.12em; }
+@container (max-width: 520px) { .ds-settings { width: 86cqw; } }
+
+@media (prefers-color-scheme: dark) {
+  .ds-menu { color: #f1eef8; background: rgba(40, 37, 52, 0.84); box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 10px 30px rgba(0, 0, 0, 0.5); }
+  .ds-info { color: rgba(241, 238, 248, 0.5); }
+  .ds-menu hr { background: rgba(255, 255, 255, 0.12); }
+  .ds-settings { color: #f1eef8; background: #24222d; box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 2cqw 5cqw rgba(0, 0, 0, 0.55); }
+  .ds-side { background: #1c1a24; }
+  .ds-nav.on { background: rgba(255, 255, 255, 0.1); }
+  .ds-card { background: #2d2a37; border-color: rgba(255, 255, 255, 0.06); }
+  .ds-card small, .ds-swatches { color: #a9a3bc; }
+  .ds-seg { background: rgba(255, 255, 255, 0.08); }
+  .ds-swatch.on { color: #f1eef8; }
+}
+
+/* Pause and play for the loop: small, in the corner, only while it can move. */
+.screen-pause {
+  position: absolute; z-index: 4; right: 1.2cqw; bottom: 1.2cqw;
+  width: 32px; height: 32px; padding: 8px;
+  display: none;
+  border: 0; border-radius: 50%;
+  color: #1d1a26; background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0.6; cursor: pointer;
+}
+.screen-pause:hover, .screen-pause:focus-visible { opacity: 1; }
+.is-animated .screen-pause { display: block; }
+.screen-pause svg { display: block; width: 16px; height: 16px; }
+.screen-pause .i-pause { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.screen-pause .i-play { fill: currentColor; display: none; }
+.screen-pause[aria-pressed="true"] .i-pause { display: none; }
+.screen-pause[aria-pressed="true"] .i-play { display: inline; }
+@media (prefers-color-scheme: dark) { .screen-pause { color: #f1eef8; background: rgba(20, 18, 28, 0.55); } }
 
 /* ---------- The day in four frames ---------- */
 
