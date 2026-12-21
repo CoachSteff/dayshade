@@ -875,7 +875,7 @@ struct GeneralPane: View {
             }
         }
         .confirmationDialog("Reset every setting to the defaults?", isPresented: $confirmReset) {
-            Button("Reset", role: .destructive) { state.settings = WallSettings() }
+            Button("Reset", role: .destructive) { state.settings = WallSettings.fresh(zone: TimeZone.current.identifier) }
         } message: {
             Text("Logos you added stay on disk but are removed from the wallpaper.")
         }
