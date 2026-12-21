@@ -6,15 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-019 Offer the download on the website, with build from source for developers  `P1`
-- Added: 2026-12-21 · source: Steff (decision: both)
-- Done when:
-  1. The hero's main action and the Install section offer "Download for Mac" pointing at the stable latest-release URL of B-018, with the version, "Apple silicon, macOS 15 or later" and a one-line note on the first-open dialog.
-  2. Build from source stays, below it, labelled for developers; the "There is no download yet" sentence is gone.
-  3. README Install leads with the download too; light, dark and phone renders reviewed; deployed, live equals `website/`.
-- Notes: after B-018.
-- Promoted: 2026-12-21 · by: 261221-lean-bamboo
-- Started: 2026-12-21 · session 261221-lean-bamboo
 
 ## Ready
 ### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
@@ -55,6 +46,10 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-019 Offer the download on the website, with build from source for developers  `P1`
+- Added: 2026-12-21 · source: Steff (decision: both)
+- Done: 2026-12-21 · evidence: (1) hero primary "Download for Mac" and Install section's download point at `releases/latest/download/Dayshade.dmg` (200), with macOS 15, Apple silicon and the first-open dialog explained; version shown by the release pill rather than hard-coded; (2) "Build it yourself" below for developers, "no download yet" gone; (3) README Install leads with the download; renders reviewed at 1280 px light and dark and 390 px; `tools/deploy-website.sh` deployed and verified live equals `website/`, v1.6.0 and the download link present · commit 0a745ba
+
 ### B-018 Release 1.6.0 with the notarized app as a download  `P1`
 - Added: 2026-12-21 · source: Steff (readiness review); DMG as default per Steff
 - Done: 2026-12-21 · evidence: (1) `build.sh` 1.6.0, badges regenerated, `./test.sh` 134/134 and in step, CHANGELOG 1.6.0; (2) `./build.sh release` makes a DMG with the app and an Applications link, signed, notarized ("Accepted"), stapled, `spctl` open "Notarized Developer ID"; (3) tag v1.6.0 and release with `Dayshade.dmg`, `Dayshade-1.6.0.dmg`, `Dayshade-1.6.0.zip`; (4) curl of `releases/latest/download/Dayshade.dmg` 200, same bytes as the build, quarantined: `stapler validate` and `spctl` pass on DMG and the app inside, version 1.6.0 · commit release: v1.6.0
