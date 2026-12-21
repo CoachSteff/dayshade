@@ -1,7 +1,22 @@
 #!/bin/bash
-# Builds "Dayshade.app" into ./build. Pass "install" to also copy it to ~/Applications and launch it.
+# Builds "Dayshade.app" into ./build, signed ad hoc for local work.
+#   ./build.sh install           also copy it to ~/Applications and launch it
+#   ./build.sh release           sign with Developer ID, notarize, staple, and zip it as build/Dayshade-<version>.zip
+#   ./build.sh release install   both
+# Release needs the Developer ID identity in the keychain and a notarytool profile (see README, "Release build").
 set -euo pipefail
 cd "$(dirname "$0")"
+
+RELEASE=0; INSTALL=0
+for arg in "$@"; do
+  case "$arg" in
+    release) RELEASE=1 ;;
+    install) INSTALL=1 ;;
+    *) echo "Unknown argument: $arg (use release and/or install)" >&2; exit 2 ;;
+  esac
+done
+SIGN_IDENTITY="${DAYSHADE_SIGN_IDENTITY:-Developer ID Application: CS Workx (BE) (D285U6J897)}"
+NOTARY_PROFILE="${DAYSHADE_NOTARY_PROFILE:-cs-workx-notary}"
 
 VERSION="1.5.0"
 BUILD="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
@@ -46,10 +61,28 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-codesign --force --sign - "$APP"
-echo "Built $APP"
+if [[ $RELEASE == 1 ]]; then
+  codesign --force --options runtime --timestamp \
+    --entitlements Resources/Dayshade.entitlements \
+    --sign "$SIGN_IDENTITY" "$APP"
+  codesign --verify --deep --strict --verbose=2 "$APP"
+  ZIP="build/Dayshade-$VERSION.zip"
+  rm -f "$ZIP"
+  ditto -c -k --keepParent "$APP" "$ZIP"
+  xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "$APP"
+  xcrun stapler validate "$APP"
+  # Zip again so the download carries the stapled ticket and opens offline.
+  rm -f "$ZIP"
+  ditto -c -k --keepParent "$APP" "$ZIP"
+  spctl --assess --type execute -vv "$APP"
+  echo "Built, notarized and stapled $APP; release archive $ZIP"
+else
+  codesign --force --sign - "$APP"
+  echo "Built $APP"
+fi
 
-if [[ "${1:-}" == "install" ]]; then
+if [[ $INSTALL == 1 ]]; then
   mkdir -p ~/Applications
   pkill -x "Dayshade" || true
   # The app used to be called THOC Wall; take the old copy out so only one runs.

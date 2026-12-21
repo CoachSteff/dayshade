@@ -244,6 +244,17 @@ The code is plain Swift and SwiftUI with no packages, built by `swiftc` from `bu
 
 `./test.sh` compiles the sources without `main.swift` together with `Tests/*.swift` and runs the checks; it exits non-zero when one fails. Each `Tests/<Area>Tests.swift` holds one function that calls `check`, listed in `Tests/main.swift`. Keep logic that can be tested out of the views and out of `main.swift`, so the tests reach it.
 
+### Release build
+
+`./build.sh release` builds the same app, signs it with the Developer ID of CS Workx (BE) with the hardened runtime, has Apple notarize it, staples the ticket and leaves `build/Dayshade-<version>.zip` ready to attach to a GitHub release. It stops at the first step that fails. Add `install` to install that copy too. The plain `./build.sh` signs ad hoc and stays the way to build for yourself.
+
+It needs two things in the keychain of the Mac that builds:
+
+- the identity "Developer ID Application: CS Workx (BE) (D285U6J897)" (`security find-identity -v -p codesigning`);
+- a notarytool profile named `cs-workx-notary`, made once from an App Store Connect API key: `xcrun notarytool store-credentials cs-workx-notary --key <AuthKey.p8> --key-id <key id> --issuer <issuer id>`.
+
+`DAYSHADE_SIGN_IDENTITY` and `DAYSHADE_NOTARY_PROFILE` override both names. `Resources/Dayshade.entitlements` grants the hardened runtime access to Location Services; without it the location prompt never appears. To check a result: `spctl --assess --type execute -vv build/Dayshade.app` says `source=Notarized Developer ID`, and `xcrun stapler validate build/Dayshade.app` passes.
+
 Settings are stored in the user defaults domain `io.github.coachsteff.dayshade`. Logos you add are copied to `~/Library/Application Support/Dayshade/Logos`.
 
 ## Licence

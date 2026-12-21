@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Added
+
+- `./build.sh release` builds Dayshade signed with Developer ID and notarized by Apple, as a zip that opens on any Mac without a security warning (B-014).
+
 ### Changed
 
 - The website shows its Settings pictures in light or dark to match your system, taken from version 1.5.0, and mentions moving logos with the keyboard (B-013).
