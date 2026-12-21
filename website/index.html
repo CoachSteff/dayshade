@@ -69,10 +69,10 @@
     </div>
 
     <div class="wrap">
-      <figure class="screen">
-        <!-- A small simulation of Dayshade, drawn in the browser by hero.js: the wallpaper is the app's own
-             mesh gradient, the menu bar, menu, desktop icons and Settings are HTML and SVG. No pictures, no Dock. -->
-        <div class="wall" role="img" aria-label="A Mac desktop with Dayshade's soft gradient wallpaper and the CoachSteff logo in the middle. In a short, quiet loop the wallpaper shades through a whole day, the Dayshade menu in the menu bar turns on Hide Desktop Icons so the files on the desktop disappear, and the Settings window shows the colour schemes.">
+      <figure class="screen hero-screen">
+        <!-- Dayshade running, simulated in the browser by hero.js: the wallpaper is the app's own mesh gradient,
+             slowly shading through the day. The menu bar is HTML and SVG. No pictures, no Dock. -->
+        <div class="wall" role="img" aria-label="A Mac desktop running Dayshade: a soft gradient wallpaper in the colours of the time of day, slowly shifting, with the CoachSteff logo in the middle.">
           <canvas width="120" height="78"></canvas>
           <img class="wall-logo" src="img/coachsteff.svg" width="1601" height="762" alt="">
         </div>
@@ -86,7 +86,39 @@
             <svg class="mb-icon" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6 12.8a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1" class="mb-fill"/></svg>
             <svg class="mb-icon mb-battery" viewBox="0 0 30 24"><rect x="1.5" y="6.5" width="24" height="11" rx="3"/><rect x="3.5" y="8.5" width="15" height="7" rx="1.5" class="mb-fill"/><path d="M27.5 10.5v3"/></svg>
             <svg class="mb-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="3"/><circle cx="17" cy="8" r="1.6" class="mb-fill"/><rect x="3" y="13" width="18" height="6" rx="3"/><circle cx="7" cy="16" r="1.6" class="mb-fill"/></svg>
-            <span class="mb-time mb-clock"><span class="mb-day">Mon 12:30</span><span class="mb-night">Mon 21:30</span></span>
+            <span class="mb-time"><span class="mb-day">Mon 12:30</span><span class="mb-night">Mon 21:30</span></span>
+          </div>
+        </div>
+        <button class="screen-pause" type="button" aria-pressed="false" aria-label="Pause the wallpaper" data-pause="Pause the wallpaper" data-play="Play the wallpaper"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.8 8z"/></svg></button>
+      </figure>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="wrap narrow" aria-labelledby="why-title">
+      <h2 id="why-title">The moment everyone knows</h2>
+      <p>You open your laptop in a meeting, plug into the projector or share your screen on a call. For a few seconds your audience sees everything: forty icons, last week's screenshots, a folder called <em>temp</em>. It is not the first impression you had in mind.</p>
+      <p>Dayshade turns the space behind your windows into a calm backdrop in your own brand. The colours are soft, the motion is slow, and nothing flashes or pulls attention away from what you came to show. Morning looks like morning and evening like evening, so even a quick glance at your desktop feels right for the moment.</p>
+      <p class="tip"><strong>One click before you share.</strong> Turn on <em>Hide Desktop Icons</em> in the menu bar, or press <kbd>⌃⌥⌘P</kbd> once you have switched on the shortcut in Settings, and the files on your desktop disappear behind the wallpaper on every display. Turn it off, or quit Dayshade, and they are back exactly where they were. It never touches Finder or your macOS settings.</p>
+
+      <!-- Hide Desktop Icons, played out on a simulated desktop (hero.js). Plays only while it is on screen. -->
+      <figure class="screen demo-screen menu-open">
+        <div class="wall" role="img" aria-label="Dayshade's menu in the menu bar with Hide Desktop Icons selected. The files on the desktop fade away behind the wallpaper, and come back when it is turned off.">
+          <canvas width="120" height="78"></canvas>
+          <img class="wall-logo" src="img/coachsteff.svg" width="1601" height="762" alt="">
+        </div>
+        <div class="menubar" aria-hidden="true">
+          <div class="mb-left">
+            <svg class="mb-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="mb-more">Go</span><span class="mb-more">Window</span><span class="mb-more">Help</span>
+          </div>
+          <div class="mb-right">
+            <span class="mb-status"><svg class="mb-icon mb-dayshade" viewBox="0 0 24 24"><path d="M5 17a7 7 0 0 1 14 0"/><path d="M2.5 17h19M12 4.5v2.5M5.2 7.2l1.8 1.8M18.8 7.2 17 9M2.5 12.5h2M19.5 12.5h2"/></svg></span>
+            <svg class="mb-icon" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6 12.8a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1" class="mb-fill"/></svg>
+            <svg class="mb-icon mb-battery" viewBox="0 0 30 24"><rect x="1.5" y="6.5" width="24" height="11" rx="3"/><rect x="3.5" y="8.5" width="15" height="7" rx="1.5" class="mb-fill"/><path d="M27.5 10.5v3"/></svg>
+            <svg class="mb-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="3"/><circle cx="17" cy="8" r="1.6" class="mb-fill"/><rect x="3" y="13" width="18" height="6" rx="3"/><circle cx="7" cy="16" r="1.6" class="mb-fill"/></svg>
+            <span class="mb-time"><span class="mb-day">Mon 12:30</span><span class="mb-night">Mon 21:30</span></span>
           </div>
         </div>
         <!-- Generic desktop files, drawn here; they fade away when Hide Desktop Icons is on. -->
@@ -104,7 +136,7 @@
           <hr>
           <div class="ds-item ds-info ds-sun">Sun at 40° · rise 6:16, set 19:24</div>
           <hr>
-          <div class="ds-item ds-hide">Hide Desktop Icons</div>
+          <div class="ds-item ds-hide on">Hide Desktop Icons</div>
           <hr>
           <div class="ds-item ds-sub">Colour Scheme</div>
           <div class="ds-item">Pause Animation</div>
@@ -114,45 +146,8 @@
           <div class="ds-item">Settings…</div>
           <div class="ds-item">Quit Dayshade</div>
         </div>
-        <!-- A simplified Settings window on the Colours pane; the swatches are painted with the same mesh. -->
-        <div class="ds-settings" aria-hidden="true">
-          <div class="ds-side">
-            <div class="ds-lights"><i></i><i></i><i></i></div>
-            <div class="ds-nav on">Colours</div><div class="ds-nav">Logos</div><div class="ds-nav">Bars</div><div class="ds-nav">General</div><div class="ds-nav">About</div>
-          </div>
-          <div class="ds-pane">
-            <div class="ds-title">Colours</div>
-            <div class="ds-card">
-              <b>Appearance</b><small>Auto follows macOS light and dark mode.</small>
-              <div class="ds-seg"><span class="on">Auto</span><span>Light</span><span>Dark</span></div>
-            </div>
-            <div class="ds-card">
-              <b>Colour schemes</b><small>Day cycle blends the schemes with the sun.</small>
-              <div class="ds-swatches">
-                <div class="ds-swatch on"><canvas width="24" height="12" data-scheme="cycle"></canvas>Day cycle</div>
-                <div class="ds-swatch"><canvas width="12" height="8" data-scheme="dawn"></canvas>Dawn</div>
-                <div class="ds-swatch"><canvas width="12" height="8" data-scheme="morning"></canvas>Morning</div>
-                <div class="ds-swatch"><canvas width="12" height="8" data-scheme="midday"></canvas>Midday</div>
-                <div class="ds-swatch"><canvas width="12" height="8" data-scheme="afternoon"></canvas>Afternoon</div>
-                <div class="ds-swatch"><canvas width="12" height="8" data-scheme="golden"></canvas>Golden hour</div>
-                <div class="ds-swatch"><canvas width="12" height="8" data-scheme="dusk"></canvas>Dusk</div>
-                <div class="ds-swatch"><canvas width="12" height="8" data-scheme="night"></canvas>Night</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button class="screen-pause" type="button" aria-pressed="false" aria-label="Pause the animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.8 8z"/></svg></button>
+        <button class="screen-pause" type="button" aria-pressed="false" aria-label="Pause the Hide Desktop Icons demo" data-pause="Pause the Hide Desktop Icons demo" data-play="Play the Hide Desktop Icons demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.8 8z"/></svg></button>
       </figure>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <section class="wrap narrow" aria-labelledby="why-title">
-      <h2 id="why-title">The moment everyone knows</h2>
-      <p>You open your laptop in a meeting, plug into the projector or share your screen on a call. For a few seconds your audience sees everything: forty icons, last week's screenshots, a folder called <em>temp</em>. It is not the first impression you had in mind.</p>
-      <p>Dayshade turns the space behind your windows into a calm backdrop in your own brand. The colours are soft, the motion is slow, and nothing flashes or pulls attention away from what you came to show. Morning looks like morning and evening like evening, so even a quick glance at your desktop feels right for the moment.</p>
-      <p class="tip"><strong>One click before you share.</strong> Turn on <em>Hide Desktop Icons</em> in the menu bar, or press <kbd>⌃⌥⌘P</kbd> once you have switched on the shortcut in Settings, and the files on your desktop disappear behind the wallpaper on every display. Turn it off, or quit Dayshade, and they are back exactly where they were. It never touches Finder or your macOS settings.</p>
     </section>
 
     <section class="wrap" aria-labelledby="day-title">
@@ -306,7 +301,7 @@
     </a>
   </footer>
 
-  <!-- The hero simulation (hero.js) and, below, the Copy buttons next to the install commands. -->
+  <!-- The simulated desktops (hero.js) and, below, the Copy buttons next to the install commands. -->
   <script src="hero.js"></script>
   <script>
     function copyText(text) {

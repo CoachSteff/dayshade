@@ -1,16 +1,22 @@
-/* The hero: a small simulation of Dayshade, drawn live in the browser. No pictures, no video.
+/* Dayshade, simulated in the browser: no pictures, no video.
    The wallpaper is the app's own mesh gradient: the 3x3 scheme colours from Sources/Palette.swift,
    mixed in OKLab and picked by the sun's height like paletteForSun, deepened for dark mode like
-   Lab.deepened. One 22 second loop: the desktop fills up, the day goes by, the menu hides the
-   desktop icons, Settings opens and closes. Reduced motion gets one still frame. The loop pauses
-   when the hero is off screen or the tab is hidden. */
+   Lab.deepened, on drifting mesh points like WallpaperView.
+
+   - The hero (.hero-screen) is just Dayshade running: the wallpaper slowly shades through a whole
+     day in 90 seconds while the mesh drifts, without a loop or a cut.
+   - The demo (.demo-screen, in "The moment everyone knows") plays Hide Desktop Icons in a quiet
+     14 second loop, only while it is on screen.
+
+   Reduced motion gets one still frame of each. Both pause when off screen, when the tab is hidden,
+   or with their pause button. */
 (function () {
   'use strict';
 
-  var screen = document.querySelector('.screen');
-  var canvas = screen && screen.querySelector('.wall canvas');
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d');
+  var hero = document.querySelector('.hero-screen');
+  var demo = document.querySelector('.demo-screen');
+  var probe = document.createElement('canvas');
+  if (!probe.getContext || !probe.getContext('2d')) return;
 
   /* ---------- Colour: sRGB <-> OKLab, as in Palette.swift ---------- */
 
@@ -78,23 +84,23 @@
                           (Math.cos(LAT) * Math.cos(DEC))) * 180 / Math.PI / 15;
   function smooth(x) { var t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); }
 
-  // paletteForSun from Palette.swift: the palette and how "night" it is.
+  // paletteForSun from Palette.swift: the two palettes to blend, how far, and how "night" it is.
   function paletteAt(hour) {
     hour = ((hour % 24) + 24) % 24;
     var e = elevation(hour), rising = hour < NOON;
-    if (e <= -12) return [P.night, 1];
+    if (e <= -12) return [P.night, P.night, 0, 1];
     var night = smooth((-e - 2) / 10);
     if (rising) {
-      if (e < -4) return [mixPalette(P.night, P.dawn, smooth((e + 12) / 8)), night];
-      if (e < 6) return [mixPalette(P.dawn, P.morning, smooth((e + 4) / 10)), night];
+      if (e < -4) return [P.night, P.dawn, smooth((e + 12) / 8), night];
+      if (e < 6) return [P.dawn, P.morning, smooth((e + 4) / 10), night];
       var top = Math.max(MAXE * 0.85, 7);
-      return [mixPalette(P.morning, P.midday, smooth((e - 6) / (top - 6))), 0];
+      return [P.morning, P.midday, smooth((e - 6) / (top - 6)), 0];
     }
-    if (e < -2) return [mixPalette(P.night, P.dusk, smooth((e + 12) / 10)), night];
-    if (e < 8) return [mixPalette(P.dusk, P.golden, smooth((e + 2) / 10)), night];
+    if (e < -2) return [P.night, P.dusk, smooth((e + 12) / 10), night];
+    if (e < 8) return [P.dusk, P.golden, smooth((e + 2) / 10), night];
     var top2 = Math.max(MAXE * 0.85, 9), f = Math.max(0, Math.min(1, (e - 8) / (top2 - 8)));
-    if (f < 0.5) return [mixPalette(P.golden, P.afternoon, smooth(f * 2)), 0];
-    return [mixPalette(P.afternoon, P.midday, smooth((f - 0.5) * 2)), 0];
+    if (f < 0.5) return [P.golden, P.afternoon, smooth(f * 2), 0];
+    return [P.afternoon, P.midday, smooth((f - 0.5) * 2), 0];
   }
 
   // meshColors: dark mode mixes in the deepened colours (depth and vibrance at their defaults).
@@ -102,100 +108,82 @@
     return palette.map(function (c) { return dark ? mix(c, deepened(c, night), dark) : c; });
   }
 
-  /* ---------- The mesh: 3x3 points, smooth colours ---------- */
+  /* ---------- The mesh: 3x3 drifting points, smooth colours ---------- */
 
-  // The mesh points of WallpaperView.meshPoints at one moment; they hold still here.
-  var PTS = [[0, 0], [0.5, 0], [1, 0], [0, 0.668], [0.655, 0.65], [1, 0.7], [0, 1], [0.302, 1], [1, 1]];
-
-  // Catmull-Rom weights over three nodes for s in 0...2; the ghost nodes beyond each end are
-  // extended in a straight line (node -1 = 2*n0 - n1, node 3 = 2*n2 - n1) and folded back in.
-  function weights(s) {
+  // Catmull-Rom weights over three nodes for s in 0...2, written into out. The ghost nodes beyond
+  // each end are extended in a straight line (node -1 = 2*n0 - n1, node 3 = 2*n2 - n1) and folded back.
+  function weights(s, out) {
     var seg = s >= 1 ? 1 : 0, f = s - seg, f2 = f * f, f3 = f2 * f;
     var a = -0.5 * f3 + f2 - 0.5 * f, b = 1.5 * f3 - 2.5 * f2 + 1, c = -1.5 * f3 + 2 * f2 + 0.5 * f, d = 0.5 * f3 - 0.5 * f2;
-    var n = [0, 0, 0, 0, 0]; // node k at index k + 1, for nodes -1...3
-    n[seg] += a; n[seg + 1] += b; n[seg + 2] += c; n[seg + 3] += d;
-    return [n[1] + 2 * n[0], n[2] - n[0] - n[4], n[3] + 2 * n[4]];
+    if (seg === 0) { out[0] = b + 2 * a; out[1] = c - a; out[2] = d; }
+    else { out[0] = a; out[1] = b - d; out[2] = c + 2 * d; }
   }
 
-  var W = 0, H = 0, WEIGHTS = null, IMG = null;
-  function mapPoint(u, v) { // mesh parameters (0...2 each) to a position on the screen
-    var wu = weights(u), wv = weights(v), x = 0, y = 0;
-    for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) {
-      var w = wu[i] * wv[j], p = PTS[j * 3 + i]; x += w * p[0]; y += w * p[1];
-    }
-    return [x, y];
+  // WallpaperView.meshPoints: edge midpoints slide along their edge, the centre wanders.
+  function meshPoints(t) {
+    return [0, 0, 0.5 + 0.20 * Math.sin(t / 53), 0, 1, 0,
+            0, 0.5 + 0.20 * Math.sin(t / 67 + 1), 0.5 + 0.17 * Math.sin(t / 41 + 2), 0.5 + 0.15 * Math.cos(t / 59), 1, 0.5 + 0.20 * Math.cos(t / 71),
+            0, 1, 0.5 + 0.20 * Math.cos(t / 47 + 3), 1, 1, 1];
   }
-  function prepare(w, h) {
-    W = canvas.width = w; H = canvas.height = h;
-    WEIGHTS = new Float32Array(w * h * 9);
-    IMG = ctx.createImageData(w, h);
-    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
-      var px = (x + 0.5) / w, py = (y + 0.5) / h, u = px * 2, v = py * 2;
-      for (var it = 0; it < 12; it++) { // invert the mesh: which parameters land on this pixel
-        var q = mapPoint(u, v);
-        u = Math.max(0, Math.min(2, u + (px - q[0]) * 2));
-        v = Math.max(0, Math.min(2, v + (py - q[1]) * 2));
+  // WallpaperView.meshColors: the outer ring of colours sways back and forth around the edge.
+  var RING = [0, 1, 2, 5, 8, 7, 6, 3];
+  function swayed(cols, t) {
+    var shift = 1.4 * Math.sin(2 * Math.PI * t / 720), out = cols.slice();
+    for (var i = 0; i < 8; i++) {
+      var pos = i + shift + 8, a = Math.floor(pos), f = pos - a;
+      out[RING[i]] = mix(cols[RING[a % 8]], cols[RING[(a + 1) % 8]], f);
+    }
+    return out;
+  }
+
+  var WU = new Float64Array(3), WV = new Float64Array(3);
+  function Mesh(canvas) {
+    var w = canvas.width, h = canvas.height;
+    this.ctx = canvas.getContext('2d'); this.w = w; this.h = h;
+    this.img = this.ctx.createImageData(w, h);
+    for (var p = 0; p < w * h; p++) this.img.data[p * 4 + 3] = 255;
+  }
+  // The quadratic through (0, a), (m, b), (1, c): where the middle mesh line crosses, smoothly.
+  function through(t, a, m, b, c) {
+    var l0 = (t - m) * (t - 1) / m, l1 = t * (t - 1) / (m * (m - 1)), l2 = t * (t - m) / (1 - m);
+    return Math.max(0.12, Math.min(0.88, a * l0 + b * l1 + c * l2));
+  }
+  // Position (0...1) to mesh parameter (0...2), with the middle line at mid: a smooth power curve
+  // that is one-to-one, so the picture can never fold over or jump.
+  function toParam(x, mid) { return 2 * Math.pow(x, Math.log(0.5) / Math.log(mid)); }
+
+  // Paints one frame. The middle row and column of mesh points bend the colour grid: each pixel
+  // finds its place in the grid from where those curved middle lines run at its height and width.
+  Mesh.prototype.paint = function (pts, cols) {
+    var w = this.w, h = this.h, d = this.img.data, cx = pts[8], cy = pts[9], i, j;
+    for (var y = 0; y < h; y++) {
+      var py = (y + 0.5) / h, midX = through(py, pts[2], cy, cx, pts[14]);
+      for (var x = 0; x < w; x++) {
+        var px = (x + 0.5) / w, midY = through(px, pts[7], cx, cy, pts[11]);
+        weights(toParam(px, midX), WU); weights(toParam(py, midY), WV);
+        var L = 0, A = 0, B = 0;
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) {
+          var wt = WU[i] * WV[j], c = cols[j * 3 + i]; L += wt * c[0]; A += wt * c[1]; B += wt * c[2];
+        }
+        labRGB(L, A, B, d, (y * w + x) * 4);
       }
-      var wu = weights(u), wv = weights(v), o = (y * w + x) * 9;
-      for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) WEIGHTS[o + j * 3 + i] = wu[i] * wv[j];
-      IMG.data[(y * w + x) * 4 + 3] = 255;
     }
-  }
-  function paint(colors) {
-    var d = IMG.data, n = W * H;
-    for (var p = 0; p < n; p++) {
-      var o = p * 9, L = 0, A = 0, B = 0;
-      for (var k = 0; k < 9; k++) { var w = WEIGHTS[o + k], c = colors[k]; L += w * c[0]; A += w * c[1]; B += w * c[2]; }
-      labRGB(L, A, B, d, p * 4);
-    }
-    ctx.putImageData(IMG, 0, 0);
-  }
+    this.ctx.putImageData(this.img, 0, 0);
+  };
 
-  /* ---------- The scenes ---------- */
+  /* ---------- Time of day ---------- */
 
   var dark = window.matchMedia('(prefers-color-scheme: dark)');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function baseHour() { return dark.matches ? 21.5 : 12.5; } // the same hours as the menu bar mock-up
+  function baseHour() { return dark.matches ? 21.5 : 12.5; } // the hours the menu bar clock shows
 
-  var LOOP = 22;
-  // Seconds into the loop. Every scene is a pure function of this, so pausing anywhere is safe.
-  var T = {
-    iconsIn: [0.8, 1.8],      // the desktop fills up
-    day: [2.0, 13.0],         // the day goes by
-    menuOpen: 13.5, hover: 14.1, menuClose: 15.0,
-    iconsOut: [15.1, 16.1],   // Hide Desktop Icons
-    settingsIn: [16.6, 17.3], settingsOut: [20.4, 21.0]
-  };
-  function ramp(t, a, b) { return smooth((t - a) / (b - a)); }
-
-  var clockEl = screen.querySelector('.mb-clock');
-  var icons = screen.querySelector('.desk');
-  var menu = screen.querySelector('.ds-menu');
-  var hide = screen.querySelector('.ds-hide');
-  var sunLine = screen.querySelector('.ds-sun');
-  var settings = screen.querySelector('.ds-settings');
-  var sunIcon = screen.querySelector('.mb-dayshade');
-
-  function hhmm(h) {
-    h = ((h % 24) + 24) % 24;
-    var m = Math.round(h * 60) % 1440;
-    return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2);
-  }
-  // Progress through the day, easing in and out over the first and last 15 percent.
-  function dayProgress(t) {
-    var x = Math.max(0, Math.min(1, (t - T.day[0]) / (T.day[1] - T.day[0]))), r = 0.15, v = 1 / (1 - r);
-    if (x < r) return v * x * x / (2 * r);
-    if (x > 1 - r) return 1 - v * (1 - x) * (1 - x) / (2 * r);
-    return v * (x - r / 2);
-  }
-  // The clock does not run at an even pace: it slows down where the colours change most (dawn and
-  // dusk) and hurries through the steady hours, so the wallpaper shades at an even, calm rate.
+  // The simulated clock does not run at an even pace: it slows where the colours change most (dawn
+  // and dusk) and hurries through steady hours, so the wallpaper shades at one calm, even rate.
   var DAYMAP = null;
   function buildDayMap() {
-    var steps = 480, d = dark.matches ? 1 : 0, prev = null, len = [0], total = 0, h, k;
+    var steps = 960, prev = null, len = [0], k;
     for (k = 0; k <= steps; k++) {
-      h = baseHour() + 24 * k / steps;
-      var pal = paletteAt(h), cols = finish(pal[0], pal[1], d);
+      var cols = colorsAt(baseHour() + 24 * k / steps, 0);
       if (prev) {
         var step = 0;
         for (var n = 0; n < 9; n++) step += Math.hypot(cols[n][0] - prev[n][0], cols[n][1] - prev[n][1], cols[n][2] - prev[n][2]);
@@ -203,137 +191,123 @@
       }
       prev = cols;
     }
-    var mean = len.reduce(function (a, b) { return a + b; }, 0) / steps;
-    var acc = [0];
+    var mean = len.reduce(function (a, b) { return a + b; }, 0) / steps, acc = [0], total = 0;
     for (k = 1; k <= steps; k++) { total += len[k] + mean * 0.35; acc.push(total); }
     DAYMAP = acc.map(function (a) { return a / total; });
   }
-  function hourAt(t) {
-    var p = dayProgress(t), lo = 0, hi = DAYMAP.length - 1;
-    if (p <= 0) return baseHour();
+  function hourAt(p) { // p: 0...1 through the day, starting at the base hour
+    var lo = 0, hi = DAYMAP.length - 1;
+    p -= Math.floor(p);
     while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (DAYMAP[mid] < p) lo = mid; else hi = mid; }
     var f = (p - DAYMAP[lo]) / Math.max(1e-9, DAYMAP[hi] - DAYMAP[lo]);
     return baseHour() + 24 * (lo + f) / (DAYMAP.length - 1);
   }
+  // Each scheme is deepened for dark mode before the blend (the app deepens the blend): deepening
+  // moves hues in steps, and a blend crossing a step would jump; blending afterwards stays smooth.
+  function colorsAt(hour, t) {
+    var pal = paletteAt(hour), d = dark.matches ? 1 : 0;
+    return swayed(mixPalette(finish(pal[0], pal[3], d), finish(pal[1], pal[3], d), pal[2]), t);
+  }
+  function smooth01(t, a, b) { return smooth((t - a) / (b - a)); }
 
-  var lastHour = null, lastClock = 0, lastClockText = '';
-  function render(t, force) {
-    var hour = hourAt(t);
-    if (force || hour !== lastHour) {
-      var pal = paletteAt(hour);
-      paint(finish(pal[0], pal[1], dark.matches ? 1 : 0));
-      lastHour = hour;
+  /* ---------- Playing and pausing ---------- */
+
+  // Runs render(seconds) on animation frames (at most 30 a second) while the figure is on screen,
+  // the tab is visible, motion is allowed and the pause button is not pressed. Time stands still
+  // in between, so it carries on where it left off.
+  function Player(fig, render, threshold) {
+    var elapsed = 0, startedAt = 0, raf = 0, last = 0, onScreen = false, userPaused = false;
+    var button = fig.querySelector('.screen-pause');
+    function now() { return elapsed + (raf ? (performance.now() - startedAt) / 1000 : 0); }
+    function frame(ts) {
+      raf = requestAnimationFrame(frame);
+      if (ts - last < 32) return;
+      last = ts;
+      render(now());
     }
-    // The clock: at most three changes a second, and whole quarter hours while the day runs.
-    var now = performance.now();
-    var shown = (t > T.day[0] && t < T.day[1]) ? Math.round(hour * 4) / 4 : hour;
-    var text = 'Mon ' + hhmm(shown);
-    if (text !== lastClockText && (force || now - lastClock > 330 || t >= T.day[1])) {
-      clockEl.textContent = text; lastClockText = text; lastClock = now;
+    function play() { return onScreen && !document.hidden && !still.matches && !userPaused; }
+    function update() {
+      if (play() && !raf) { startedAt = performance.now(); last = 0; raf = requestAnimationFrame(frame); }
+      else if (!play() && raf) { elapsed += (performance.now() - startedAt) / 1000; cancelAnimationFrame(raf); raf = 0; }
+      fig.classList.toggle('is-playing', !!raf);
     }
-    icons.style.opacity = (ramp(t, T.iconsIn[0], T.iconsIn[1]) * (1 - ramp(t, T.iconsOut[0], T.iconsOut[1]))).toFixed(3);
-    var open = t >= T.menuOpen && t < T.menuClose + 0.2;
-    if (open && !screen.classList.contains('menu-open')) placeMenu();
-    menu.style.opacity = open ? (t < T.menuOpen + 0.15 ? (t - T.menuOpen) / 0.15 : t > T.menuClose ? 1 - (t - T.menuClose) / 0.2 : 1).toFixed(3) : '0';
-    menu.style.visibility = open ? 'visible' : 'hidden';
-    screen.classList.toggle('menu-open', open);
-    hide.classList.toggle('on', t >= T.hover && t < T.menuClose);
-    var s = ramp(t, T.settingsIn[0], T.settingsIn[1]) * (1 - ramp(t, T.settingsOut[0], T.settingsOut[1]));
-    settings.style.opacity = s.toFixed(3);
-    settings.style.visibility = s > 0 ? 'visible' : 'hidden';
-    settings.style.transform = 'translate(-50%, -50%) scale(' + (0.97 + 0.03 * s).toFixed(4) + ')';
-  }
-
-  function updateSunLine(hour) {
-    var e = Math.round(elevation(hour));
-    sunLine.textContent = 'Sun at ' + e + '° · rise ' + hhmm(NOON - HALFDAY) + ', set ' + hhmm(NOON + HALFDAY);
-  }
-
-  // The status menu hangs from the Dayshade icon, kept inside the screen like a real menu.
-  function placeMenu() {
-    var box = screen.getBoundingClientRect(), icon = sunIcon.getBoundingClientRect();
-    var left = icon.left - box.left - 8;
-    left = Math.max(6, Math.min(left, box.width - menu.offsetWidth - 6));
-    menu.style.left = left + 'px';
-  }
-
-  /* ---------- Scheme swatches in Settings, painted with the same mesh ---------- */
-
-  function paintSwatches() {
-    screen.querySelectorAll('.ds-swatch canvas').forEach(function (c) {
-      var name = c.getAttribute('data-scheme'), g = c.getContext('2d');
-      var w = c.width, h = c.height, img = g.createImageData(w, h);
-      var cols = name === 'cycle'
-        ? null
-        : finish(P[name], name === 'night' ? 1 : 0, dark.matches ? 1 : 0);
-      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
-        var o = (y * w + x) * 4, L = 0, A = 0, B = 0;
-        if (cols) {
-          var wu = weights(x / (w - 1) * 2), wv = weights(y / (h - 1) * 2);
-          for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) {
-            var wt = wu[i] * wv[j], cc = cols[j * 3 + i]; L += wt * cc[0]; A += wt * cc[1]; B += wt * cc[2];
-          }
-        } else { // Day cycle: the day from left to right
-          var pal = paletteAt(5 + 18 * x / (w - 1)), cc2 = finish(pal[0], pal[1], dark.matches ? 1 : 0)[4];
-          L = cc2[0]; A = cc2[1]; B = cc2[2];
-        }
-        labRGB(L, A, B, img.data, o); img.data[o + 3] = 255;
-      }
-      g.putImageData(img, 0, 0);
+    this.update = update;
+    this.reset = function () {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      elapsed = 0;
+      fig.classList.toggle('is-animated', !still.matches);
+      update();
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting; update();
+      }, { threshold: threshold }).observe(fig);
+    } else onScreen = true;
+    document.addEventListener('visibilitychange', update);
+    if (button) button.addEventListener('click', function () {
+      userPaused = !userPaused;
+      button.setAttribute('aria-pressed', String(userPaused));
+      button.setAttribute('aria-label', button.getAttribute(userPaused ? 'data-play' : 'data-pause'));
+      update();
     });
   }
 
-  /* ---------- Playing, pausing, still ---------- */
+  var players = [];
 
-  var elapsed = 0, startedAt = 0, raf = 0, onScreen = false, ready = false;
-  var pauseButton = screen.querySelector('.screen-pause'), userPaused = false;
+  /* ---------- The hero: Dayshade running ---------- */
 
-  function loopTime() { return ((elapsed + (raf ? (performance.now() - startedAt) / 1000 : 0)) % LOOP); }
-  function frame() {
-    raf = requestAnimationFrame(frame);
-    render(loopTime());
-  }
-  function shouldPlay() { return ready && onScreen && !document.hidden && !still.matches && !userPaused; }
-  function update() {
-    if (shouldPlay() && !raf) { startedAt = performance.now(); raf = requestAnimationFrame(frame); }
-    else if (!shouldPlay() && raf) {
-      elapsed += (performance.now() - startedAt) / 1000;
-      cancelAnimationFrame(raf); raf = 0;
+  if (hero) (function () {
+    var mesh = new Mesh(hero.querySelector('.wall canvas'));
+    var DAY = 90, MOTION = 3; // a whole day in 90 s; the mesh drifts three times as fast as the app's default
+    function render(s) { mesh.paint(meshPoints(s * MOTION), colorsAt(hourAt(s / DAY), s * MOTION)); }
+    var player = new Player(hero, render, 0);
+    players.push(function () { render(0); player.reset(); });
+  })();
+
+  /* ---------- The demo: Hide Desktop Icons ---------- */
+
+  if (demo) (function () {
+    var mesh = new Mesh(demo.querySelector('.wall canvas'));
+    var icons = demo.querySelector('.desk'), menu = demo.querySelector('.ds-menu');
+    var hide = demo.querySelector('.ds-hide'), sunIcon = demo.querySelector('.mb-dayshade');
+    var LOOP = 14;
+    var T = { menuOpen: 2.5, hover: 3.2, menuClose: 4.2, iconsOut: [4.3, 5.3], iconsIn: [11, 12] };
+
+    function placeMenu() {
+      var box = demo.getBoundingClientRect(), icon = sunIcon.getBoundingClientRect();
+      var left = Math.max(6, Math.min(icon.left - box.left - 8, box.width - menu.offsetWidth - 6));
+      menu.style.left = left + 'px'; menu.style.right = 'auto';
     }
-    screen.classList.toggle('is-playing', !!raf);
-  }
-  function reset() {
-    // A fresh start: the still frame, the same moment the loop begins and ends with.
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    elapsed = 0;
-    buildDayMap();
-    updateSunLine(baseHour() + 0.1);
-    paintSwatches();
-    render(0, true);
-    screen.classList.toggle('is-animated', !still.matches);
-    update();
-  }
+    function render(s) {
+      var t = s % LOOP;
+      var open = t >= T.menuOpen && t < T.menuClose + 0.2;
+      if (open && !demo.classList.contains('menu-open')) placeMenu();
+      demo.classList.toggle('menu-open', open);
+      menu.style.visibility = open ? 'visible' : 'hidden';
+      menu.style.opacity = open ? Math.min(1, (t - T.menuOpen) / 0.15, 1 - (t - T.menuClose) / 0.2).toFixed(3) : '0';
+      hide.classList.toggle('on', t >= T.hover && t < T.menuClose);
+      icons.style.opacity = (1 - smooth01(t, T.iconsOut[0], T.iconsOut[1]) + smooth01(t, T.iconsIn[0], T.iconsIn[1])).toFixed(3);
+    }
+    function stillFrame() { // the moment the menu is open, as the CSS has it without JavaScript
+      ['visibility', 'opacity'].forEach(function (k) { menu.style[k] = ''; icons.style[k] = ''; });
+      hide.classList.add('on'); demo.classList.add('menu-open'); placeMenu();
+    }
+    demo.querySelector('.ds-sun').textContent = (function (h) {
+      function hhmm(x) { var m = Math.round(x * 60); return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+      return 'Sun at ' + Math.round(elevation(h)) + '° · rise ' + hhmm(NOON - HALFDAY) + ', set ' + hhmm(NOON + HALFDAY);
+    })(baseHour());
+    var player = new Player(demo, render, 0.4);
+    window.addEventListener('resize', function () { if (demo.classList.contains('menu-open')) placeMenu(); });
+    players.push(function () {
+      mesh.paint(meshPoints(0), colorsAt(baseHour(), 0));
+      if (still.matches) stillFrame(); else render(0);
+      player.reset();
+    });
+  })();
 
-  // About 120 pixels wide is plenty for colours this soft; the browser smooths the scale-up.
-  prepare(120, 78);
-  placeMenu();
-  ready = true;
-  reset();
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      onScreen = entries[entries.length - 1].isIntersecting; update();
-    }).observe(screen);
-  } else { onScreen = true; update(); }
-  document.addEventListener('visibilitychange', update);
-  window.addEventListener('resize', placeMenu);
+  function resetAll() { buildDayMap(); players.forEach(function (f) { f(); }); }
+  resetAll();
   [dark, still].forEach(function (q) {
-    if (q.addEventListener) q.addEventListener('change', reset); else q.addListener(reset);
-  });
-  if (pauseButton) pauseButton.addEventListener('click', function () {
-    userPaused = !userPaused;
-    pauseButton.setAttribute('aria-pressed', String(userPaused));
-    pauseButton.setAttribute('aria-label', userPaused ? 'Play the animation' : 'Pause the animation');
-    update();
+    if (q.addEventListener) q.addEventListener('change', resetAll); else q.addListener(resetAll);
   });
 })();
