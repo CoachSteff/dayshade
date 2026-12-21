@@ -9,7 +9,7 @@ last_groomed: 2026-12-15
 ### B-036 Let the user choose their own keyboard shortcuts  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) Settings › General has a shortcut recorder for *Hide desktop icons* (today fixed at ⌃⌥⌘P), default ⌃⌥⌘P, with a clear button that leaves it unset; Esc while recording cancels and keeps the old value; (2) a recorded combination works system-wide through the existing Carbon `HotKey` (re-registered on change, no Accessibility permission) and the menu item shows it as its key equivalent; (3) a combination without ⌘, ⌃ or ⌥, or one `RegisterEventHotKey` refuses (e.g. held by another app), is rejected with a visible message and the old value stays registered; (4) the choice survives a restart, settings saved before this version load as ⌃⌥⌘P, a cleared shortcut stays cleared; tests cover encoding, display string and the load; (5) README updated; `./test.sh` passes; `-snapshotSettings -settingsPane general` in light and dark reviewed, plus a live check under the desktop lock that the recorded combination toggles the desktop icons.
-- Notes: scope is the one shortcut that exists. More actions follow in B-037.
+- Notes: scope is the one shortcut that exists. More actions follow in B-037. Lead decision 2026-12-21 (sprint 261221-strong-cherry): the old ⌃⌥⌘P switch was opt-in and off by default, not fixed, so criteria (1) and (4) read: fresh installs unset (opt-in, as before); old settings with the switch on load as ⌃⌥⌘P, with it off or missing load unset. Nobody gets a global hot key they did not choose.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 - Sprint: 261221-strong-cherry · worker: 261221-silver-wren · attempt: 1 · model: claude-opus-5-5 · branch b-036
 
