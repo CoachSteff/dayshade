@@ -6,41 +6,46 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-## Ready
 ### B-033 Make the automatic update check opt-in, off by default  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) `WallSettings.checkForUpdates` defaults to false for fresh installs and for every settings blob saved before this version, including ones holding `true`; the switch-off runs once (a stored marker, e.g. a settings version field), so a user who turns it on afterwards keeps it on across restarts; tests cover all three cases; (2) with it off, `checkIfDue(automatic: false)` sends no request (a test through UpdateCheck's network seam counts zero requests) and a normal launch without `-simulatedLatestVersion` opens no connection to api.github.com (checked with `nettop -p <pid>` or `lsof -i -p <pid>` for 30 s after launch); "Check for Updates…" still sends exactly one request and shows its answer; (3) the Settings toggle text says it is off until turned on; README's Settings and "Update check" sections say off by default; CHANGELOG Unreleased notes the change and that existing users are switched off once; (4) `./test.sh` passes.
 - Notes: Dayshade never installs anything; "automatic updates" here is the daily check from B-020. Existing users are switched off too (Steff, 2026-12-21): saved settings from before this change load with the check off, once; a test covers it.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-windy-willow · attempt: 1 · model: claude-sonnet-5-5 · branch b-033
 
 ### B-034 Offer Dayshade through Homebrew  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) a tap repository `homebrew-tap` holds `Casks/dayshade.rb` pointing at `https://github.com/CoachSteff/dayshade/releases/download/v<v>/Dayshade-<v>.dmg` with its sha256, plus `depends_on macos:` matching the README's minimum, a `livecheck` on GitHub releases and a `zap` for the defaults domain; in this run it is prepared locally at /Users/steffvanhaverbeke/Developer/homebrew-tap as a git repo with no remote push; (2) on a Mac without Dayshade (a Tart macOS 15 clone, Gatekeeper on), `brew tap coachsteff/tap <tap repo>` then `brew install --cask coachsteff/tap/dayshade` installs a notarized app (`spctl -a -vv` accepted, Notarized Developer ID) that launches, and `brew upgrade --cask dayshade` moves it from v1.7.0 (published DMG) to the v1.9.0 build (a local file:// cask variant for the test only); (3) `brew audit --cask --strict` on the cask passes, except checks that need the v1.9.0 URL to be live, listed by name; (4) `./build.sh release` writes the new version and sha256 into the tap's cask and commits it in the tap repo, and fails the release when the tap is missing or the update fails; it never pushes; (5) README has an Install with Homebrew section; `./test.sh` passes. Publishing the tap (create the public GitHub repo, push) waits on Steff.
 - Notes: own tap first; the official homebrew/cask has notability rules (stars, forks) a young self-submitted app may not meet. Own tap `CoachSteff/homebrew-tap` approved by Steff (2026-12-21); creating the public repo is covered by that. Consider whether the in-app update notice should say `brew upgrade --cask dayshade` for brew installs.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-copper-ocean · attempt: 1 · model: claude-sonnet-5-5 · branch b-034
 
 ### B-035 Update the website for opt-in update checks and Homebrew  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) the download section shows `brew install --cask coachsteff/tap/dayshade` beside the DMG download, with a copy button that copies exactly that line (checked by a click in a local preview); (2) any website text about update checks says they are off by default and opt-in (`grep -ri update website/` reviewed); (3) local preview of `website/` checked in light and dark at desktop and phone width, screenshots reviewed; (4) after the tap is public: `tools/deploy-website.sh` succeeds and `--check` confirms live equals `website/`. In this run (1) to (3) only; (4) waits on Steff publishing the tap and the release.
 - Notes: after B-033 and B-034; the brew line must not go live before the tap works.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-plain-pond · attempt: 1 · model: claude-sonnet-5-5 · branch b-035
 
 ### B-036 Let the user choose their own keyboard shortcuts  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) Settings › General has a shortcut recorder for *Hide desktop icons* (today fixed at ⌃⌥⌘P), default ⌃⌥⌘P, with a clear button that leaves it unset; Esc while recording cancels and keeps the old value; (2) a recorded combination works system-wide through the existing Carbon `HotKey` (re-registered on change, no Accessibility permission) and the menu item shows it as its key equivalent; (3) a combination without ⌘, ⌃ or ⌥, or one `RegisterEventHotKey` refuses (e.g. held by another app), is rejected with a visible message and the old value stays registered; (4) the choice survives a restart, settings saved before this version load as ⌃⌥⌘P, a cleared shortcut stays cleared; tests cover encoding, display string and the load; (5) README updated; `./test.sh` passes; `-snapshotSettings -settingsPane general` in light and dark reviewed, plus a live check under the desktop lock that the recorded combination toggles the desktop icons.
 - Notes: scope is the one shortcut that exists. More actions follow in B-037.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
-
-### B-037 Add recordable shortcuts for more actions  `P3`
-- Added: 2026-12-21 · source: Steff
-- Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
-- Notes: builds on B-036's recorder and `HotKey`; one Carbon hot key id per action.
-- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-silver-wren · attempt: 1 · model: claude-opus-5-5 · branch b-036
 
 ### B-038 Open Settings › About from "About Dayshade" instead of the standard About panel  `P3`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) the menu's "About Dayshade" opens the Settings window on the About pane and brings it to front, also when Settings was already open on another pane, and selects About in the sidebar; (2) `NSApp.orderFrontStandardAboutPanel` is no longer called (`grep -r orderFrontStandardAboutPanel Sources` empty); version, credits and copyright the standard panel showed are in the About pane; (3) a `screencapture -l` under the desktop lock shows the About pane after clicking the menu item, once from closed and once from Settings open on Colours; README menu list updated; `./test.sh` passes.
 - Notes: allowed by Apple's guidelines: the HIG's About-window advice is for the app menu, which a menu bar (accessory) app does not have, and Dayshade is not in the App Store. Today `showAbout()` in `Sources/App.swift` opens the standard panel.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-proud-thistle · attempt: 1 · model: claude-opus-5-5 · branch b-038
+
+## Ready
+### B-037 Add recordable shortcuts for more actions  `P3`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) after B-036, Settings › General lists recorders for Pause, Next colour scheme and Open Settings next to Hide desktop icons, each off (empty) by default; (2) each recorded combination works system-wide and shows in its menu item; (3) the same combination cannot be given to two actions (visible message); (4) tests cover storage and the duplicate check; README updated; `./test.sh` passes; General snapshots in light and dark reviewed.
+- Notes: builds on B-036's recorder and `HotKey`; one Carbon hot key id per action.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 
 ## Open
