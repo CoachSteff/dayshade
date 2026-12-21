@@ -1,13 +1,55 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 18
+next_id: 24
 last_groomed: 2026-12-15
 ---
 
 ## Doing
 
 ## Ready
+### B-018 Release 1.6.0 with the notarized app as a download  `P1`
+- Added: 2026-12-21 · source: Steff (readiness review, session 261221-lean-bamboo)
+- Done when:
+  1. `build.sh` says 1.6.0, `swift tools/badges.swift` run, `./test.sh` passes; CHANGELOG has a 1.6.0 section from Unreleased.
+  2. Tag v1.6.0 and a GitHub release whose assets include the zip from `./build.sh release` under a versioned name and a stable `Dayshade.zip`, so `https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.zip` always gets the newest.
+  3. That URL, downloaded with curl and quarantined, unzips to an app where `spctl` says "Notarized Developer ID" and `stapler validate` passes.
+- Notes: release skill; pushing the tag and publishing the release need Steff's go.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
+### B-019 Offer the download on the website, with build from source for developers  `P1`
+- Added: 2026-12-21 · source: Steff (decision: both)
+- Done when:
+  1. The hero's main action and the Install section offer "Download for Mac" pointing at the stable latest-release URL of B-018, with the version, "Apple silicon, macOS 15 or later" and a one-line note on the first-open dialog.
+  2. Build from source stays, below it, labelled for developers; the "There is no download yet" sentence is gone.
+  3. README Install leads with the download too; light, dark and phone renders reviewed; deployed, live equals `website/`.
+- Notes: after B-018.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
+### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when:
+  1. The footer's last item is the signature copied from designed-by-coachsteff `components/html/designed-by.html` (mark, words and link to https://coachsteff.live together, ink not accent, "Designed by CoachSteff" in English), replacing today's words-only line.
+  2. Above the footer a signature block in the style of the design system's About card: the CoachSteff wordmark, "Designed by CoachSteff" as heading, the sentence "Dayshade is designed and built by Steff Vanhaverbeke, aka CoachSteff, who builds tools with AI and teaches others to do the same.", and a pill link "Visit coachsteff.live".
+  3. Both follow light and dark (mark in ink, wordmark masked to text colour); Dayshade's own colours stay (DESIGN_RULES rule 12); no third-party requests; renders reviewed in light, dark and at 390 px; deployed, live equals `website/`.
+- Notes: rules in designed-by-coachsteff `ai-context/DESIGN_RULES.md` section 7; wordmark is `assets/brand/coachsteff-mark.svg` there. Copy the mark, never retype it.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
+### B-020 Tell the user in the app when a newer version is out  `P2`
+- Added: 2026-12-21 · source: Steff (decision: update notice in the app)
+- Done when:
+  1. At most once a day, and on "Check for Updates…" in the menu, the app asks the GitHub API for the latest release; nothing else is sent, and failures stay silent.
+  2. When the latest version is newer (semantic comparison, tested in `Tests/`), the menu shows "Update to x.y.z available…" and Settings › About shows the same with a button that opens the release page; no automatic install.
+  3. Settings › General has "Check for updates automatically", on by default; README says what is requested and why.
+  4. `./test.sh` passes; checked by running a build whose version is lower than the latest release.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
+### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
+- Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
+- Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
+- Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
 - Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
@@ -16,6 +58,12 @@ last_groomed: 2026-12-15
 
 ## Open
 ## Blocked
+### B-021 Replace the website's hero render with a real desktop screenshot  `P2`
+- Added: 2026-12-21 · source: readiness review; placeholder comment in `website/index.html`
+- Done when: `website/img/hero-desktop.jpg`, 2400 px wide, shows Dayshade behind a few windows with the sun icon in the menu bar, replaces the `<picture>` in the hero, and is deployed.
+- Waiting on: Steff, a screenshot of your desktop with Dayshade running and a few windows you are happy to show.
+- Checked: 2026-12-21
+
 ## Done
 ### B-017 Show the README's badges as pills on the website, kept in step  `P2`
 - Added: 2026-12-21 · source: Steff
