@@ -93,6 +93,7 @@ enum FrameRate: String, Codable, CaseIterable, Identifiable {
 
 struct WallSettings: Codable, Equatable {
     var appearance = AppearanceMode.auto
+    var theme = "classic"            // the theme whose seven schemes the day cycle blends (B-043)
     var scheme = "cycle"             // "cycle" or the id of one of `schemes`
     var schemes = ColorSchemeItem.builtins
     var motion = 1.0                 // drift speed multiplier, 0...maxMotion (5 = 500%)
@@ -151,8 +152,38 @@ struct WallSettings: Codable, Equatable {
         return ShortcutAction.allCases.first { $0 != except && self[shortcut: $0] == shortcut }
     }
 
-    /// The colour schemes in menu order: Day Cycle, then each scheme.
-    var schemeOrder: [String] { ["cycle"] + schemes.map(\.id) }
+    var currentTheme: Theme { Theme.named(theme) }
+
+    /// The user's own schemes (made, duplicated or imported), in the order they were added.
+    var ownSchemes: [ColorSchemeItem] { schemes.filter { !$0.builtin } }
+
+    /// The palette of scheme `id` as the user has it (edited or not), falling back to the built-in one.
+    func palette(for id: String) -> Palette? {
+        (schemes.first { $0.id == id } ?? ColorSchemeItem.builtins.first { $0.id == id })?.palette
+    }
+
+    /// The current theme's palette for a day-cycle slot ("night"), edits included.
+    func cyclePalette(_ slot: String) -> Palette {
+        palette(for: currentTheme.schemeID(slot)) ?? palette(for: slot)!
+    }
+
+    /// The colour schemes in menu order: Day Cycle, the current theme's seven, then the user's own.
+    var schemeOrder: [String] { ["cycle"] + currentTheme.schemeIDs + ownSchemes.map(\.id) }
+
+    /// Picks a scheme to keep all day (or "cycle"). A built-in one also selects its theme, so Day Cycle
+    /// afterwards blends the theme the user was looking at.
+    mutating func pickScheme(_ id: String) {
+        if let owner = Theme.owner(of: id) { theme = owner.id }
+        scheme = id
+    }
+
+    /// Switches the day cycle's theme. A built-in scheme kept all day moves to the same time of day in the new
+    /// theme (Dune's Golden hour becomes Ocean's); Day Cycle and the user's own schemes stay as they are.
+    mutating func selectTheme(_ id: String) {
+        let new = Theme.named(id)
+        if let slot = Theme.slot(of: scheme) { scheme = new.schemeID(slot) }
+        theme = new.id
+    }
 
     /// The scheme after the current one in menu order, wrapping from the last back to Day Cycle.
     /// An id that is no longer in the list counts as Day Cycle, which it falls back to.
@@ -207,12 +238,16 @@ struct WallSettings: Codable, Equatable {
             merged["presentingKey"] = ["keyCode": key.keyCode, "modifiers": key.modifiers]
         }
         guard let mergedData = try? JSONSerialization.data(withJSONObject: merged),
-              let settings = try? JSONDecoder().decode(WallSettings.self, from: mergedData)
+              var settings = try? JSONDecoder().decode(WallSettings.self, from: mergedData)
         else { return fallback }
-        var clamped = settings
+        // A stored list predates the themes (or a newer theme): add the built-ins it lacks, keeping the user's
+        // edits and own schemes. Built-ins come first in theme order, then the user's own in their order.
+        settings.schemes = ColorSchemeItem.builtins.map { b in settings.schemes.first { $0.id == b.id } ?? b }
+            + settings.schemes.filter { s in !ColorSchemeItem.builtins.contains { $0.id == s.id } }
+        settings.theme = Theme.named(settings.theme).id
         // Motion runs from Still (0) to 500%; a hand-edited or newer value outside that is pulled in.
-        clamped.motion = min(max(clamped.motion, 0), maxMotion)
-        return clamped
+        settings.motion = min(max(settings.motion, 0), maxMotion)
+        return settings
     }
 
     /// Dayshade was called THOC Wall, with its own settings and logo folder. Bring both across once.
@@ -246,7 +281,7 @@ enum LocationMode: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
-/// A 3 x 3 palette. The seven built-ins drive the day cycle and can be edited or reset, but not deleted.
+/// A 3 x 3 palette. The built-ins (seven per theme) drive the day cycle and can be edited or reset, but not deleted.
 struct ColorSchemeItem: Codable, Identifiable, Equatable {
     var id: String
     var name: String
@@ -255,7 +290,7 @@ struct ColorSchemeItem: Codable, Identifiable, Equatable {
 
     var palette: Palette { Palette(hexStrings: colors) }
 
-    static let builtins = Palette.presets.map {
+    static let builtins = Theme.all.flatMap(\.presets).map {
         ColorSchemeItem(id: $0.id, name: $0.name, colors: $0.palette.hexStrings, builtin: true)
     }
 

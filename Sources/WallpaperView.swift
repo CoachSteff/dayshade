@@ -84,6 +84,7 @@ struct WallpaperView: View {
         let ring = [0, 1, 2, 5, 8, 7, 6, 3]
         let shift = 1.4 * sin(2 * .pi * t / 720)
         var labs = palette.colors
+        let natural = Theme.named(s.theme).naturalNight
         for (i, slot) in ring.enumerated() {
             let pos = Double(i) + shift + 8
             let a = Int(pos.rounded(.down))
@@ -92,7 +93,7 @@ struct WallpaperView: View {
         }
         return labs.map { lab in
             let v = Lab(L: lab.L, a: lab.a * s.vibrance, b: lab.b * s.vibrance)
-            let deep = Lab.mix(v, v.deepened(night: night), s.depth)
+            let deep = Lab.mix(v, v.deepened(night: night, natural: natural), s.depth)
             return Lab.mix(v, deep, dark).rgb.color
         }
     }

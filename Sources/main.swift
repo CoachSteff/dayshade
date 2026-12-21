@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-// `Dayshade --render out.png [--hour 7.5] [--dark] [--size 2560x1600]` writes a single frame and exits.
+// `Dayshade --render out.png [--hour 7.5] [--dark] [--size 2560x1600] [--theme dune]` writes a single frame and exits.
 // Handy for previews, and for setting a matching still as the lock-screen wallpaper.
 // The options are parsed in RenderArguments.swift; bad input exits 2, an unwritable path exits 1.
 func complain(_ text: String) {
@@ -12,6 +12,7 @@ func complain(_ text: String) {
     let state = WallState()
     state.persist = false
     state.settings.appearance = request.dark ? .dark : .light
+    if let theme = request.theme { state.settings.selectTheme(theme); state.settings.scheme = "cycle" }
     state.setSystemDark(false, animated: false)
     var date = Date()
     if let h = request.hour {

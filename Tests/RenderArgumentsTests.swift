@@ -28,6 +28,10 @@ import Foundation
           == RenderRequest(path: "a/b.png", hour: nil, dark: false, width: 640, height: 400),
           "options may come before --render")
     check(request(["--render", "out.png", "--hour", "0"])?.hour == 0, "hour 0 is a valid hour")
+    check(request(["--render", "out.png", "--theme", "dune"])?.theme == "dune", "--theme picks a theme")
+    check(request(["--render", "out.png"])?.theme == nil, "no --theme keeps the saved scheme")
+    check(failure(["--render", "out.png", "--theme", "lava"]) == .invalidTheme("lava"), "an unknown theme is refused")
+    check(failure(["--render", "out.png", "--theme"]) == .missingValue("--theme"), "--theme with no value")
 
     // Missing path.
     check(failure(["--render"]) == .missingPath, "--render with no path is a missing path")

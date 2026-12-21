@@ -8,6 +8,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Added
 
+- Themes for the day cycle in Settings › Colours: Classic (today's colours) plus Dune, Monochrome, Ocean, Forest, Mountain, Sunflower and Greenfield, each with its own seven time-of-day schemes that shade with the sun; each scheme can also be kept all day from the *Colour Scheme* menu (*Theme* submenu); saved settings load as Classic and keep edited and own schemes; `--render --theme` (B-043)
 - Settings › Feel can *Cycle through the day*: the wallpaper's colours loop through a whole day in 90 s, 10 min or 1 hour, slowing at dawn and dusk like the website; off by default, off fades back to the real time, and the system wallpaper still keeps the real time of day (B-041)
 
 ### Changed

@@ -69,7 +69,7 @@ final class WallState {
         if old.dayCycle != settings.dayCycle || old.dayCycleSpeed != settings.dayCycleSpeed {
             cycleSettingsChanged(from: old, at: now)
         }
-        if old.scheme != settings.scheme || old.latitude != settings.latitude || old.longitude != settings.longitude
+        if old.scheme != settings.scheme || old.theme != settings.theme || old.latitude != settings.latitude || old.longitude != settings.longitude
             || (old.dayCycle && !settings.dayCycle) {
             fromPalette = basePalette(old, at: now)
             paletteChanged = now
@@ -237,20 +237,17 @@ final class WallState {
     }
 
     private struct PaceKey: Equatable {
-        var midnight: Date, latitude: Double, longitude: Double, schemes: [ColorSchemeItem]
+        var midnight: Date, latitude: Double, longitude: Double, theme: String, schemes: [ColorSchemeItem]
     }
 
     /// The pace of today's cycled day, from how much the Day cycle colours move hour by hour; worked out once
     /// per day, place and scheme edit.
     private func dayPace(_ s: WallSettings, _ midnight: Date) -> DayPace {
-        let key = PaceKey(midnight: midnight, latitude: s.latitude, longitude: s.longitude, schemes: s.schemes)
+        let key = PaceKey(midnight: midnight, latitude: s.latitude, longitude: s.longitude, theme: s.theme, schemes: s.schemes)
         if let pace, pace.key == key { return pace.pace }
-        let lookup = { (id: String) in
-            s.schemes.first { $0.id == id }?.palette ?? ColorSchemeItem.builtins.first { $0.id == id }!.palette
-        }
         let colours = { (h: Double) in
             paletteForSun(sunPosition(at: midnight.addingTimeInterval(h * 3600), latitude: s.latitude,
-                                      longitude: s.longitude), lookup)
+                                      longitude: s.longitude), s.cyclePalette)
         }
         let made = DayPace { h1, h2 in
             let (a, na) = colours(h1), (b, nb) = colours(h2)
@@ -268,10 +265,7 @@ final class WallState {
 
     private func basePalette(_ s: WallSettings, at now: Date, realTime: Bool = false) -> (Palette, Double) {
         let sun = sunPosition(at: clock(at: now, s, realTime: realTime), latitude: s.latitude, longitude: s.longitude)
-        let lookup = { (id: String) in
-            s.schemes.first { $0.id == id }?.palette ?? ColorSchemeItem.builtins.first { $0.id == id }!.palette
-        }
-        let (cycle, night) = paletteForSun(sun, lookup)
+        let (cycle, night) = paletteForSun(sun, s.cyclePalette)
         if s.scheme == "cycle" { return (cycle, night) }
         return (s.schemes.first { $0.id == s.scheme }?.palette ?? cycle, night)
     }
@@ -279,7 +273,8 @@ final class WallState {
     /// The palette to draw now, crossfading for 1.5 s after the scheme changes.
     func palette(at now: Date, realTime: Bool = false) -> (Palette, Double) {
         let target = basePalette(settings, at: now, realTime: realTime)
-        guard let from = fromPalette, !realTime else { return target }
+        // A frame for a moment before the change (a `--render --hour` of earlier today) has no crossfade to show.
+        guard let from = fromPalette, !realTime, now >= paletteChanged else { return target }
         let p = min(1, max(0, now.timeIntervalSince(paletteChanged) / 1.5))
         if p >= 1 { return target }
         let s = p * p * (3 - 2 * p)
