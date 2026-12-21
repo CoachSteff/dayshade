@@ -1,7 +1,7 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 36
+next_id: 37
 last_groomed: 2026-12-15
 ---
 
@@ -9,8 +9,8 @@ last_groomed: 2026-12-15
 ## Ready
 ### B-033 Make the automatic update check opt-in, off by default  `P2`
 - Added: 2026-12-21 · source: Steff
-- Done when: (1) `WallSettings.checkForUpdates` defaults to false, for fresh installs and for saved settings without the key; a test covers both; (2) with it off, a launch sends no request to api.github.com (checked with `-simulatedLatestVersion` absent and the network seam in a test); "Check for Updates…" still works; (3) README's Settings and "Update check" sections say off by default; CHANGELOG notes the change; (4) `./test.sh` passes.
-- Notes: Dayshade never installs anything; "automatic updates" here is the daily check from B-020. Open question for the worker: saved settings that already hold `true` (the old default, never touched) stay on unless Steff says otherwise.
+- Done when: (1) `WallSettings.checkForUpdates` defaults to false for fresh installs and for every settings saved before this version, including ones holding `true`; a user who turns it on afterwards keeps it on; tests cover all three; (2) with it off, a launch sends no request to api.github.com (checked with `-simulatedLatestVersion` absent and the network seam in a test); "Check for Updates…" still works; (3) README's Settings and "Update check" sections say off by default; CHANGELOG notes the change; (4) `./test.sh` passes.
+- Notes: Dayshade never installs anything; "automatic updates" here is the daily check from B-020. Existing users are switched off too (Steff, 2026-12-21): saved settings from before this change load with the check off, once; a test covers it.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 
 ### B-034 Offer Dayshade through Homebrew  `P2`
@@ -23,6 +23,12 @@ last_groomed: 2026-12-15
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) the download section shows the `brew install --cask coachsteff/tap/dayshade` command beside the DMG download, with a copy button; (2) any text about update checks says they are off by default and opt-in; (3) `tools/deploy-website.sh` succeeds and `--check` confirms live equals `website/`, checked in light and dark.
 - Notes: after B-033 and B-034; the brew line must not go live before the tap works.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
+### B-036 Let the user choose their own keyboard shortcuts  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) Settings › General has a shortcut recorder for *Hide desktop icons* (today fixed at ⌃⌥⌘P), default ⌃⌥⌘P, with a way to clear it; (2) a recorded combination works system-wide through the existing Carbon `HotKey` (no Accessibility permission) and the menu item shows it; (3) a combination without a modifier, or one the system refuses to register, is rejected with a visible message; (4) the choice survives a restart, older settings load as ⌃⌥⌘P; tests cover encoding and the load; (5) README updated; `./test.sh` passes; `-snapshotSettings` of General in light and dark reviewed.
+- Notes: scope is the one shortcut that exists. More actions with their own shortcut (pause, next colour scheme, open Settings) are a follow-up item if Steff wants them.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 
 ## Open
