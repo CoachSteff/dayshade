@@ -5,7 +5,8 @@ next_id: 17
 last_groomed: 2026-12-15
 ---
 
-## Doing 
+## Doing
+
 ## Ready
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
