@@ -6,28 +6,32 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-## Ready
+### B-041 Offer an animated background like the website hero, as an option  `P2`
+- Added: 2026-12-21 · source: Steff ("option to subtly animate the background, just like we see in the web site preview")
+- Done when: (1) Settings › Feel has a toggle "Cycle through the day" (name may change), off by default, that plays the wallpaper's colours through a whole day in a loop, as `website/hero.js` does (day in 90 s, mesh at Motion 3), with a speed choice (for example 90 s, 10 min, 1 h per day); off returns to the real time of day without a jump; (2) "Pause Animation" and the Motion slider still apply; older settings load with it off; tests cover the clock it drives (`WallState.clock(at:)`) and the load; (3) the system wallpaper still (Keep the system wallpaper in step) keeps showing the real time of day; (4) a short screen recording under the desktop lock shows the cycle; README Settings section updated; `./test.sh` passes; CPU use with the option on is measured and noted next to the off value.
+- Notes: the app already drifts its mesh (Motion slider, default 1; the website runs it at 3) and has a 60 s preview day (`previewStart`); what the website adds is the time of day moving. Steff (2026-12-21) wants both: this sped-up day, and a livelier drift, which is B-042.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-alert-torrent · attempt: 1 · model: claude-opus-5-5 · branch b-041
+
 ### B-042 Let the Motion slider go up to 500%  `P2`
 - Added: 2026-12-21 · source: Steff ("It now ends at 300%, maybe we can up it to 500%")
 - Done when: (1) Settings › Feel › Motion runs from Still to 500% (`range: 0...5` in `SettingsView.swift`), and the low end keeps its fine control (a curved scale if a straight one makes 0-100% too cramped); (2) saved values up to 3 load unchanged; values above 5 are clamped; a test covers both; (3) at 500% the drift stays smooth at every frame-rate setting, shown in a short screen recording under the desktop lock; CPU at 100% and 500% measured and noted; (4) README Feel line updated; `./test.sh` passes.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-azure-sand · attempt: 1 · model: claude-sonnet-5-5 · branch b-042
 
 ### B-043 Add themed day cycles: Dune, Monochrome, Ocean, Forest, Mountain, Sunflower, Greenfield  `P2`
 - Added: 2026-12-21 · source: Steff ("a more diverse color palette … desert (dune), black & white (monochrome), ocean, forest, mountain, sunflower, greenfield, etc.")
 - Done when: (1) Settings › Colours lets the user pick a theme for the day cycle: today's colours (as "Classic") plus Dune, Monochrome, Ocean, Forest, Mountain, Sunflower and Greenfield; (2) each theme has its own seven time-of-day schemes (dawn to night), so it still shades with the sun; (3) each theme also works as a single scheme kept all day, in the menu's Colour Scheme list; (4) dark mode deepening gives each theme a sensible night look (Monochrome stays grey, no tint); (5) saved settings load as Classic and keep users' edited and own schemes; tests cover the theme list and the load; (6) a contact sheet of every theme at four hours of the day, light and dark, reviewed by the lead; README and website feature text updated; `./test.sh` passes.
 - Notes: today the day cycle has one fixed set of seven schemes (`Palette.swift` presets) and "a scheme" means one palette kept all day, so themes need a new level above schemes. Exporting and importing a theme as JSON can follow later. Split per theme if a sprint finds the item too big.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-coral-ripple · attempt: 1 · model: claude-opus-5-5 · branch b-043
 
-### B-041 Offer an animated background like the website hero, as an option  `P2`
-- Added: 2026-12-21 · source: Steff ("option to subtly animate the background, just like we see in the web site preview")
-- Done when: (1) Settings › Feel has a toggle "Cycle through the day" (name may change), off by default, that plays the wallpaper's colours through a whole day in a loop, as `website/hero.js` does (day in 90 s, mesh at Motion 3), with a speed choice (for example 90 s, 10 min, 1 h per day); off returns to the real time of day without a jump; (2) "Pause Animation" and the Motion slider still apply; older settings load with it off; tests cover the clock it drives (`WallState.clock(at:)`) and the load; (3) the system wallpaper still (Keep the system wallpaper in step) keeps showing the real time of day; (4) a short screen recording under the desktop lock shows the cycle; README Settings section updated; `./test.sh` passes; CPU use with the option on is measured and noted next to the off value.
-- Notes: the app already drifts its mesh (Motion slider, default 1; the website runs it at 3) and has a 60 s preview day (`previewStart`); what the website adds is the time of day moving. Steff (2026-12-21) wants both: this sped-up day, and a livelier drift, which is B-042.
-- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
-
+## Ready
 ### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
 - Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
 - Done when: (1) in all five panes (Colours, Logos, Bars, General, About) every setting row is label on the left, control on the right, with all controls ending on the same trailing edge of their card (±1 pt, measured in `-snapshotSettings` output); segmented pickers (e.g. General › Frame rate), pop-up pickers, sliders and steppers no longer sit inline after their label; (2) explanatory text sits under its row, left-aligned, in the secondary style, with the same spacing in every card; controls that cannot sensibly go right (the colour grid, the scheme list, the logo/bar placement grids) are named in the commit with why; (3) before and after `-snapshotSettings` pictures of all five panes, light and dark (`-snapshotScale 2`), saved in the session data and shown to Steff, who approves the look; (4) no setting lost or changed in behaviour, `./test.sh` passes; README screenshots refreshed if they show a changed pane.
 - Notes: rows are built ad hoc in `Sources/SettingsView.swift` (`SliderRow`, inline `Picker`s, `HStack`s); one shared row view (label + trailing control + optional footnote) is the likely fix. Check against B-025/B-030 snapshot items so the pictures stay comparable.
+- Seam: lands after B-041, B-042 and B-043 (they touch SettingsView.swift too); not being built yet (fair-cobalt, 22:12).
 - Promoted: 2026-12-21 · by: session 261221-fair-cobalt · confirmed: 2026-12-21 (Steff, in session)
 
 ## Open
