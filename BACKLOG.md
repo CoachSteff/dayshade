@@ -1,7 +1,7 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 14
+next_id: 16
 last_groomed: 2026-12-15
 ---
 
@@ -13,6 +13,23 @@ last_groomed: 2026-12-15
 
 
 ## Ready
+### B-014 Ship Dayshade signed with Developer ID and notarized  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when:
+  1. A release build (e.g. `./build.sh release`) signs `Dayshade.app` with "Developer ID Application: CS Workx (BE) (D285U6J897)", hardened runtime and a secure timestamp; `codesign --verify --deep --strict --verbose=2` passes.
+  2. The app, packaged as zip or dmg, is accepted by `xcrun notarytool submit --wait` and the ticket is stapled; `xcrun stapler validate` passes.
+  3. `spctl --assess --type execute -vv` says "accepted, source=Notarized Developer ID".
+  4. A copy downloaded with quarantine set opens without a Gatekeeper warning; location permission prompt still appears.
+  5. The release steps are documented (README or CONTRIBUTING) and the default `./build.sh` stays ad hoc for local work.
+- Notes: today `build.sh:49` signs ad hoc (`--sign -`). The Developer ID identity is in this Mac's keychain; no `notarytool` keychain profile exists yet (checked 2026-12-21), so storing one needs an app-specific password or API key from Steff. Submitting to Apple is outward-facing: Blocked with Steff's question when started.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
+### B-015 Install Dayshade on the Mac Studio for human testing  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when: the current build (signed and notarized once B-014 is done) runs from `~/Applications/Dayshade.app` on Steff's Mac Studio, `codesign -dv` and `spctl --assess` on that copy match the build, the menu bar item appears, and the version in About matches `build.sh`; Steff confirms she can test it.
+- Notes: `./build.sh install` already copies the ad hoc build to `~/Applications` and launches it; do it after B-014 so Steff tests what users get.
+- Promoted: 2026-12-21 · by: 261221-lean-bamboo
+
 ### B-012 Make the sidebar snapshot readable in dark mode  `P3`
 - Added: 2026-12-21 · source: sprint 261221-long-heron, review of B-010
 - Done when: `-snapshotSettings out.png -settingsPane about -forceAppearance dark -snapshotSidebar YES` saves a sidebar with every pane name readable and the selected row showing its name, like the real window; light output is unchanged; the lead reviews both images.
