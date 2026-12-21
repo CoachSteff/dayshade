@@ -245,11 +245,12 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 @media (min-width: 768px) { .maker { grid-template-columns: 280px 1fr; padding: 40px; } }
 .maker h2 { font-size: 1.6rem; }
 .maker p { margin: 0 0 12px; }
-/* The logo is white, so it sits on a small gradient tile in the app's colours */
+/* The wordmark is a mask, so it takes the text colour in light and dark (never the accent) */
 .maker-logo {
-  border-radius: 14px;
-  padding: 28px 32px;
-  background: linear-gradient(135deg, #1fb3a8, #4a5cc4 50%, #9b5de5);
+  aspect-ratio: 1600 / 761;
+  background: currentColor; color: var(--text);
+  -webkit-mask: url(img/coachsteff-mark.svg) center / contain no-repeat;
+  mask: url(img/coachsteff-mark.svg) center / contain no-repeat;
 }
 
 /* ---------- Footer ---------- */
@@ -264,6 +265,15 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
 }
 .footer p { margin: 0; }
+/* Designed by CoachSteff: the fixed signature, quiet, in ink and never the accent */
+.designed-by {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem; color: var(--muted); text-decoration: none;
+  transition: color 0.15s ease;
+}
+.designed-by:hover { color: var(--text); }
+.designed-by svg { width: 16px; height: 16px; flex-shrink: 0; }
+.footer .designed-by { flex-basis: 100%; }
 
 /* ---------- Tip (presenter messaging, 28 Nov 2026) ---------- */
 

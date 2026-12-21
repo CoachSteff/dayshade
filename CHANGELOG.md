@@ -9,6 +9,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 ### Changed
 
 - The website and README lead with "Download for Mac" (the notarized DMG of the latest release), with build from source kept below for developers; `tools/deploy-website.sh` publishes the site and checks it shows the current version (B-019).
+- The website carries the full "Designed by CoachSteff" signature: the signature link last in the footer and the wordmark block in the maker section, both in the text colour (B-023).
 
 ## [1.6.0] - 2026-12-21
 
