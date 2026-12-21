@@ -126,29 +126,35 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
   box-shadow: var(--shadow);
   background: #000;
 }
+.screen { container-type: inline-size; position: relative; }
 .menubar {
-  height: 22px;
-  background: rgba(255, 255, 255, 0.55);
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 0 14px;
-  position: relative;
-  z-index: 1;
-  margin-bottom: -22px;
-  backdrop-filter: blur(10px);
+  /* Scales with the picture: about 24 pt on a 1512 pt wide screen, like a real MacBook menu bar. */
+  --mb: clamp(16px, 2.2cqw, 26px);
+  position: absolute; inset: 0 0 auto 0; z-index: 1;
+  height: var(--mb);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 calc(var(--mb) * 0.7);
+  font-size: calc(var(--mb) * 0.5);
+  line-height: 1;
+  color: #1d1a26;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  user-select: none;
 }
-/* A tiny sun-on-the-horizon in the menu bar */
-.menubar span {
-  width: 14px; height: 7px;
-  border: 1.5px solid #222; border-bottom: 0;
-  border-radius: 7px 7px 0 0;
-  box-shadow: 0 2px 0 -0.5px #222;
-}
-
+.mb-left, .mb-right { display: flex; align-items: center; gap: calc(var(--mb) * 0.85); white-space: nowrap; }
+.mb-left b { font-weight: 700; }
+.mb-apple { width: calc(var(--mb) * 0.56); height: calc(var(--mb) * 0.56); fill: currentColor; margin-right: calc(var(--mb) * 0.15); }
+.mb-icon { height: calc(var(--mb) * 0.62); width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mb-icon.mb-battery { width: calc(var(--mb) * 0.78); }
+.mb-icon .mb-fill { fill: currentColor; stroke: none; }
+.mb-night { display: none; }
+@container (max-width: 560px) { .mb-more { display: none; } }
+@container (max-width: 400px) { .mb-left span { display: none; } }
 @media (prefers-color-scheme: dark) {
-  .menubar { background: rgba(20, 18, 28, 0.55); }
-  .menubar span { border-color: #eee; box-shadow: 0 2px 0 -0.5px #eee; }
+  .menubar { color: #f4f2f8; background: rgba(12, 10, 20, 0.32); }
+  .mb-day { display: none; }
+  .mb-night { display: inline; }
 }
 
 /* ---------- The day in four frames ---------- */

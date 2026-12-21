@@ -12,6 +12,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Changed
 
+- The website's main picture shows Dayshade under a clean macOS menu bar with its sun icon, in light and dark, instead of a placeholder bar (B-021).
 - The website shows the same facts as the README badges (release, licences, brand, purpose, platform, changelog) as quiet outlined pills in the site's own style, kept in step by `tools/badges.swift` and checked by `./test.sh` (B-017).
 - The website shows its Settings pictures in light or dark to match your system, taken from version 1.5.0, and mentions moving logos with the keyboard (B-013).
 
