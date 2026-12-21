@@ -226,13 +226,14 @@ You need: a build (`./build.sh`), Accessibility permission for the app that runs
 
    Open the pictures and compare the colours: live time against the hour you set.
 
-6. **Clean up, in every exit path.** Quit the instance you started (never `quit app "Dayshade"`, which can reach someone else's copy), then restore the settings, so nothing the app writes on its way out survives. Check the restore with a diff, then release the lock.
+6. **Clean up, in every exit path.** Quit the instance you started (never `quit app "Dayshade"`, which can reach someone else's copy). Then restore the settings: delete the domain first, because `defaults import` merges and would keep any key the run added (a normal launch writes `settings.v1` even when the backup is empty). Compare the parsed exports, not the files, because two exports of the same settings can differ byte for byte. Then release the lock.
 
    ```bash
    kill $pid; sleep 2; pgrep -x Dayshade   # must no longer list $pid
+   defaults delete io.github.coachsteff.dayshade   # "Domain not found" is fine: the run wrote nothing
    defaults import io.github.coachsteff.dayshade /tmp/dayshade-defaults.plist
    defaults export io.github.coachsteff.dayshade /tmp/dayshade-after.plist
-   cmp /tmp/dayshade-defaults.plist /tmp/dayshade-after.plist && echo "settings restored"
+   python3 -c 'import plistlib,sys; a,b=(plistlib.load(open(f,"rb")) for f in sys.argv[1:]); print("settings restored" if a==b else "SETTINGS DIFFER")' /tmp/dayshade-defaults.plist /tmp/dayshade-after.plist
    rm -rf "$lock"
    ```
 
