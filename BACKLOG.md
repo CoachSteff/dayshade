@@ -6,13 +6,15 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-## Ready
 ### B-022 Test the downloaded app on macOS 15 and on a Mac that never had Dayshade  `P2`
 - Added: 2026-12-21 · source: readiness review, session 261221-lean-bamboo
 - Done when: on a Mac (or VM) with macOS 15 and no Dayshade settings, the B-018 download opens after the normal first-open dialog, the wallpaper draws, the menu bar icon shows, location and manual place work, Settings opens on every pane; findings filed as items.
 - Notes: only tested on the Mac Studio, macOS 27.0.1, so far.
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Done when (sharpened 2026-12-21): in a Tart VM of macOS 15 (ghcr.io/cirruslabs/macos-sequoia-vanilla, TART_HOME on Small Beast SSD) with no Dayshade settings: (1) `Dayshade.dmg` from `releases/latest/download` with quarantine set passes `spctl` and `stapler validate`, (2) opening the app from /Applications shows only the standard first-open confirmation (screenshot), (3) wallpaper draws and the menu bar icon shows (screenshot), (4) a manual place is chosen and shown, (5) Settings opens on every pane (one screenshot each), (6) location prompt behaviour noted (VM has no real location); findings filed as items; the lead reviews the screenshots on Opus; VM deleted after.
+- Started: 2026-12-21
 
+## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
