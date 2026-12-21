@@ -129,7 +129,7 @@ Add `--dark` for dark mode. It uses your saved settings. `--size` takes `WIDTHxH
 | `-simulatedHour 19.5` | Pins the clock to that hour |
 | `-forceAppearance dark` | Ignores the system appearance |
 | `-presenting YES` | Starts with the desktop icons hidden |
-| `-snapshotSettings out.png -settingsPane logos` | Saves a picture of a Settings pane and quits |
+| `-snapshotSettings out.png -settingsPane logos` | Saves a picture of a Settings pane (`colors`, `logos`, `bars`, `general`, `about`) and quits; it follows `-forceAppearance`, and `-snapshotSidebar YES` saves the sidebar instead |
 
 ## Building and changing it
 

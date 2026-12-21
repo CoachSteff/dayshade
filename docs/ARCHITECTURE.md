@@ -29,7 +29,7 @@ The wallpaper is one SwiftUI view, `WallpaperView`, drawn in a borderless window
 
 ## Settings window
 
-`SettingsView.swift` holds the four panes (Colours, Logos, Bars, General), hosted in a normal `NSWindow` because the app is a menu bar accessory.
+`SettingsView.swift` holds the five panes (Colours, Logos, Bars, General, About), hosted in a normal `NSWindow` because the app is a menu bar accessory. The About pane and the menu's About panel both read `AboutInfo` (`AboutInfo.swift`), which holds the credits and links and takes version and build from the bundle.
 
 - **Live preview.** Pinned above the scrolling cards. It redraws at 2 fps, or 15 while *Play a day* runs. Settings changes still show immediately, because they trigger a redraw on their own. A full-speed preview in a window this size cost about 1.3% CPU per frame.
 - **Placement grid.** `ZoneGrid` (`GridPicker.swift`) draws every logo or bar as tinted cells and turns a drag into a move, a corner resize or a redraw. The pointer style tells you which, before you press.

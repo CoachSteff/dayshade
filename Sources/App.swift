@@ -19,15 +19,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Testing aid: `-snapshotSettings out.png -settingsPane logos` saves a picture of Settings and quits.
         if let out = UserDefaults.standard.string(forKey: "snapshotSettings") {
             state.persist = false
+            // The picture follows `-forceAppearance` too; `-snapshotSidebar YES` takes the sidebar instead of the page.
+            if let forced = UserDefaults.standard.string(forKey: "forceAppearance") {
+                NSApp.appearance = NSAppearance(named: forced == "dark" ? .darkAqua : .aqua)
+            }
             openSettings()
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                 func scrollers(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrollers) }
                 let content = self?.settingsWindow?.contentView
-                let page = content.flatMap { scrollers($0).compactMap(\.documentView).max { $0.bounds.width * $0.bounds.height < $1.bounds.width * $1.bounds.height } }
+                let views = content.map { scrollers($0).compactMap(\.documentView) } ?? []
+                let page = UserDefaults.standard.bool(forKey: "snapshotSidebar")
+                    ? views.min { $0.bounds.width < $1.bounds.width }
+                    : views.max { $0.bounds.width * $0.bounds.height < $1.bounds.width * $1.bounds.height }
                 if let view = page ?? content,
                    let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
                     view.cacheDisplay(in: view.bounds, to: rep)
-                    try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: out))
+                    // Lay it on the window background, so text drawn on a clear page stays readable.
+                    var background = CGColor(gray: 1, alpha: 1)
+                    view.effectiveAppearance.performAsCurrentDrawingAppearance {
+                        background = NSColor.windowBackgroundColor.cgColor
+                    }
+                    if let flat = rep.copy() as? NSBitmapImageRep, let context = NSGraphicsContext(bitmapImageRep: flat),
+                       let cg = rep.cgImage {
+                        let rect = CGRect(x: 0, y: 0, width: flat.pixelsWide, height: flat.pixelsHigh)
+                        context.cgContext.clear(rect)
+                        context.cgContext.setFillColor(background)
+                        context.cgContext.fill(rect)
+                        context.cgContext.draw(cg, in: rect)
+                        context.flushGraphics()
+                        try? flat.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: out))
+                    }
                 }
                 NSApp.terminate(nil)
             }
@@ -224,19 +245,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let para = NSMutableParagraphStyle()
         para.alignment = .center
         para.paragraphSpacing = 6
-        let credits = NSAttributedString(string: """
-            A living wallpaper: soft gradients that follow the sun and your light or dark mode.
-
-            Designed by CoachSteff. © 2026 Steff Vanhaverbeke.
-
-            Copyleft: the code is free software under the GNU Affero General Public License, version 3 or later; the documentation and images under CC BY-SA 4.0. You may use, study, share and change them, as long as what you share stays under the same licence.
-
-            The CoachSteff and The House of Coaching logos are not covered by these licences.
-
-            Website: dayshade.coachsteff.live
-
-            Source code: github.com/CoachSteff/dayshade
-            """, attributes: [.font: body, .foregroundColor: NSColor.secondaryLabelColor, .paragraphStyle: para])
+        let credits = NSAttributedString(string: AboutInfo.credits, attributes: [.font: body, .foregroundColor: NSColor.secondaryLabelColor, .paragraphStyle: para])
         NSApp.activate()
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits, .applicationName: "Dayshade"])
     }
