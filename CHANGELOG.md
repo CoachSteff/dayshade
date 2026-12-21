@@ -6,6 +6,8 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-21
+
 ### Added
 
 - Settings has an About pane, last in the sidebar, with the version, the "Designed by CoachSteff" signature, the licences and links; the menu's About panel shows the same facts (B-010).
@@ -95,7 +97,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/CoachSteff/dayshade/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/CoachSteff/dayshade/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/CoachSteff/dayshade/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/CoachSteff/dayshade/releases/tag/v1.3.0

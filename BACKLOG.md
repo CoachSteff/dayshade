@@ -41,6 +41,8 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-windy-puma
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) `Pane.about` last, symbol info.circle.fill, amber tint; lead's capture of the real Settings window (`screencapture -l`, light) shows About last and "Version 1.4.1 (53)" read from the bundle; no version literal in `Sources/`; (2) `Sources/AboutInfo.swift` feeds `AboutPane` and `showAbout()` (credits text unchanged); `Tests/AboutTests.swift`; (3) links equal the website footer targets, asserted in the tests; (4) lead reviewed on Opus the about pane from main in light and dark (snapshot) and the real window in light: nothing clipped, links in link colour, readable; the new `-snapshotSidebar` capture is unreadable in dark, a capture fault, not the app (B-012); (5) `./test.sh` 134 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit 1226a4c, merge d2a9d37
+- Released: v1.5.0
+
 ### B-011 Document how agents check the running app without a mouse  `P3`
 - Added: 2026-12-20 · source: sprint 261220-calm-glade (B-004's worker could not do its live check; the lead did it with UI scripting)
 - Done when (original): the README testing section describes, under the desktop lock with a `defaults export`/`import` round trip, how to (a) open Settings on a pane (`-openSettings YES -settingsPane colors`), (b) find and press Settings controls with System Events, (c) capture only Dayshade's windows with `screencapture -l <window id>`, never the full screen; and following it reproduces B-004's four checks (slider and Now, in Settings and on the desktop).
@@ -54,6 +56,8 @@ last_groomed: 2026-12-15
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) README 'Checking the running app without a mouse' (lock, export, `-openSettings` launch, System Events script, window-id finder and `screencapture -l`, quit, delete-then-import restore, parsed comparison, unlock) and the `-openSettings` row, read by the lead; (2) worker ran the README blocks literally under the lock; lead reviewed the four captures on Opus: Settings and wallpaper window only, dawn colours at Now and midday colours at 13:00 in both; the restore step was corrected after the lead found `defaults import` keeps added keys; (3) domain empty before and after, no instance left (worker), and the lead's own run with the same restore compared equal; (4) README only, `./test.sh` 111 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit c205c28, merge db2d853
 - Changelog: none, internal
+- Released: v1.5.0
+
 ### B-007 Make logo and bar placement usable without a mouse  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): keyboard-only and VoiceOver users can select, precisely move, and resize a logo or custom bar within the same 24 × 16 bounds as dragging, and identify the current position and size; system-following bars remain read-only for placement.
@@ -69,6 +73,8 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) `Sources/GridPlacement.swift` used by drag, snap, keys and actions; `Tests/GridPlacementTests.swift` edges, resize limits, locked and ghost zones; (2)(3) lead's live check of the b-007 build under the desktop lock, defaults restored and compared equal: the grid exposes label "CoachSteff, placement grid", value "column 10, row 7, 6 by 4 cells" and 8 named actions; Move right action, then Right, Down, Left, Up each move one cell, Shift-arrows resize one cell, 30x Left/Up stop at column 1 and row 1, 30x Shift-Right stops at 24 wide and Shift-Left at 1; the row Button for Tab/Space and the locked bar's "follows the system" with no actions checked in code and unit test only (no bars in the saved settings); (4) drag and snap call the shared maths, earlier tests pass; (5) lead reviewed /tmp/b007-{logos,bars}-{light,dark}.png on Opus: grid, hint, selection visible, nothing clipped; (6) README.md:96; (7) `./test.sh` 111 passed, 0 failed and `./build.sh` 0 warnings on main after merge · commit 1f0829e, merge 50f319e
+- Released: v1.5.0
+
 ### B-008 Release display observers when wallpaper windows are rebuilt  `P3`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): repeated display connect/disconnect and layout changes leave one occlusion observer per current wallpaper window and none for retired windows; current windows still pause and resume as visibility changes.
@@ -81,6 +87,8 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-20 · by: 261220-fluid-heron
 - Started: 2026-12-21
 - Done: 2026-12-21 · evidence: (1) `Sources/WindowObservers.swift` keeps one token per window; `buildWindows` removes them and closes retired panels, `applicationWillTerminate` removes them (read in the diff); (2) `Tests/WindowObserversTests.swift` 2 -> 1 -> 3 -> 3 counts, retired windows get no delivery, current ones do; `./test.sh` 88 passed, 0 failed on main after merge; (3) `buildWindows` calls `occlusionObservers.observe` with the unchanged handler; (4) `./build.sh` 0 warnings · commit ee3da2a, merge 132236f
+- Released: v1.5.0
+
 ### B-006 Report render command errors without crashing or launching the app  `P2`
 - Added: 2026-12-20 · source: app review, session 261220-fluid-heron
 - Done when (original): missing output, malformed or non-positive dimensions, and an unwritable destination produce actionable stderr and a non-zero exit without showing windows or crashing; a valid 640 × 400 render exits zero and writes a PNG of that size.

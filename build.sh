@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="1.4.1"
+VERSION="1.5.0"
 BUILD="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 APP="build/Dayshade.app"
 rm -rf "$APP"
