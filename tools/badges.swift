@@ -13,7 +13,6 @@ struct Badge {
     let value: String
     let alt: String
     let shieldsColor: String          // colour name or hex for shields.io
-    let hex: String                   // value colour on the website
     var logo: String? = nil           // key in `icons`
     var readmeLink: String? = nil     // relative to the repository root
     var readmeImage: String? = nil    // overrides the static shields URL
@@ -32,23 +31,23 @@ func version() -> String {
 }
 
 let badges: [Badge] = [
-    Badge(label: "release", value: "v\(version())", alt: "Release", shieldsColor: "blue", hex: "#0071b3",
+    Badge(label: "release", value: "v\(version())", alt: "Release", shieldsColor: "blue",
           readmeLink: "\(repo)/releases",
           readmeImage: "https://img.shields.io/github/v/release/CoachSteff/dayshade?label=release",
           siteLink: "\(repo)/releases"),
-    Badge(label: "code", value: "AGPL-3.0-or-later", alt: "Code licence: AGPL-3.0-or-later", shieldsColor: "blue", hex: "#0071b3",
+    Badge(label: "code", value: "AGPL-3.0-or-later", alt: "Code licence: AGPL-3.0-or-later", shieldsColor: "blue",
           readmeLink: "LICENSE", siteLink: "\(repo)/blob/main/LICENSE"),
-    Badge(label: "docs", value: "CC BY-SA 4.0", alt: "Docs licence: CC BY-SA 4.0", shieldsColor: "lightgrey", hex: "#6e6e6e",
+    Badge(label: "docs", value: "CC BY-SA 4.0", alt: "Docs licence: CC BY-SA 4.0", shieldsColor: "lightgrey",
           readmeLink: "LICENSE-DOCS", siteLink: "\(repo)/blob/main/LICENSE-DOCS"),
-    Badge(label: "brand", value: "all rights reserved", alt: "Brand: all rights reserved", shieldsColor: "393939", hex: "#393939",
+    Badge(label: "brand", value: "all rights reserved", alt: "Brand: all rights reserved", shieldsColor: "393939",
           readmeLink: "TRADEMARKS.md", siteLink: "\(repo)/blob/main/TRADEMARKS.md"),
-    Badge(label: "purpose", value: "educational example", alt: "Purpose: educational example", shieldsColor: "393939", hex: "#393939",
+    Badge(label: "purpose", value: "educational example", alt: "Purpose: educational example", shieldsColor: "393939",
           readmeLink: "CONTRIBUTING.md", siteLink: "\(repo)/blob/main/CONTRIBUTING.md"),
-    Badge(label: "contributions", value: "not accepted", alt: "Contributions: not accepted", shieldsColor: "393939", hex: "#393939",
+    Badge(label: "contributions", value: "not accepted", alt: "Contributions: not accepted", shieldsColor: "393939",
           readmeLink: "CONTRIBUTING.md", siteLink: "\(repo)/blob/main/CONTRIBUTING.md", lineBreakAfter: true),
-    Badge(label: "macOS", value: "15+", alt: "macOS 15+", shieldsColor: "000000", hex: "#000000", logo: "apple"),
-    Badge(label: "Swift", value: "SwiftUI", alt: "Swift and SwiftUI", shieldsColor: "F05138", hex: "#c4381a", logo: "swift"),
-    Badge(label: "changelog", value: "keep a changelog", alt: "Keep a Changelog", shieldsColor: "393939", hex: "#393939",
+    Badge(label: "macOS", value: "15+", alt: "macOS 15+", shieldsColor: "000000", logo: "apple"),
+    Badge(label: "Swift", value: "SwiftUI", alt: "Swift and SwiftUI", shieldsColor: "F05138", logo: "swift"),
+    Badge(label: "changelog", value: "keep a changelog", alt: "Keep a Changelog", shieldsColor: "393939",
           readmeLink: "CHANGELOG.md", siteLink: "\(repo)/blob/main/CHANGELOG.md"),
 ]
 
@@ -80,21 +79,19 @@ func readmeBlock() -> String {
 }
 
 func siteBlock() -> String {
-    var rows: [[String]] = [[]]
+    var items: [String] = []
     for b in badges {
         let icon = b.logo.flatMap { icons[$0] }.map {
             "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"\($0)\"/></svg>"
         } ?? ""
-        let inner = "<span class=\"pill-label\">\(icon)\(escape(b.label))</span><span class=\"pill-value\" style=\"--pill: \(b.hex)\">\(escape(b.value))</span>"
+        let inner = "<span class=\"pill-label\">\(icon)\(escape(b.label))</span><span class=\"pill-value\">\(escape(b.value))</span>"
         let title = escape(b.alt)
-        rows[rows.count - 1].append(b.siteLink.map {
+        items.append(b.siteLink.map {
             "<li><a class=\"pill\" href=\"\($0)\" title=\"\(title)\">\(inner)</a></li>"
         } ?? "<li><span class=\"pill\" title=\"\(title)\">\(inner)</span></li>")
-        if b.lineBreakAfter { rows.append([]) }
     }
-    return rows.map { row in
-        "      <ul class=\"pills\" aria-label=\"Project facts\">\n" + row.map { "        " + $0 }.joined(separator: "\n") + "\n      </ul>"
-    }.joined(separator: "\n")
+    // One list on the site; it wraps on its own. `lineBreakAfter` only shapes the README.
+    return "      <ul class=\"pills\" aria-label=\"Project facts\">\n" + items.map { "        " + $0 }.joined(separator: "\n") + "\n      </ul>"
 }
 
 let start = "<!-- badges:start -->", end = "<!-- badges:end -->"
