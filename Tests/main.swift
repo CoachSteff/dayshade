@@ -23,6 +23,7 @@ MainActor.assumeIsolated {
     windowObserversTests()
     gridPlacementTests()
     aboutTests()
+    updateCheckTests()
 }
 
 print("\(passes) passed, \(failures) failed")

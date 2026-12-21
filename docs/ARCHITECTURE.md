@@ -33,6 +33,7 @@ The wallpaper is one SwiftUI view, `WallpaperView`, drawn in a borderless window
 
 - **Live preview.** Pinned above the scrolling cards. It redraws at 2 fps, or 15 while *Play a day* runs. Settings changes still show immediately, because they trigger a redraw on their own. A full-speed preview in a window this size cost about 1.3% CPU per frame.
 - **Placement grid.** `ZoneGrid` (`GridPicker.swift`) draws every logo or bar as tinted cells and turns a drag into a move, a corner resize or a redraw. The pointer style tells you which, before you press.
+- **Update notice.** `UpdateChecker` (`UpdateCheck.swift`) holds the notice the menu and the About pane show. The pure parts sit in `UpdateCheck` and `AppVersion`: reading the tag (`v1.6.0`, `1.6`, `1.6.0-beta.1`), comparing versions, reading GitHub's answer, and the once-a-day rule. The network sits behind `UpdateBackend`, the same seam as `LocationBackend`: `GitHubUpdateBackend` makes one GET with an ephemeral session, `SimulatedUpdateBackend` answers `-simulatedLatestVersion` without one. The last-check time is stored when the request goes out, so a failing network still asks at most once a day.
 - **Location.** `LocationService` (`Location.swift`) uses Core Location for an approximate fix and `CLGeocoder` for search and place names. It only prompts when you choose *Use my location*.
 
 ## Lessons kept in the code

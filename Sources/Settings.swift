@@ -112,14 +112,20 @@ struct WallSettings: Codable, Equatable {
     var syncSystemWallpaper = false
     var loginScreenLogos = false     // only used by the system wallpaper sync
     var loginScreenBars = false
+    var checkForUpdates = true       // once a day, asks GitHub for the latest release; a notice only
 
     private static let key = "settings.v1"
 
     /// Stored values are laid over the defaults, so settings saved by an older version still load.
     static func load() -> WallSettings {
         migrateFromThocWall()
+        return decoded(from: UserDefaults.standard.data(forKey: key))
+    }
+
+    /// Lays the stored JSON over the defaults; missing or unreadable data gives the defaults.
+    static func decoded(from data: Data?) -> WallSettings {
         let fallback = WallSettings()
-        guard let data = UserDefaults.standard.data(forKey: key),
+        guard let data,
               let stored = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let defaultsData = try? JSONEncoder().encode(fallback),
               var merged = try? JSONSerialization.jsonObject(with: defaultsData) as? [String: Any]
