@@ -20,13 +20,6 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 - Sprint: 261221-strong-cherry · worker: 261221-misty-stream · attempt: 1 · model: claude-opus-5-5 · branch b-030
 
-### B-031 Show the pane name as the Settings window title from the first moment  `P3`
-- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
-- Done when: launched with `-openSettings YES -settingsPane colors`, the real window's title reads "Colours" before any pane switch (a `screencapture -l` under the desktop lock), as it already does after a switch; `./test.sh` passes.
-- Notes: the B-027 capture `1-colors-scrolled-before.png` (session data of 261221-broad-puma) shows the title "Dayshade" on the first pane until the user switches.
-- Checked: 2026-12-21
-- Sprint: 261221-strong-cherry · worker: 261221-eager-deer · attempt: 1 · model: claude-opus-5-5 · branch b-031
-
 ## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
@@ -66,6 +59,14 @@ last_groomed: 2026-12-15
 - Blocked: (4) waits on Steff publishing the tap (B-034) and the v1.9.0 release; then run `tools/deploy-website.sh`. Do not deploy before the tap is public.
 
 ## Done
+### B-031 Show the pane name as the Settings window title from the first moment  `P3`
+- Added: 2026-12-21 · source: sprint 261221-broad-puma, B-027 review
+- Done when: launched with `-openSettings YES -settingsPane colors`, the real window's title reads "Colours" before any pane switch (a `screencapture -l` under the desktop lock), as it already does after a switch; `./test.sh` passes.
+- Notes: the B-027 capture `1-colors-scrolled-before.png` (session data of 261221-broad-puma) shows the title "Dayshade" on the first pane until the user switches.
+- Checked: 2026-12-21
+- Sprint: 261221-strong-cherry · worker: 261221-eager-deer · attempt: 1 · model: claude-opus-5-5 · branch b-031
+- Done: 2026-12-21 · evidence: worker live under the desktop lock: opened with `-openSettings YES -settingsPane colors`, kCGWindowName "Colours" before any switch, "About" after About Dayshade (same window id); lead viewed both captures (session 261221-eager-deer data `b031-open-colours.png`, `b031-after-about.png`), title bar reads Colours and About; `SettingsNavigator.windowTitle` (`Sources/SettingsNavigator.swift:18`), `Sources/App.swift:256`; README live-check scripts now pick windows by pid and subrole, checked live; merged b-031 (3faf3bd), `./test.sh` 512 passed.
+
 ### B-032 Let Reset All Settings start from the time-zone place too  `P3`
 - Added: 2026-12-21 · source: sprint 261221-broad-puma, B-029 worker question
 - Done when: after Settings › General › Reset All Settings, the place is `ZonePlace.forZone(TimeZone.current.identifier)` as on a fresh install, not always Brussels; a test covers it; `./test.sh` passes.
