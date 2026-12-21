@@ -7,10 +7,21 @@ last_groomed: 2026-12-15
 
 ## Doing
 ## Ready
+### B-042 Let the Motion slider go up to 500%  `P2`
+- Added: 2026-12-21 · source: Steff ("It now ends at 300%, maybe we can up it to 500%")
+- Done when: (1) Settings › Feel › Motion runs from Still to 500% (`range: 0...5` in `SettingsView.swift`), and the low end keeps its fine control (a curved scale if a straight one makes 0-100% too cramped); (2) saved values up to 3 load unchanged; values above 5 are clamped; a test covers both; (3) at 500% the drift stays smooth at every frame-rate setting, shown in a short screen recording under the desktop lock; CPU at 100% and 500% measured and noted; (4) README Feel line updated; `./test.sh` passes.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
+### B-043 Add themed day cycles: Dune, Monochrome, Ocean, Forest, Mountain, Sunflower, Greenfield  `P2`
+- Added: 2026-12-21 · source: Steff ("a more diverse color palette … desert (dune), black & white (monochrome), ocean, forest, mountain, sunflower, greenfield, etc.")
+- Done when: (1) Settings › Colours lets the user pick a theme for the day cycle: today's colours (as "Classic") plus Dune, Monochrome, Ocean, Forest, Mountain, Sunflower and Greenfield; (2) each theme has its own seven time-of-day schemes (dawn to night), so it still shades with the sun; (3) each theme also works as a single scheme kept all day, in the menu's Colour Scheme list; (4) dark mode deepening gives each theme a sensible night look (Monochrome stays grey, no tint); (5) saved settings load as Classic and keep users' edited and own schemes; tests cover the theme list and the load; (6) a contact sheet of every theme at four hours of the day, light and dark, reviewed by the lead; README and website feature text updated; `./test.sh` passes.
+- Notes: today the day cycle has one fixed set of seven schemes (`Palette.swift` presets) and "a scheme" means one palette kept all day, so themes need a new level above schemes. Exporting and importing a theme as JSON can follow later. Split per theme if a sprint finds the item too big.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+
 ### B-041 Offer an animated background like the website hero, as an option  `P2`
 - Added: 2026-12-21 · source: Steff ("option to subtly animate the background, just like we see in the web site preview")
 - Done when: (1) Settings › Feel has a toggle "Cycle through the day" (name may change), off by default, that plays the wallpaper's colours through a whole day in a loop, as `website/hero.js` does (day in 90 s, mesh at Motion 3), with a speed choice (for example 90 s, 10 min, 1 h per day); off returns to the real time of day without a jump; (2) "Pause Animation" and the Motion slider still apply; older settings load with it off; tests cover the clock it drives (`WallState.clock(at:)`) and the load; (3) the system wallpaper still (Keep the system wallpaper in step) keeps showing the real time of day; (4) a short screen recording under the desktop lock shows the cycle; README Settings section updated; `./test.sh` passes; CPU use with the option on is measured and noted next to the off value.
-- Notes: the app already drifts its mesh (Motion slider, default 1; the website runs it at 3) and has a 60 s preview day (`previewStart`); what the website adds is the time of day moving. If Steff meant only a livelier drift, the item shrinks to a higher default or range for Motion: confirm at start.
+- Notes: the app already drifts its mesh (Motion slider, default 1; the website runs it at 3) and has a 60 s preview day (`previewStart`); what the website adds is the time of day moving. Steff (2026-12-21) wants both: this sped-up day, and a livelier drift, which is B-042.
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 
 ### B-042 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
