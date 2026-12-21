@@ -24,6 +24,7 @@ MainActor.assumeIsolated {
     gridPlacementTests()
     aboutTests()
     updateCheckTests()
+    zonePlaceTests()
 }
 
 print("\(passes) passed, \(failures) failed")
