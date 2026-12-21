@@ -1,20 +1,11 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 24
+next_id: 25
 last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-018 Release 1.6.0 with the notarized app as a download  `P1`
-- Added: 2026-12-21 · source: Steff (readiness review, session 261221-lean-bamboo)
-- Done when:
-  1. `build.sh` says 1.6.0, `swift tools/badges.swift` run, `./test.sh` passes; CHANGELOG has a 1.6.0 section from Unreleased.
-  2. `./build.sh release` also makes a signed, notarized and stapled DMG (Dayshade plus an Applications shortcut); `spctl -a -t open --context context:primary-signature` accepts it.
-  3. Tag v1.6.0 and a GitHub release with `Dayshade.dmg` (stable name), `Dayshade-1.6.0.dmg` and `Dayshade-1.6.0.zip`, so `https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg` always gets the newest.
-  4. That URL, downloaded with curl and quarantined, mounts; the app inside gets "Notarized Developer ID" from `spctl` and `stapler validate` passes on DMG and app.
-- Notes: Steff, 2026-12-21: DMG is the default download, zip alongside; go to publish the release given.
-- Started: 2026-12-21 · session 261221-lean-bamboo
 
 ## Ready
 ### B-019 Offer the download on the website, with build from source for developers  `P1`
@@ -57,8 +48,18 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: 261221-long-heron
 
 ## Open
+### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
+- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
+- Done when: `./build.sh release` builds and mounts no image with `hdiutil` (macOS 27 prints "'hdiutil create' is deprecated, use 'diskutil image create'"), and the resulting DMG still passes B-018's checks 2 and 4.
+- Checked: 2026-12-21
+
 ## Blocked
 ## Done
+### B-018 Release 1.6.0 with the notarized app as a download  `P1`
+- Added: 2026-12-21 · source: Steff (readiness review); DMG as default per Steff
+- Done: 2026-12-21 · evidence: (1) `build.sh` 1.6.0, badges regenerated, `./test.sh` 134/134 and in step, CHANGELOG 1.6.0; (2) `./build.sh release` makes a DMG with the app and an Applications link, signed, notarized ("Accepted"), stapled, `spctl` open "Notarized Developer ID"; (3) tag v1.6.0 and release with `Dayshade.dmg`, `Dayshade-1.6.0.dmg`, `Dayshade-1.6.0.zip`; (4) curl of `releases/latest/download/Dayshade.dmg` 200, same bytes as the build, quarantined: `stapler validate` and `spctl` pass on DMG and the app inside, version 1.6.0 · commit release: v1.6.0
+- Released: v1.6.0
+
 ### B-021 Replace the website hero's placeholder with a clean desktop mock-up  `P2`
 - Added: 2026-12-21 · source: readiness review; Steff chose a mock-up over her real screenshot
 - Done: 2026-12-21 · evidence: HTML menu bar over the render (Apple logo, Finder menus; Dayshade sun, Wi-Fi, battery, Control Centre, time; no Dock), 12:30 light and 21:30 dark, scales via container units, menus fold at narrow widths; reviewed at 1280 px light and dark and 390 px, and live in light; placeholder comment gone (0 on the live page); rsync checksum dry run lists nothing, `/` 200 · commit 026b107
