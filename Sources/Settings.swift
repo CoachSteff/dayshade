@@ -117,9 +117,22 @@ struct WallSettings: Codable, Equatable {
     private static let key = "settings.v1"
 
     /// Stored values are laid over the defaults, so settings saved by an older version still load.
+    /// With nothing stored (a fresh install) the place comes from the Mac's time zone.
     static func load() -> WallSettings {
         migrateFromThocWall()
-        return decoded(from: UserDefaults.standard.data(forKey: key))
+        guard let data = UserDefaults.standard.data(forKey: key) else { return fresh(zone: TimeZone.current.identifier) }
+        return decoded(from: data)
+    }
+
+    /// The defaults for a fresh install in `zone`. Saved settings never pass through here, so a stored
+    /// blob, even an old one without a place, keeps the Brussels default rather than a guessed one.
+    static func fresh(zone: String) -> WallSettings {
+        var settings = WallSettings()
+        let guess = ZonePlace.forZone(zone)
+        settings.place = guess.place
+        settings.latitude = guess.latitude
+        settings.longitude = guess.longitude
+        return settings
     }
 
     /// Lays the stored JSON over the defaults; missing or unreadable data gives the defaults.

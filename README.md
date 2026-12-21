@@ -92,7 +92,7 @@ The live preview at the top shows every change as you make it.
 - *Appearance*: Auto follows macOS. Light or Dark pins one.
 - *Colour schemes*: Day cycle, or any single scheme kept all day. Select a scheme to edit its name and its nine colours. The built-in schemes can be reset to their originals; your own can be duplicated, exported and deleted. Changing a built-in scheme also changes that part of the day cycle.
 - *Feel*: motion, vibrance, dark mode depth and a paper-like grain.
-- *Time of day*: use your location (approximate, city level, refreshed when your Mac wakes) or search for any place. *Try a time* scrubs through the day; *Play a day* runs through it in a minute.
+- *Time of day*: use your location (approximate, city level, refreshed when your Mac wakes) or search for any place. On first launch the place is the main city of your Mac's time zone (Brussels when the zone is UTC or unknown), found without the network or a location prompt. *Try a time* scrubs through the day; *Play a day* runs through it in a minute.
 
 **Logos** and **Bars**
 Every item is a zone on a 24 × 16 grid that stands for your main screen. Violet is the selected item, grey your other items, and a tint marks items from the other pane (teal for bars, blue for logos), so you can line them up.

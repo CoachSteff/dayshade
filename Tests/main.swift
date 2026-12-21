@@ -25,6 +25,7 @@ MainActor.assumeIsolated {
     aboutTests()
     updateCheckTests()
     paneTests()
+    zonePlaceTests()
 }
 
 print("\(passes) passed, \(failures) failed")
