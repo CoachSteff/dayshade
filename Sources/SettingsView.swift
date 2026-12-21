@@ -492,14 +492,24 @@ struct ItemRow<Thumb: View>: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            thumb
-                .frame(width: 72, height: 40)
-                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-            VStack(alignment: .leading) {
-                Text(name).lineLimit(1)
-                Text(detail).font(.caption).foregroundStyle(.secondary)
+            // A button, so Tab (with Full Keyboard Access) reaches the row and Space or Return selects it.
+            Button(action: onSelect) {
+                HStack(spacing: 12) {
+                    thumb
+                        .frame(width: 72, height: 40)
+                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                    VStack(alignment: .leading) {
+                        Text(name).lineLimit(1)
+                        Text(detail).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                }
+                .contentShape(Rectangle())
             }
-            Spacer()
+            .buttonStyle(.plain)
+            .onKeyPress(.return) { onSelect(); return .handled }
+            .accessibilityLabel("\(name), \(detail)")
+            .accessibilityAddTraits(selected ? .isSelected : [])
             Toggle("", isOn: $enabled).toggleStyle(.switch).labelsHidden()
             Button(action: onDelete) { Image(systemName: "trash") }.buttonStyle(.borderless)
         }
@@ -546,7 +556,7 @@ struct LogosPane: View {
         }
 
         if !state.settings.logos.isEmpty {
-            Card(title: "Placement", caption: "Violet is the selected logo, grey your other logos, teal your bars. Drag a logo to move it, drag its bottom-right corner to resize it, or drag across empty cells to redraw it.") {
+            Card(title: "Placement", caption: "Violet is the selected logo, grey your other logos, teal your bars. Drag a logo to move it, drag its bottom-right corner to resize it, or drag across empty cells to redraw it. With the grid focused, arrows move it and Shift-arrows resize it.") {
                 ZoneGrid(zones: zones, selected: selectionBinding, aspect: screenAspect(preview)) { id, rect in
                     if let i = state.settings.logos.firstIndex(where: { $0.id == id }) { state.settings.logos[i].rect = rect }
                 }
@@ -633,7 +643,7 @@ struct BarsPane: View {
         }
 
         if !state.settings.bars.isEmpty {
-            Card(title: "Placement", caption: "Violet is the selected bar, grey your other custom bars, teal the menu bar and Dock bars (they follow the system), blue your logos. Drag a custom bar to move it, its bottom-right corner to resize it, or across empty cells to redraw it.") {
+            Card(title: "Placement", caption: "Violet is the selected bar, grey your other custom bars, teal the menu bar and Dock bars (they follow the system), blue your logos. Drag a custom bar to move it, its bottom-right corner to resize it, or across empty cells to redraw it. With the grid focused, arrows move it and Shift-arrows resize it.") {
                 ZoneGrid(zones: zones, selected: selectionBinding, aspect: screenAspect(preview)) { id, rect in
                     if let i = state.settings.bars.firstIndex(where: { $0.id == id }) { state.settings.bars[i].rect = rect }
                 }

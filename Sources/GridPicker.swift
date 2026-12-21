@@ -23,12 +23,13 @@ struct ZoneGrid: View {
 
     private let cols = GridRect.cols, rows = GridRect.rows
 
-    private struct Cells { var c, r, w, h: Int }
+    private typealias Cells = GridCells
     private enum Drag { case move(UUID, Int, Int, Cells), resize(UUID, Cells), draw(UUID, Int, Int), none }
     private enum Hit { case zone(GridZone, corner: Bool), locked(GridZone), empty }
 
     @State private var drag: Drag?
     @State private var hover: Hit?
+    @FocusState private var focused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -55,6 +56,26 @@ struct ZoneGrid: View {
                     })
             }
             .aspectRatio(aspect, contentMode: .fit)
+            .focusable()
+            .focused($focused)
+            .onKeyPress(keys: [.leftArrow, .rightArrow, .upArrow, .downArrow], phases: [.down, .repeat]) { press in
+                arrow(press.key, resize: press.modifiers.contains(.shift)) ? .handled : .ignored
+            }
+            .accessibilityElement()
+            .accessibilityLabel(selectedZone.map { "\($0.label), placement grid" } ?? "Placement grid")
+            .accessibilityValue(selectedZone.map(GridPlacement.spokenValue) ?? "Nothing selected")
+            .accessibilityActions {
+                if let z = selectedZone, z.kind == .editable {
+                    Button("Move left") { step(dc: -1) }
+                    Button("Move right") { step(dc: 1) }
+                    Button("Move up") { step(dr: -1) }
+                    Button("Move down") { step(dr: 1) }
+                    Button("Make wider") { step(dw: 1) }
+                    Button("Make narrower") { step(dw: -1) }
+                    Button("Make taller") { step(dh: 1) }
+                    Button("Make shorter") { step(dh: -1) }
+                }
+            }
 
             HStack {
                 Text(footer).font(.callout).foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
@@ -152,6 +173,7 @@ struct ZoneGrid: View {
 
     private func dragChanged(_ v: DragGesture.Value, _ cw: CGFloat, _ ch: CGFloat) {
         if drag == nil {
+            focused = true
             let (sc, sr) = cell(v.startLocation, cw, ch)
             switch hit(v.startLocation, cw, ch) {
             case let .zone(z, corner):
@@ -168,10 +190,9 @@ struct ZoneGrid: View {
         let (pc, pr) = cell(v.location, cw, ch)
         switch drag {
         case let .move(id, sc, sr, o):
-            let c = max(0, min(cols - o.w, o.c + pc - sc)), r = max(0, min(rows - o.h, o.r + pr - sr))
-            onChange(id, .cells(c, r, o.w, o.h))
+            onChange(id, GridPlacement.moved(o, dc: pc - sc, dr: pr - sr).rect)
         case let .resize(id, o):
-            onChange(id, .cells(o.c, o.r, max(1, min(cols - o.c, pc - o.c + 1)), max(1, min(rows - o.r, pr - o.r + 1))))
+            onChange(id, GridPlacement.sized(o, w: pc - o.c + 1, h: pr - o.r + 1).rect)
         case let .draw(id, sc, sr):
             onChange(id, .cells(min(sc, pc), min(sr, pr), abs(sc - pc) + 1, abs(sr - pr) + 1))
         default:
@@ -181,15 +202,29 @@ struct ZoneGrid: View {
 
     /// Moves a zone to an edge or the centre, keeping its size and a one-cell margin.
     private func snap(_ z: GridZone, _ fx: Double, _ fy: Double) {
-        let c = cells(z.rect)
-        func place(_ f: Double, _ free: Int) -> Int { f == 0 ? min(1, free) : f == 1 ? max(0, free - 1) : free / 2 }
-        onChange(z.id, .cells(place(fx, cols - c.w), place(fy, rows - c.h), c.w, c.h))
+        onChange(z.id, GridPlacement.snapped(cells(z.rect), fx, fy).rect)
     }
 
-    private func cells(_ g: GridRect) -> Cells {
-        let c = Int((g.x * Double(cols)).rounded()), r = Int((g.y * Double(rows)).rounded())
-        return Cells(c: c, r: r, w: max(1, Int((g.w * Double(cols)).rounded())), h: max(1, Int((g.h * Double(rows)).rounded())))
+    /// Arrows move the selected zone one cell; Shift-arrows resize it from the bottom-right corner.
+    private func arrow(_ key: KeyEquivalent, resize: Bool) -> Bool {
+        guard let z = selectedZone, z.kind == .editable else { return false }
+        let (dx, dy) = switch key {
+        case .leftArrow: (-1, 0)
+        case .rightArrow: (1, 0)
+        case .upArrow: (0, -1)
+        default: (0, 1)
+        }
+        if resize { step(dw: dx, dh: dy) } else { step(dc: dx, dr: dy) }
+        return true
     }
+
+    private func step(dc: Int = 0, dr: Int = 0, dw: Int = 0, dh: Int = 0) {
+        guard let z = selectedZone else { return }
+        let rect = GridPlacement.step(z, dc: dc, dr: dr, dw: dw, dh: dh)
+        if rect != z.rect { onChange(z.id, rect) }
+    }
+
+    private func cells(_ g: GridRect) -> Cells { GridPlacement.cells(g) }
 
     private func cell(_ p: CGPoint, _ cw: CGFloat, _ ch: CGFloat) -> (Int, Int) {
         (max(0, min(cols - 1, Int(p.x / cw))), max(0, min(rows - 1, Int(p.y / ch))))

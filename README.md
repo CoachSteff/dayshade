@@ -93,6 +93,7 @@ Every item is a zone on a 24 × 16 grid that stands for your main screen. Violet
 - Drag its bottom-right corner to resize it.
 - Drag across empty cells to redraw the selected zone.
 - The pointer shows which of these a drag will do.
+- With the keyboard, select an item in the list (Tab with Full Keyboard Access, then Space or Return), Tab to the grid, and use the arrow keys to move it one cell or Shift and the arrow keys to resize it one cell; VoiceOver offers the same moves as actions and reads each position and size.
 
 Menu bar strips and Dock shelves follow the real menu bar and Dock, so they can be selected but not moved. A Dock shelf hides while the Dock hides itself.
 

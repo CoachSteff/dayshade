@@ -20,6 +20,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Testing aid: `-snapshotSettings out.png -settingsPane logos` saves a picture of Settings and quits.
         if let out = UserDefaults.standard.string(forKey: "snapshotSettings") {
             state.persist = false
+            // With `-forceAppearance`, draw the Settings window itself in that appearance too.
+            if let forced = UserDefaults.standard.string(forKey: "forceAppearance") {
+                NSApp.appearance = NSAppearance(named: forced == "dark" ? .darkAqua : .aqua)
+            }
             openSettings()
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                 func scrollers(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrollers) }
