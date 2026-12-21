@@ -7,6 +7,16 @@ last_groomed: 2026-12-15
 
 ## Doing
 ## Ready
+### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
+- Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
+- Done when:
+  1. A fresh install (no `settings.v1`) starts with a manual place derived from `TimeZone.current` (the zone's main city and its coordinates), not Brussels; existing saved settings are unchanged.
+  2. The mapping lives outside the views and `Tests/` covers at least Europe/Brussels, Europe/London, America/New_York, Asia/Tokyo, Australia/Sydney, and an unknown zone falling back to Brussels.
+  3. No network and no location prompt are needed for it; the user can still switch to "Use my location" or search.
+  4. Checked by launching with an empty defaults domain under `TZ=America/New_York` (or equivalent) and seeing New York in Settings › Colours › Time of day; README mentions the default.
+  5. `./build.sh` 0 warnings, `./test.sh` passes.
+- Notes: `Sources/Settings.swift:103-104` defaults to Brussels; macOS ships no zone-to-coordinate table, so a small built-in table of zone main cities is expected.
+
 ### B-027 Open each Settings pane at its top  `P2`
 - Added: 2026-12-21 · source: B-022 test on macOS 15
 - Done when: after scrolling any pane to the bottom, selecting another pane shows it from its first card; checked Colours->Logos, Logos->General, General->Colours on a real window capture; `./test.sh` passes.
@@ -18,12 +28,6 @@ last_groomed: 2026-12-15
 - Notes: `SettingsPane.title` is `rawValue.capitalized`.
 
 ## Open
-### B-029 Pick the user's place on first launch instead of Brussels  `P3`
-- Added: 2026-12-21 · source: B-022 test on macOS 15
-- Done when: (not yet defined) needs Steff's choice: ask for location on first launch, derive a place from the time zone, or show a one-time note pointing to Time of day.
-- Notes: `Sources/Settings.swift:103-104` defaults to Brussels; automatic location untestable in a VM.
-- Checked: 2026-12-21
-
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
 - Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
