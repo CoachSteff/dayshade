@@ -20,13 +20,6 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
 - Sprint: 261221-strong-cherry · worker: 261221-copper-ocean · attempt: 1 · model: claude-sonnet-5-5 · branch b-034
 
-### B-035 Update the website for opt-in update checks and Homebrew  `P2`
-- Added: 2026-12-21 · source: Steff
-- Done when: (1) the download section shows `brew install --cask coachsteff/tap/dayshade` beside the DMG download, with a copy button that copies exactly that line (checked by a click in a local preview); (2) any website text about update checks says they are off by default and opt-in (`grep -ri update website/` reviewed); (3) local preview of `website/` checked in light and dark at desktop and phone width, screenshots reviewed; (4) after the tap is public: `tools/deploy-website.sh` succeeds and `--check` confirms live equals `website/`. In this run (1) to (3) only; (4) waits on Steff publishing the tap and the release.
-- Notes: after B-033 and B-034; the brew line must not go live before the tap works.
-- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
-- Sprint: 261221-strong-cherry · worker: 261221-plain-pond · attempt: 1 · model: claude-sonnet-5-5 · branch b-035
-
 ### B-036 Let the user choose their own keyboard shortcuts  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when: (1) Settings › General has a shortcut recorder for *Hide desktop icons* (today fixed at ⌃⌥⌘P), default ⌃⌥⌘P, with a clear button that leaves it unset; Esc while recording cancels and keeps the old value; (2) a recorded combination works system-wide through the existing Carbon `HotKey` (re-registered on change, no Accessibility permission) and the menu item shows it as its key equivalent; (3) a combination without ⌘, ⌃ or ⌥, or one `RegisterEventHotKey` refuses (e.g. held by another app), is rejected with a visible message and the old value stays registered; (4) the choice survives a restart, settings saved before this version load as ⌃⌥⌘P, a cleared shortcut stays cleared; tests cover encoding, display string and the load; (5) README updated; `./test.sh` passes; `-snapshotSettings -settingsPane general` in light and dark reviewed, plus a live check under the desktop lock that the recorded combination toggles the desktop icons.
@@ -85,6 +78,15 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 
 ## Blocked
+### B-035 Update the website for opt-in update checks and Homebrew  `P2`
+- Added: 2026-12-21 · source: Steff
+- Done when: (1) the download section shows `brew install --cask coachsteff/tap/dayshade` beside the DMG download, with a copy button that copies exactly that line (checked by a click in a local preview); (2) any website text about update checks says they are off by default and opt-in (`grep -ri update website/` reviewed); (3) local preview of `website/` checked in light and dark at desktop and phone width, screenshots reviewed; (4) after the tap is public: `tools/deploy-website.sh` succeeds and `--check` confirms live equals `website/`. In this run (1) to (3) only; (4) waits on Steff publishing the tap and the release.
+- Notes: after B-033 and B-034; the brew line must not go live before the tap works.
+- Promoted: 2026-12-21 · by: session 261221-deep-clay · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261221-plain-pond · attempt: 1 · model: claude-sonnet-5-5 · branch b-035
+- Evidence (lead, 2026-12-21): (1) website/index.html:195-196 shows the brew line with a Copy button; worker read 43 bytes, exactly the command, from the clipboard after a click; (2) the only update text, index.html:197, says off by default and opt-in under Settings › General (the toggle is in GeneralPane, SettingsView.swift:800); (3) lead viewed desktop/phone light/dark captures in sprint session data `b-035/`; merged at the B-035 merge commit, `./test.sh` 455 passed.
+- Blocked: (4) waits on Steff publishing the tap (B-034) and the v1.9.0 release; then run `tools/deploy-website.sh`. Do not deploy before the tap is public.
+
 ## Done
 ### B-029 Pick the user's place from the time zone on first launch instead of Brussels  `P3`
 - Added: 2026-12-21 · source: B-022 test on macOS 15; Steff chose the time zone (2026-12-21)
