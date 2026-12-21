@@ -6,6 +6,8 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-21
+
 ### Added
 
 - Update notice: once a day (on by default, switch in Settings › General) and from *Check for Updates…* in the menu, Dayshade asks GitHub for the latest release and shows *Update to x.y.z available…* in the menu and in Settings › About when it is newer; it opens the release page and never downloads or installs anything (B-020).
@@ -119,7 +121,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/CoachSteff/dayshade/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/CoachSteff/dayshade/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/CoachSteff/dayshade/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/CoachSteff/dayshade/compare/v1.4.0...v1.4.1

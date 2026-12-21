@@ -47,6 +47,7 @@ last_groomed: 2026-12-15
 - Started: 2026-12-21
 - Sprint: 261221-sharp-gem · worker: 261221-wise-swan · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) cause: sidebar labels draw black and rely on the window server's `vibrantColorMatrix` filter, which `cacheDisplay` skips; `Sources/App.swift` snapshot branch applies each filter's matrix to the cached pixels; lead compared after-sidebar-dark with a `screencapture -l` of the real dark window on Opus: all names white, About selected blue with white text (real window adds a faint glass tint); (2) light sidebar byte-equal before and after (cmp, lead); (3) about and general page snapshots byte-equal in light and dark (cmp, lead); (4) after merge `./build.sh` 0 warnings, `./test.sh` 199/199, dark sidebar from main byte-equal to the worker's · commit acf22ee, merge on main
+- Released: v1.7.0
 
 ### B-020 Tell the user in the app when a newer version is out  `P2`
 - Added: 2026-12-21 · source: Steff (decision: update notice in the app)
@@ -68,6 +69,7 @@ last_groomed: 2026-12-15
 - Sprint: 261221-sharp-gem · worker: 261221-fleet-slate · attempt: 1 · model: claude-opus-5-5
 - Done: 2026-12-21 · evidence: (1) `Sources/UpdateCheck.swift` (AppVersion, UpdateCheck.isDue, UpdateBackend seam), `Tests/UpdateCheckTests.swift`; (2) one GET with User-Agent and 15 s timeout, ephemeral session, failures give no notice (read in the diff); (3) lead saw the live-API menu capture with "Update to 1.6.0 available…" (run as 1.5.0) and the About card with View Release on Opus; (4) General "Check for updates automatically" on, `WallSettings.checkForUpdates` default true, old settings load with it on (tests); (5) README "Update check" section and the two launch arguments; (6) About light/dark with and without update, General light/dark, menu captures under the desktop lock, defaults restored; (7) after merge `./build.sh` 0 warnings, `./test.sh` 199/199 · commit f3990fb, merge on main
 - Notes: a manual "Check for Updates…" reports "Could not check" in an alert; only the automatic check is silent on failure (accepted by the lead).
+- Released: v1.7.0
 
 ### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-21 · source: Steff
@@ -88,6 +90,7 @@ last_groomed: 2026-12-15
 - Sprint: 261221-sharp-gem · worker: 261221-focal-orbit · attempt: 1 · model: claude-sonnet-5-5
 - Review: 2026-12-21 lead checked (1)-(5): footer `.designed-by` last, svg path equal to the snippet; mark file byte-equal to designed-by-coachsteff; sentence and pill link; renders over http at 1280 light/dark and 390 show mark and wordmark in ink; no remote src/url(); `./test.sh` 134/134 after merge. (6) deployed under Steff's grant with `tools/deploy-website.sh`: live in step, live page has the `.designed-by` link, `img/coachsteff-mark.svg` 200.
 - Done: 2026-12-21 · evidence: see Review line · commit 4b2ee0b, merge b787e2f
+- Released: v1.7.0
 
 ### B-019 Offer the download on the website, with build from source for developers  `P1`
 - Added: 2026-12-21 · source: Steff (decision: both)
