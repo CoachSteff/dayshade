@@ -16,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private lazy var location = LocationService(state: state)
     private lazy var updates = UpdateChecker.forApp()
     private var updateTimer: Timer?
-    private lazy var hotKey = HotKey { [weak self] in self?.state.presenting.toggle() }
+    private lazy var hotKey = HotKey(id: 1) { [weak self] in self?.state.presenting.toggle() }
 
     func applicationDidFinishLaunching(_ note: Notification) {
         applyAppearance(animated: false)
@@ -105,6 +105,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         buildMenu()
         state.onSettingsChange = { [weak self] in self?.applySettings() }
         state.onPresentingChange = { [weak self] in self?.applyPresenting() }
+        state.onRecordingChange = { [weak self] in self?.applyShortcuts() }
+        state.registerPresentingKey = { [weak self] in self?.hotKey.set($0) ?? noErr }
         // Testing aid: `-presenting YES` starts with the desktop icons covered.
         state.presenting = UserDefaults.standard.bool(forKey: "presenting")
         applySettings()
@@ -155,9 +157,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private var lastLoginOverlays: [Bool] = []
 
+    /// Registers the saved shortcut, or none while Settings records one. If macOS refuses the saved one
+    /// (another app holds it), Settings says so; the setting stays, so it works again after a relaunch.
+    private func applyShortcuts() {
+        let key = state.recordingShortcut ? .unset : state.settings.presentingKey
+        if let problem = Shortcut.problem(status: hotKey.set(key)) {
+            state.shortcutMessage = problem.message(for: key.display())
+        }
+    }
+
     private func applySettings() {
         statusItem?.isVisible = state.settings.showMenuIcon
-        if state.settings.presentingShortcut { hotKey.register() } else { hotKey.unregister() }
+        applyShortcuts()
         checkForUpdatesIfDue()
         let login = [state.settings.loginScreenLogos, state.settings.loginScreenBars]
         if state.settings.syncSystemWallpaper {
@@ -359,8 +370,8 @@ extension AppDelegate: NSMenuDelegate {
         menu.addItem(.separator())
 
         let hide = item("Hide Desktop Icons", #selector(togglePresenting), on: state.presenting,
-                        key: state.settings.presentingShortcut ? "p" : "")
-        hide.keyEquivalentModifierMask = [.control, .option, .command]
+                        key: state.settings.presentingKey.menuKeyEquivalent())
+        hide.keyEquivalentModifierMask = state.settings.presentingKey.flags
         menu.addItem(.separator())
 
         let schemes = NSMenu()
@@ -380,31 +391,63 @@ extension AppDelegate: NSMenuDelegate {
 }
 
 /// A system-wide shortcut through Carbon's hot key API, which needs no Accessibility permission.
+/// One instance per action, each with its own hot key `id` under the signature "DYSH".
 @MainActor
 final class HotKey {
     private var ref: EventHotKeyRef?
     private var handler: EventHandlerRef?
+    private let id: UInt32
     private let action: () -> Void
+    /// The shortcut registered now; `.unset` when none is.
+    private(set) var current = Shortcut.unset
 
-    init(action: @escaping () -> Void) { self.action = action }
-
-    func register() {
-        guard ref == nil else { return }
-        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, _, me in
-            // Carbon delivers hot keys on the main run loop.
-            MainActor.assumeIsolated { Unmanaged<HotKey>.fromOpaque(me!).takeUnretainedValue().action() }
-            return noErr
-        }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handler)
-        let id = EventHotKeyID(signature: OSType(0x4459_5348), id: 1)  // "DYSH"
-        RegisterEventHotKey(UInt32(kVK_ANSI_P), UInt32(controlKey | optionKey | cmdKey), id,
-                            GetApplicationEventTarget(), 0, &ref)
+    init(id: UInt32, action: @escaping () -> Void) {
+        self.id = id
+        self.action = action
     }
 
-    func unregister() {
+    /// Registers `shortcut` in place of the current one (`.unset` for none). If macOS refuses it, the current
+    /// one is registered again and the error comes back; `noErr` otherwise.
+    @discardableResult
+    func set(_ shortcut: Shortcut) -> OSStatus {
+        guard shortcut != current else { return noErr }
+        let previous = current
+        unregister()
+        guard shortcut.isSet else { return noErr }
+        let status = register(shortcut)
+        if status != noErr, previous.isSet, previous != shortcut { register(previous) }
+        return status
+    }
+
+    @discardableResult
+    private func register(_ shortcut: Shortcut) -> OSStatus {
+        if handler == nil {
+            var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+            InstallEventHandler(GetApplicationEventTarget(), { _, event, me in
+                var hit = EventHotKeyID()
+                GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+                                  nil, MemoryLayout<EventHotKeyID>.size, nil, &hit)
+                // Carbon delivers hot keys on the main run loop.
+                return MainActor.assumeIsolated {
+                    let hotKey = Unmanaged<HotKey>.fromOpaque(me!).takeUnretainedValue()
+                    // Every handler sees every Dayshade hot key; act only on our own id.
+                    guard hit.signature == HotKey.signature, hit.id == hotKey.id else { return OSStatus(eventNotHandledErr) }
+                    hotKey.action()
+                    return noErr
+                }
+            }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handler)
+        }
+        let status = RegisterEventHotKey(shortcut.keyCode, shortcut.modifiers, EventHotKeyID(signature: Self.signature, id: id),
+                                         GetApplicationEventTarget(), 0, &ref)
+        if status == noErr { current = shortcut } else { ref = nil }
+        return status
+    }
+
+    private func unregister() {
         if let ref { UnregisterEventHotKey(ref) }
-        if let handler { RemoveEventHandler(handler) }
         ref = nil
-        handler = nil
+        current = .unset
     }
+
+    nonisolated static let signature = OSType(0x4459_5348)  // "DYSH"
 }

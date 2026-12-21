@@ -749,6 +749,66 @@ struct BarThumb: View {
 
 // MARK: - General
 
+/// A row that records a system-wide shortcut: click, then press the combination. Esc cancels and keeps the old
+/// one; the ✕ button leaves the action without a shortcut. `record` checks and saves (see `WallState`).
+struct ShortcutRecorder: View {
+    var title: String
+    var shortcut: Shortcut
+    @Binding var recording: Bool
+    var message: String?
+    var suggestion: Shortcut? = nil         // shown as a hint while no shortcut is set
+    var record: (Shortcut) -> Void
+    var clear: () -> Void
+    @State private var monitor: Any?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(title)
+                Spacer(minLength: 12)
+                Button { recording.toggle() } label: {
+                    Text(recording ? "Type shortcut…" : shortcut.isSet ? shortcut.display() : "Record Shortcut")
+                        .monospacedDigit()
+                        .frame(minWidth: 110)
+                }
+                .help(recording ? "Press the new combination, or Esc to keep the old one." : "Click to record a new shortcut.")
+                if shortcut.isSet && !recording {
+                    Button("Clear Shortcut", systemImage: "xmark.circle.fill", action: clear)
+                        .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(.secondary)
+                        .help("Remove this shortcut")
+                }
+            }
+            if let message {
+                Text(message).font(.callout).foregroundStyle(.red)
+            } else if let suggestion, !shortcut.isSet, !recording {
+                Text("Off until you record one. \(suggestion.display()) is a good choice.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+        }
+        .onChange(of: recording) { _, on in on ? start() : stop() }
+        .onDisappear { recording = false; stop() }
+    }
+
+    private func start() {
+        stop()
+        monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            let flags = event.modifierFlags.intersection([.command, .control, .option, .shift])
+            if event.keyCode == Shortcut.escape && flags.isEmpty {
+                recording = false
+            } else {
+                record(Shortcut(keyCode: UInt32(event.keyCode), flags: flags))
+                recording = false
+            }
+            return nil
+        }
+    }
+
+    private func stop() {
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+    }
+}
+
 struct GeneralPane: View {
     @Bindable var state: WallState
     var exportFrame: () -> Void
@@ -769,7 +829,10 @@ struct GeneralPane: View {
 
         Card(title: "Presenting") {
             Toggle("Hide desktop icons", isOn: $state.presenting)
-            Toggle("Keyboard shortcut ⌃⌥⌘P", isOn: $state.settings.presentingShortcut)
+            ShortcutRecorder(title: "Keyboard shortcut", shortcut: state.settings.presentingKey,
+                             recording: $state.recordingShortcut, message: state.shortcutMessage,
+                             suggestion: .presentingSuggestion,
+                             record: { state.recordPresentingKey($0) }, clear: state.clearPresentingKey)
             Text("Covers the files on your desktop with the plain wallpaper, logos and bars, on every display, for meetings and screen sharing. Windows, the menu bar and the Dock stay on top. Quitting Dayshade always brings the icons back.")
                 .font(.callout).foregroundStyle(.secondary)
         }

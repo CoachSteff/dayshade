@@ -15,6 +15,16 @@ final class WallState {
     var presenting = false {
         didSet { if presenting != oldValue { onPresentingChange?() } }
     }
+    /// True while Settings records a shortcut: the hot keys are off, so pressing the current one records it.
+    var recordingShortcut = false {
+        didSet { if recordingShortcut != oldValue { onRecordingChange?() } }
+    }
+    /// Why the last recorded (or saved) shortcut could not be used; shown under the recorder.
+    var shortcutMessage: String?
+    /// Registers a shortcut for *Hide desktop icons* and returns `RegisterEventHotKey`'s status. On an error the
+    /// previously registered one must still be registered. Set by the app; tests set their own.
+    @ObservationIgnored var registerPresentingKey: ((Shortcut) -> OSStatus)?
+    @ObservationIgnored var onRecordingChange: (() -> Void)?
     @ObservationIgnored var onSettingsChange: (() -> Void)?
     @ObservationIgnored var onPresentingChange: (() -> Void)?
     @ObservationIgnored var persist = true
@@ -54,6 +64,25 @@ final class WallState {
         if old.appearance != settings.appearance { applyDark(animated: true) }
         if persist { settings.save() }
         onSettingsChange?()
+    }
+
+    /// Takes a recorded shortcut for *Hide desktop icons*. One without ⌘, ⌃ or ⌥, or one macOS refuses, leaves the
+    /// old value in place and sets `shortcutMessage`. Returns whether it was taken.
+    @discardableResult
+    func recordPresentingKey(_ key: Shortcut) -> Bool {
+        let problem = key.problem ?? Shortcut.problem(status: registerPresentingKey?(key) ?? noErr)
+        if let problem {
+            shortcutMessage = problem.message(for: key.display())
+            return false
+        }
+        shortcutMessage = nil
+        settings.presentingKey = key
+        return true
+    }
+
+    func clearPresentingKey() {
+        shortcutMessage = nil
+        settings.presentingKey = .unset
     }
 
     /// Runs 24 hours of colour in one minute.
