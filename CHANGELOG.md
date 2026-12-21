@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Changed
+
+- The daily automatic update check is now opt-in and off by default; existing users are switched off once, and a choice to turn it on afterwards is kept (B-033)
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

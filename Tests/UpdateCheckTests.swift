@@ -140,11 +140,25 @@ private func json(_ tag: String, _ url: String = "https://github.com/CoachSteff/
     sim.fetchLatest(userAgent: "x") { simulated = $0.flatMap(UpdateCheck.release(from:)) }
     check(simulated?.version == AppVersion("9.9.9"), "simulated latest version parses like a real answer")
 
-    // Settings: on by default, and older saved settings load with it on.
-    check(WallSettings().checkForUpdates, "automatic check is on by default")
+    // Settings: opt-in. Off for fresh installs and for every blob saved before the schema version; the switch-off runs once.
+    check(!WallSettings().checkForUpdates, "automatic check is off by default")
+    check(!WallSettings.fresh(zone: "Europe/Brussels").checkForUpdates, "fresh install: off")
+    check(!WallSettings.decoded(from: nil).checkForUpdates, "nothing stored: off")
     let old = Data(#"{"scheme": "cycle", "motion": 0.5}"#.utf8)
     let loaded = WallSettings.decoded(from: old)
-    check(loaded.checkForUpdates && loaded.motion == 0.5, "settings saved before the toggle existed load with it on")
+    check(!loaded.checkForUpdates && loaded.motion == 0.5, "settings saved before the toggle existed load with it off")
+    let oldOn = Data(#"{"motion": 0.5, "checkForUpdates": true}"#.utf8)
+    let switched = WallSettings.decoded(from: oldOn)
+    check(!switched.checkForUpdates && switched.motion == 0.5, "an old blob holding true is switched off")
+    check(switched.schemaVersion == WallSettings.currentSchema, "the switch-off stamps the schema version")
+    // Turn it on afterwards, save, restart (load again): it stays on, and loading again never switches it off.
+    var on = switched; on.checkForUpdates = true
+    let saved = try! JSONEncoder().encode(on)
+    let restarted = WallSettings.decoded(from: saved)
+    check(restarted.checkForUpdates, "turned on after the switch-off: kept across a restart")
+    check(WallSettings.decoded(from: try! JSONEncoder().encode(restarted)).checkForUpdates, "and across every restart after that")
     var off = WallSettings(); off.checkForUpdates = false
     check(!WallSettings.decoded(from: try! JSONEncoder().encode(off)).checkForUpdates, "turning it off is kept")
+    var freshOn = WallSettings(); freshOn.checkForUpdates = true
+    check(WallSettings.decoded(from: try! JSONEncoder().encode(freshOn)).checkForUpdates, "a fresh install that turns it on keeps it")
 }

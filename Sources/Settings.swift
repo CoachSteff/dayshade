@@ -112,7 +112,10 @@ struct WallSettings: Codable, Equatable {
     var syncSystemWallpaper = false
     var loginScreenLogos = false     // only used by the system wallpaper sync
     var loginScreenBars = false
-    var checkForUpdates = true       // once a day, asks GitHub for the latest release; a notice only
+    var checkForUpdates = false      // opt-in: once a day, asks GitHub for the latest release; a notice only
+    /// Marks which one-time migrations a saved blob has been through. Absent in blobs saved before 1.9.0 (read as 0).
+    var schemaVersion = WallSettings.currentSchema
+    static let currentSchema = 1     // 1: the automatic update check became opt-in and was switched off once
 
     private static let key = "settings.v1"
 
@@ -144,6 +147,9 @@ struct WallSettings: Codable, Equatable {
               var merged = try? JSONSerialization.jsonObject(with: defaultsData) as? [String: Any]
         else { return fallback }
         merged.merge(stored) { _, new in new }
+        // One-time switch-off (B-033): a blob without a schema version predates the opt-in, so the check goes off
+        // once. The version is stamped here, so a later choice to turn it on is kept.
+        if stored["schemaVersion"] == nil { merged["checkForUpdates"] = false; merged["schemaVersion"] = currentSchema }
         // Before schemes became a list there was one "custom" palette; keep it.
         if stored["schemes"] == nil, let old = stored["custom"] as? [String],
            var list = merged["schemes"] as? [[String: Any]] {
