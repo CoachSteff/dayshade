@@ -29,7 +29,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 func scrollers(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrollers) }
                 let content = self?.settingsWindow?.contentView
                 let views = content.map { scrollers($0).compactMap(\.documentView) } ?? []
-                let page = UserDefaults.standard.bool(forKey: "snapshotSidebar")
+                let sidebar = UserDefaults.standard.bool(forKey: "snapshotSidebar")
+                let page = sidebar
                     ? views.min { $0.bounds.width < $1.bounds.width }
                     : views.max { $0.bounds.width * $0.bounds.height < $1.bounds.width * $1.bounds.height }
                 // `-snapshotScale 2` renders at twice the point size, for sharp pictures on Retina screens.
@@ -41,6 +42,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                                               colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) {
                     rep.size = view.bounds.size
                     view.cacheDisplay(in: view.bounds, to: rep)
+                    // Sidebar labels are vibrant: their layers carry a colour matrix that the window server applies on
+                    // screen and cacheDisplay skips, so dark labels came out black. Apply each matrix to the pixels here.
+                    // Sidebar only: the page snapshot stays as it was.
+                    func vibrant(_ v: NSView) -> [(CGRect, [Float])] {
+                        (v.layer?.sublayers ?? []).compactMap { layer -> (CGRect, [Float])? in
+                            guard let filter = layer.filters?.first as? NSObject,
+                                  filter.value(forKey: "name") as? String == "vibrantColorMatrix",
+                                  let value = filter.value(forKey: "inputColorMatrix") as? NSValue else { return nil }
+                            var m = [Float](repeating: 0, count: 20)
+                            m.withUnsafeMutableBytes { value.getValue($0.baseAddress!, size: $0.count) }
+                            return (v.convert(layer.frame, to: view).insetBy(dx: -2, dy: -2), m)
+                        } + v.subviews.flatMap(vibrant)
+                    }
+                    if sidebar, let data = rep.bitmapData {
+                        for (rect, m) in vibrant(view) {
+                            let top = view.isFlipped ? rect.minY : view.bounds.height - rect.maxY
+                            let rows = max(0, Int(top) * scale)..<min(rep.pixelsHigh, Int((top + rect.height).rounded(.up)) * scale)
+                            let cols = max(0, Int(rect.minX) * scale)..<min(rep.pixelsWide, Int(rect.maxX.rounded(.up)) * scale)
+                            for y in rows { for x in cols {
+                                let p = data + y * rep.bytesPerRow + x * 4   // RGBA, premultiplied
+                                let a = Float(p[3]) / 255
+                                guard a > 0 else { continue }
+                                let c = (0..<3).map { Float(p[$0]) / 255 / a }
+                                for i in 0..<3 {
+                                    let v = m[i * 5] * c[0] + m[i * 5 + 1] * c[1] + m[i * 5 + 2] * c[2] + m[i * 5 + 3] * a + m[i * 5 + 4]
+                                    p[i] = UInt8((min(1, max(0, v)) * a * 255).rounded())
+                                }
+                            } }
+                        }
+                    }
                     // Lay it on the window background, so text drawn on a clear page stays readable.
                     var background = CGColor(gray: 1, alpha: 1)
                     view.effectiveAppearance.performAsCurrentDrawingAppearance {
