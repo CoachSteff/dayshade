@@ -89,10 +89,12 @@ Click the sun-on-the-horizon icon in the menu bar for:
 - **Check for Updates…**: asks GitHub now and tells you whether a newer release is out
 - today's sunrise and sunset, and where the sun is now
 - **Hide Desktop Icons**: presenting mode. The wallpaper, logos and bars cover the files on your desktop, on every display, including one you plug in while it's on. Clicks on the desktop do nothing, so the hidden files can't be opened by accident; windows, the menu bar and the Dock work as usual. The menu bar sun turns solid while it's on. Turn it off, or quit Dayshade, and the icons are back. It never touches Finder or your macOS settings, and it always starts off.
-- **Colour Scheme**: switch schemes without opening Settings
+- **Colour Scheme**: switch schemes without opening Settings; *Next Colour Scheme* at its top steps to the next one
 - **Pause Animation**, **Show Logos and Bars**
 - **Preview a Whole Day**: 24 hours of colour in one minute
-- **Settings…** (⌘,)
+- **Settings…** (⌘, unless you record another shortcut for it)
+
+A shortcut recorded in Settings › General › Keyboard shortcuts shows next to its item.
 
 If you hide the menu bar icon, open Dayshade again from Applications to get back to Settings.
 
@@ -118,9 +120,9 @@ Every item is a zone on a 24 × 16 grid that stands for your main screen. Violet
 Menu bar strips and Dock shelves follow the real menu bar and Dock, so they can be selected but not moved. A Dock shelf hides while the Dock hides itself.
 
 **General**
-Open at login, menu bar icon, *Hide desktop icons* with an optional global keyboard shortcut you record yourself (off by default, ⌃⌥⌘P suggested; no extra permissions needed), pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
+Open at login, menu bar icon, *Hide desktop icons*, optional global keyboard shortcuts you record yourself for *Hide desktop icons*, *Pause animation*, *Next colour scheme* and *Open Settings* (each off by default, ⌃⌥⌘P suggested for the first; no extra permissions needed), pause, frame rate, an *Export Current Frame* button, and *Keep the system wallpaper in step*. That last option saves a still every ten minutes and sets it as your macOS wallpaper, so the lock screen and Mission Control match. It replaces your current wallpaper, so it is off by default. Logos and bars are left off that still unless you turn on *Show logos on the login screen* or *Show bars on the login screen*, so the login and lock screen stay a clean gradient.
 
-To set or change the shortcut, click the button under *Presenting › Keyboard shortcut* and press the new combination; Esc keeps the old one, and ✕ removes it. A shortcut needs ⌘, ⌃ or ⌥, so it can't fire while you type. If another app or macOS already uses the combination, Settings says so and the old shortcut stays. The menu shows the current shortcut next to *Hide Desktop Icons*. If you had the old ⌃⌥⌘P switch on, you keep ⌃⌥⌘P; if it was off, there is still no shortcut until you record one.
+To set or change a shortcut, click its button under *Keyboard shortcuts* and press the new combination; Esc keeps the old one, and ✕ removes it. A shortcut needs ⌘, ⌃ or ⌥, so it can't fire while you type. If another app or macOS already uses the combination, Settings says so and the old shortcut stays. A combination can belong to one action only: recording one that another action has names that action and changes nothing, so clear it there first. *Next colour scheme* steps through Day Cycle and then each scheme in the order of the *Colour Scheme* menu, and wraps back to Day Cycle. The menu shows each recorded shortcut next to its item (*Hide Desktop Icons*, *Pause Animation*, *Colour Scheme › Next Colour Scheme*, *Settings…*; Settings… keeps ⌘, when it has none). If you had the old ⌃⌥⌘P switch on, you keep ⌃⌥⌘P for *Hide desktop icons*; if it was off, there is still no shortcut until you record one.
 
 **Updates**
 *Check for updates automatically* is off by default; turn it on if you want the daily check. Existing users were switched off once when this changed. See [Update check](#update-check) below for what it asks and why.

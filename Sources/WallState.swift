@@ -15,15 +15,16 @@ final class WallState {
     var presenting = false {
         didSet { if presenting != oldValue { onPresentingChange?() } }
     }
-    /// True while Settings records a shortcut: the hot keys are off, so pressing the current one records it.
-    var recordingShortcut = false {
+    /// The action whose shortcut Settings records now, nil when none. While it is set every hot key is off, so
+    /// pressing a current shortcut records it rather than running its action.
+    var recordingShortcut: ShortcutAction? {
         didSet { if recordingShortcut != oldValue { onRecordingChange?() } }
     }
-    /// Why the last recorded (or saved) shortcut could not be used; shown under the recorder.
-    var shortcutMessage: String?
-    /// Registers a shortcut for *Hide desktop icons* and returns `RegisterEventHotKey`'s status. On an error the
+    /// Why the last recorded (or saved) shortcut of an action could not be used; shown under its recorder.
+    var shortcutMessages: [ShortcutAction: String] = [:]
+    /// Registers a shortcut for an action and returns `RegisterEventHotKey`'s status. On an error the action's
     /// previously registered one must still be registered. Set by the app; tests set their own.
-    @ObservationIgnored var registerPresentingKey: ((Shortcut) -> OSStatus)?
+    @ObservationIgnored var registerShortcut: ((ShortcutAction, Shortcut) -> OSStatus)?
     @ObservationIgnored var onRecordingChange: (() -> Void)?
     @ObservationIgnored var onSettingsChange: (() -> Void)?
     @ObservationIgnored var onPresentingChange: (() -> Void)?
@@ -66,23 +67,47 @@ final class WallState {
         onSettingsChange?()
     }
 
-    /// Takes a recorded shortcut for *Hide desktop icons*. One without ⌘, ⌃ or ⌥, or one macOS refuses, leaves the
-    /// old value in place and sets `shortcutMessage`. Returns whether it was taken.
+    /// Takes a recorded shortcut for `action`. One without ⌘, ⌃ or ⌥, one another action already has, or one macOS
+    /// refuses leaves every shortcut as it was and sets the action's message. Returns whether it was taken.
     @discardableResult
-    func recordPresentingKey(_ key: Shortcut) -> Bool {
-        let problem = key.problem ?? Shortcut.problem(status: registerPresentingKey?(key) ?? noErr)
+    func recordShortcut(_ key: Shortcut, for action: ShortcutAction) -> Bool {
+        let problem = key.problem.map { $0.message(for: key.display()) }
+            ?? settings.action(holding: key, except: action).map { $0.duplicateMessage(for: key.display()) }
+            ?? Shortcut.problem(status: registerShortcut?(action, key) ?? noErr).map { $0.message(for: key.display()) }
         if let problem {
-            shortcutMessage = problem.message(for: key.display())
+            shortcutMessages[action] = problem
             return false
         }
-        shortcutMessage = nil
-        settings.presentingKey = key
+        shortcutMessages[action] = nil
+        settings[shortcut: action] = key
         return true
     }
 
-    func clearPresentingKey() {
-        shortcutMessage = nil
-        settings.presentingKey = .unset
+    func clearShortcut(for action: ShortcutAction) {
+        shortcutMessages[action] = nil
+        settings[shortcut: action] = .unset
+    }
+
+    /// Steps to the next colour scheme in menu order, wrapping back to Day Cycle.
+    func nextScheme() { settings.scheme = settings.nextScheme }
+
+    /// Which saved shortcut each action should register now: none while Settings records, and none for an action
+    /// whose combination an earlier action in the list already has (only a hand-edited blob can hold that).
+    func shortcutsToRegister() -> [(ShortcutAction, Shortcut)] {
+        ShortcutAction.allCases.map { action in
+            (action, recordingShortcut == nil && duplicateOwner(of: action) == nil ? settings[shortcut: action] : .unset)
+        }
+    }
+
+    /// The text under an action's recorder: why its last recorded or saved shortcut could not be used, or which
+    /// earlier action already has its saved combination.
+    func shortcutMessage(for action: ShortcutAction) -> String? {
+        shortcutMessages[action]
+            ?? duplicateOwner(of: action).map { $0.duplicateMessage(for: settings[shortcut: action].display()) }
+    }
+
+    private func duplicateOwner(of action: ShortcutAction) -> ShortcutAction? {
+        settings.action(holding: settings[shortcut: action]).flatMap { $0 == action ? nil : $0 }
     }
 
     /// Runs 24 hours of colour in one minute.

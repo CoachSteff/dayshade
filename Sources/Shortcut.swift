@@ -158,3 +158,37 @@ struct Shortcut: Codable, Equatable {
         return String(utf16CodeUnits: chars, count: length)
     }
 }
+
+/// The actions that can have a recorded system-wide shortcut, in the order Settings lists them. Each has its own
+/// Carbon hot key id; `presenting` keeps id 1 from before B-037.
+enum ShortcutAction: String, CaseIterable, Identifiable {
+    case presenting, pause, nextScheme, openSettings
+    var id: String { rawValue }
+
+    var hotKeyID: UInt32 {
+        switch self {
+        case .presenting: 1
+        case .pause: 2
+        case .nextScheme: 3
+        case .openSettings: 4
+        }
+    }
+
+    /// The name Settings shows beside the recorder, and the one a duplicate message names.
+    var title: String {
+        switch self {
+        case .presenting: "Hide desktop icons"
+        case .pause: "Pause animation"
+        case .nextScheme: "Next colour scheme"
+        case .openSettings: "Open Settings"
+        }
+    }
+
+    /// Only *Hide desktop icons* has a hint: it used to be the fixed ⌃⌥⌘P switch.
+    var suggestion: Shortcut? { self == .presenting ? .presentingSuggestion : nil }
+
+    /// What Settings says when `shortcut` is recorded for one action while `self` already has it.
+    func duplicateMessage(for shortcut: String) -> String {
+        "\(shortcut) is already the shortcut for \(title). Clear it there first, or choose another combination."
+    }
+}

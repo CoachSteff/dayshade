@@ -816,6 +816,14 @@ struct GeneralPane: View {
     @State private var loginError: String?
     @State private var confirmReset = false
 
+    /// On while this action's recorder records; turning one on ends any other recording.
+    private func recordingBinding(_ action: ShortcutAction) -> Binding<Bool> {
+        Binding(get: { state.recordingShortcut == action },
+                set: { on in
+                    if on { state.recordingShortcut = action } else if state.recordingShortcut == action { state.recordingShortcut = nil }
+                })
+    }
+
     var body: some View {
         Card(title: "Startup and menu bar") {
             Toggle("Open at login", isOn: Binding(get: { loginEnabled }, set: setLogin))
@@ -829,11 +837,19 @@ struct GeneralPane: View {
 
         Card(title: "Presenting") {
             Toggle("Hide desktop icons", isOn: $state.presenting)
-            ShortcutRecorder(title: "Keyboard shortcut", shortcut: state.settings.presentingKey,
-                             recording: $state.recordingShortcut, message: state.shortcutMessage,
-                             suggestion: .presentingSuggestion,
-                             record: { state.recordPresentingKey($0) }, clear: state.clearPresentingKey)
             Text("Covers the files on your desktop with the plain wallpaper, logos and bars, on every display, for meetings and screen sharing. Windows, the menu bar and the Dock stay on top. Quitting Dayshade always brings the icons back.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+
+        Card(title: "Keyboard shortcuts") {
+            ForEach(ShortcutAction.allCases) { action in
+                ShortcutRecorder(title: action.title, shortcut: state.settings[shortcut: action],
+                                 recording: recordingBinding(action), message: state.shortcutMessage(for: action),
+                                 suggestion: action.suggestion,
+                                 record: { state.recordShortcut($0, for: action) },
+                                 clear: { state.clearShortcut(for: action) })
+            }
+            Text("Each works from any app, with no extra permissions, and shows next to its item in the menu bar menu. All are off until you record one; a combination can belong to one action only.")
                 .font(.callout).foregroundStyle(.secondary)
         }
 
