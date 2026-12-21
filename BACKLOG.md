@@ -6,8 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-
-## Ready
 ### B-019 Offer the download on the website, with build from source for developers  `P1`
 - Added: 2026-12-21 · source: Steff (decision: both)
 - Done when:
@@ -16,7 +14,9 @@ last_groomed: 2026-12-15
   3. README Install leads with the download too; light, dark and phone renders reviewed; deployed, live equals `website/`.
 - Notes: after B-018.
 - Promoted: 2026-12-21 · by: 261221-lean-bamboo
+- Started: 2026-12-21 · session 261221-lean-bamboo
 
+## Ready
 ### B-023 Give the website the full "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-21 · source: Steff
 - Done when:
