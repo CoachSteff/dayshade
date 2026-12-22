@@ -1,23 +1,21 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 69
+next_id: 70
 last_groomed: 2026-12-15
 ---
 
 ## Doing
 
-### B-025 Draw vibrant controls in dark page snapshots  `P3`
-- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
-- Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
-- Notes: same cause as B-012 (vibrant layers skipped by `cacheDisplay`); the B-012 fix runs only with `-snapshotSidebar`.
-- Checked: 2026-12-21
-- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-refined-glass · attempt: 1 · model: claude-opus-5-6 · branch b-025
-
-
 ## Ready
 
 ## Open
+### B-069 Keep accent controls in light page snapshots when another app is in front  `P3`
+- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-025 worker
+- Done when: `-snapshotSettings` of a light page with another app frontmost draws toggles and accent buttons in the accent colour, byte-equal to the frontmost picture; dark output unchanged; `./test.sh` passes.
+- Notes: B-025 limited its becomeMain/becomeKey step to dark pages so light output stayed byte-equal; dropping that dark check should fix light too (untested). Today's workaround (project memory): bring the snapshot app to the front via System Events.
+- Checked: 2026-12-22
+
 ### B-068 Add Steff's press photo, location and contact to the press kit once she decides  `P2`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-059 (night round: shipped without them)
 - Done when: per Steff's answers to (1) which photo, (2) whether the photo stays outside CC BY-SA (then README Licence and TRADEMARKS.md name the file as all rights reserved, press use only), (3) a contact link, and (4) whether the bio names her town: the press page and zip follow them, `tools/press-kit.sh --check` and `./test.sh` pass, live after `tools/deploy-website.sh`.
@@ -43,6 +41,15 @@ last_groomed: 2026-12-15
 - Night round 2026-12-22 (worker 261222-neat-creek): 13 more candidates checked, 7 skipped with reasons in listings.md, 6 opened under CoachSteff, all open (lead checked state and author): https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427, https://github.com/gendotnew/macos-apps/pull/401, https://github.com/jeffreyjackson/mac-apps/pull/202, https://github.com/onmyway133/awesome-swiftui/pull/136, https://github.com/abordage/awesome-mac/pull/122, https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165. Still blocked on the five sign-in directories (Steff) and open-source-mac-os-apps (5 stars).
 
 ## Done
+
+### B-025 Draw vibrant controls in dark page snapshots  `P3`
+- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
+- Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
+- Notes: same cause as B-012 (vibrant layers skipped by `cacheDisplay`); the B-012 fix runs only with `-snapshotSidebar`.
+- Checked: 2026-12-21
+- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-refined-glass · attempt: 1 · model: claude-opus-5-6 · branch b-025
+- Done: 2026-12-22 · evidence: cause was not vibrancy but an inactive window (another app in front draws accent controls grey). Sources/App.swift snapshot branch makes the Settings window main and key 0.5 s before the picture, dark pages only, without taking focus. Lead reviewed (Opus) the dark general page with another app in front: toggles, segmented control and Record Shortcut / Export / Reset buttons in violet; worker: byte-equal to the frontmost picture, light general byte-equal before and after, compared with a window-only capture of the worker's own build launched with `-openSettings YES -forceAppearance dark` (same controls in accent; colour-profile difference only). `./build.sh` ok, `./test.sh` 775 passed at the merge. Follow-up B-069 for light pages. Worker 261222-refined-glass, attempt 1, claude-opus-5-6.
+
 
 ### B-026 Honour -forceAppearance for the Settings window on a normal launch  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
