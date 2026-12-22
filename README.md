@@ -27,6 +27,8 @@
 
 Dayshade is a calm, branded desktop for every screen you share: a living wallpaper for macOS. Soft mesh gradients drift slowly behind your desktop icons, their colours follow the sun where you are, and they deepen when your Mac switches to dark mode.
 
+![Dayshade in ten seconds: a Mac desktop full of files, one click on Hide Desktop Icons in the menu bar and the files are gone, the wallpaper colours run from dawn to night (sped up), and the logo moves across the wallpaper as it is dragged on the grid in Settings](docs/images/dayshade-demo.gif)
+
 | Dawn, light mode | Midday, light mode |
 |---|---|
 | ![Dawn in light mode](docs/images/dawn-light.jpg) | ![Midday in light mode](docs/images/midday-light.jpg) |
