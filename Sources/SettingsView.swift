@@ -586,7 +586,8 @@ struct TimeCard: View {
     }
 
     private var scrubLabel: String {
-        guard let h = state.scrubHour else { return "Now" }
+        // Not scrubbing: the clock time, so it never reads "Now" next to the Now button (B-046).
+        let h = state.scrubHour ?? currentHour
         return String(format: "%02d:%02d", Int(h) % 24, Int((h - floor(h)) * 60))
     }
 }

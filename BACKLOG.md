@@ -1,7 +1,7 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 46
+next_id: 47
 last_groomed: 2026-12-15
 ---
 
@@ -27,6 +27,12 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-046 Stop "Now Now" crowding in Colours › Try a time  `P3`
+- Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 10:48: the readout "Now" sits right next to the disabled "Now" button)
+- Done when: the readout next to the Try a time slider never repeats the Now button's word; Colours snapshot light and dark shows it; `./test.sh` passes.
+- Promoted: 2026-12-22 · by: session 261221-strong-cherry · confirmed: 2026-12-22 (Steff, via coordinator)
+- Done: 2026-12-22 · evidence: readout shows the clock time (HH:mm) when not scrubbing (`Sources/SettingsView.swift` scrubLabel); lead viewed Colours snapshots light and dark (sprint session data `b-046/`); `./test.sh` passed.
+
 ### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
 - Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
 - Done when: (1) in all five panes (Colours, Logos, Bars, General, About) every setting row is label on the left, control on the right, with all controls ending on the same trailing edge of their card (±1 pt, measured in `-snapshotSettings` output); segmented pickers (e.g. General › Frame rate), pop-up pickers, sliders and steppers no longer sit inline after their label; (2) explanatory text sits under its row, left-aligned, in the secondary style, with the same spacing in every card; controls that cannot sensibly go right (the colour grid, the scheme list, the logo/bar placement grids) are named in the commit with why; (3) before and after `-snapshotSettings` pictures of all five panes, light and dark (`-snapshotScale 2`), saved in the session data and shown to Steff, who approves the look; (4) no setting lost or changed in behaviour, `./test.sh` passes; README screenshots refreshed if they show a changed pane.
