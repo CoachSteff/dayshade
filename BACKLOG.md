@@ -7,14 +7,6 @@ last_groomed: 2026-12-15
 
 ## Doing
 
-### B-026 Honour -forceAppearance for the Settings window on a normal launch  `P3`
-- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
-- Done when: `-openSettings YES -forceAppearance dark` opens a dark Settings window while the system is light, so live checks can capture dark without touching the system setting; normal launch without the argument unchanged.
-- Notes: macOS 27 ignores `-AppleInterfaceStyle Dark`; `Sources/App.swift` applies `forceAppearance` only to snapshots.
-- Checked: 2026-12-21
-- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-wise-deer · attempt: 1 · model: claude-opus-5-6 · branch b-026
-
-
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
 - Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
@@ -51,6 +43,15 @@ last_groomed: 2026-12-15
 - Night round 2026-12-22 (worker 261222-neat-creek): 13 more candidates checked, 7 skipped with reasons in listings.md, 6 opened under CoachSteff, all open (lead checked state and author): https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427, https://github.com/gendotnew/macos-apps/pull/401, https://github.com/jeffreyjackson/mac-apps/pull/202, https://github.com/onmyway133/awesome-swiftui/pull/136, https://github.com/abordage/awesome-mac/pull/122, https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165. Still blocked on the five sign-in directories (Steff) and open-source-mac-os-apps (5 stars).
 
 ## Done
+
+### B-026 Honour -forceAppearance for the Settings window on a normal launch  `P3`
+- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
+- Done when: `-openSettings YES -forceAppearance dark` opens a dark Settings window while the system is light, so live checks can capture dark without touching the system setting; normal launch without the argument unchanged.
+- Notes: macOS 27 ignores `-AppleInterfaceStyle Dark`; `Sources/App.swift` applies `forceAppearance` only to snapshots.
+- Checked: 2026-12-21
+- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-wise-deer · attempt: 1 · model: claude-opus-5-6 · branch b-026
+- Done: 2026-12-22 · evidence: Sources/App.swift:25-29 sets NSApp.appearance from `-forceAppearance` at every launch (helper `forcedAppearance`, App.swift:132), nothing set without it; Tests/AppearanceTests.swift; README line on the option updated; `./build.sh` ok and `./test.sh` 775 passed at the merge (lead). Lead reviewed (Opus): a macOS 15.7.7 VM with the system light and `-forceAppearance dark` shows a dark Settings window; on the host (macOS 27, system dark, Steff's automatic appearance, not changed) `-forceAppearance light` shows a light window and a normal launch follows the system. Not captured: forced dark on a light macOS 27 (the host was dark). Steff's defaults restored (content equal). Changelog: none, internal. Worker 261222-wise-deer, attempt 1, claude-opus-5-6.
+
 
 ### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
 - Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
