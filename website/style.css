@@ -375,6 +375,13 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 .platform-title { font-size: 1.5rem; margin: 0 0 4px; }
 .platform-req { color: var(--muted); font-size: 1rem; margin: 0 0 32px; }
 
+/* ---------- FAQ and How it was built ---------- */
+
+#faq, #how-it-was-built { scroll-margin-top: 96px; }   /* clear the sticky brand bar */
+#faq h3, #how-it-was-built h3 { margin-top: 32px; }
+#faq li { margin-bottom: 10px; }
+#faq ul { padding-left: 1.3em; }
+
 /* ---------- Made by ---------- */
 
 .maker {
