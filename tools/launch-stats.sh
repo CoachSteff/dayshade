@@ -1,6 +1,7 @@
 #!/bin/bash
 # Prints the launch numbers as Markdown: GitHub stars, forks and downloads per release asset, and
-# daily visitors of dayshade.coachsteff.live from its Caddy access log. Read only, on GitHub and on the server.
+# daily page views of dayshade.coachsteff.live from its Caddy access log
+# (which holds no IP addresses, so unique visitors cannot be counted). Read only, on GitHub and on the server.
 #   tools/launch-stats.sh > docs/launch/stats-$(date +%F).md
 # Needs gh (signed in) and SSH access to the web host alias.
 set -euo pipefail
@@ -17,10 +18,9 @@ VISITORS="$(ssh -o ConnectTimeout=15 "$HOST" "python3 - '$LOGS'" <<'PY'
 import collections, datetime, glob, gzip, json, re, sys
 
 BOTS = re.compile(r"bot|crawl|spider|slurp|scan|curl|wget|python|go-http|httpclient|okhttp|headless|"
-                  r"monitor|uptime|preview|facebookexternalhit|zgrab|censys|expanse", re.I)
+                  r"monitor|uptime|preview|facebookexternalhit|zgrab|censys|expanse|B-060 check", re.I)  # last: our setup test
 files = sorted(glob.glob(sys.argv[1]))
-ips = collections.defaultdict(set)
-requests, bots = collections.Counter(), collections.Counter()
+views, requests, bots = collections.Counter(), collections.Counter(), collections.Counter()
 
 for name in files:
     with (gzip.open if name.endswith(".gz") else open)(name, "rt", errors="replace") as log:
@@ -31,18 +31,18 @@ for name in files:
                 day = datetime.datetime.fromtimestamp(entry["ts"]).date().isoformat()
             except (ValueError, KeyError, TypeError):
                 continue
-            agent = " ".join(request.get("headers", {}).get("User-Agent", []))
+            agent = entry.get("user_agent", "")
             if not agent or BOTS.search(agent):
                 bots[day] += 1
                 continue
             requests[day] += 1
-            page = request.get("uri", "").split("?")[0] in ("/", "/index.html")
-            if page and request.get("method") == "GET" and entry.get("status") in (200, 304):
-                ips[day].add(request.get("client_ip") or request.get("remote_ip"))
+            page = request.get("uri", "").split("?")[0].endswith(("/", ".html"))
+            if page and request.get("method") == "GET" and entry.get("status") == 200:
+                views[day] += 1
 
 days = sorted(set(requests) | set(bots))
 for day in days:
-    print(f"| {day} | {len(ips[day])} | {requests[day]} | {bots[day]} |")
+    print(f"| {day} | {views[day]} | {requests[day]} | {bots[day]} |")
 if not files:
     print("| no access log | n/a | n/a | n/a |")
 elif not days:
@@ -68,9 +68,9 @@ $COUNTS
 $ASSETS
 | **Total** | | | **$(awk -F'|' '{s+=$5} END {print s+0}' <<<"$ASSETS")** |
 
-### Site visitors per day (dayshade.coachsteff.live)
+### Site page views per day (dayshade.coachsteff.live)
 
-| Day | Visitors (unique IPs) | Requests | Bot requests (excluded) |
+| Day | Visitors (page views) | Requests | Bot requests (excluded) |
 |---|---:|---:|---:|
 $VISITORS
 EOF2
