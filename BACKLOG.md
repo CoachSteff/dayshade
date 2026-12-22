@@ -16,10 +16,10 @@ last_groomed: 2026-12-15
 
 ### B-057 Re-test the launch release from DMG and Homebrew on a clean macOS 15 VM  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: on a fresh Tart clone of the macOS 15 image (Gatekeeper enabled first): (1) the quarantined `releases/latest/download/Dayshade.dmg` passes spctl "Notarized Developer ID" and starts with the neutral logo; (2) `brew install --cask coachsteff/tap/dayshade` installs the same version and `brew uninstall --cask dayshade` removes it; (3) both outcomes recorded with versions and the clone deleted.
+- Done when: on a fresh Tart clone of the macOS 15 image: (1) `sw_vers` 15.x, `spctl --global-enable` run and "assessments enabled", no Dayshade present; (2) the quarantined `releases/latest/download/Dayshade.dmg` matches the GitHub asset sha256, DMG and app pass spctl "accepted, source=Notarized Developer ID", `stapler validate` passes, the app copied to /Applications keeps quarantine and opens through the real first-open dialog; a screenshot of the guest desktop and the Logos pane shows the neutral Your Logo and no CoachSteff or THOC logo; version 1.11.0; (3) that copy removed, then `brew install --cask coachsteff/tap/dayshade` installs and starts 1.11.0, and `brew uninstall --cask dayshade` leaves no app and no cask listed; (4) `docs/launch/vm-retest-v1.11.0.md` records versions, commands and outcomes; the clone is deleted, the base image kept.
 - Notes: after the next release (v1.11.0, with B-048 to B-054). B-022 is the earlier v1.7.0 run; recipe in project memory.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: pending · attempt: 1 · model: pending · branch b-057
+- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: pending · attempt: 1 · model: claude-opus-5-6 · branch b-057
 
 ### B-058 Write the launch FAQ on the website and in the README  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
@@ -44,10 +44,10 @@ last_groomed: 2026-12-15
 
 ### B-062 Prepare directory and list submissions for Dayshade  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) `docs/launch/listings.md` holds per place (AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps, awesome-mac) its rules, the listing text and the screenshots it needs; (2) the two awesome-list pull requests are drafted against each list's contributing rules; (3) the awesome-list pull requests opened by an agent under Steff's GitHub account and the directory listings submitted, each with its link recorded here.
+- Done when: (1) `docs/launch/listings.md` holds, for each of AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps and awesome-mac: its rules URL read on the day, an eligibility verdict, a duplicate check, the listing text within that place's limits (English, no em dashes, no income claims) and the screenshots it needs named as existing files; (2) the two awesome-list pull requests follow every contributing rule (checked rule by rule in the file), one entry each, opened under CoachSteff, checks not failing; (3) each directory submitted with its confirmation or listing link recorded here, or stopped at a sign-up, captcha, mail confirmation or payment with that exact step named as a hand-over to Steff; nothing says launch conversations or feedback are handled by AI.
 - Notes: Steff (2026-12-22) granted agents to open the pull requests under her GitHub account. Directory sign-ups that need a new account or a captcha: hand that one step to Steff, then continue.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: pending · attempt: 1 · model: pending · branch b-062
+- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: pending · attempt: 1 · model: claude-sonnet-5-6 · branch b-062
 
 ## Ready
 
