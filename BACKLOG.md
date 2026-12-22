@@ -10,21 +10,21 @@ last_groomed: 2026-12-15
 ### B-067 LinkedIn crops of the demo video  `P2`
 - Added: 2026-12-22 · source: orchestrator 261222-jade-gecko (night round, 22:10)
 - Done when: (1) 1080x1350 (4:5) and 1080x1080 versions of the 37 s demo and of the 10 s loop, h264, yuv420p, no audio, same content; (2) every caption fully inside the frame and readable at phone size, checked on a contact sheet of one frame per second; (3) only Your Logo and dummy files; (4) paths given to the orchestrator; nothing posted.
-- Sprint: lead 261222-silent-vista (night round) · worker: pending · attempt: 1 · model: claude-opus-5-6 · not published (session data folder)
+- Sprint: lead 261222-silent-vista (night round) · worker: 261222-prime-ocean · attempt: 1 · model: claude-opus-5-6 · not published (session data folder)
 
 ### B-066 Quit Dayshade on `brew uninstall`  `P2`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-057 (lane C 261222-long-cherry)
 - Done when: (1) the tap's `Casks/dayshade.rb` has `uninstall quit: "io.github.coachsteff.dayshade"`, kept by `tools/update-tap.sh` and checked by `./test.sh`; (2) on a clean macOS 15 VM, `brew uninstall --cask dayshade` while Dayshade runs ends the process; (3) tap pushed after the matching GitHub release exists.
 - Notes: found in B-057: uninstall removes the app but it keeps running (wallpaper, menu bar icon) until quit. Until fixed, texts that give `brew uninstall` say to quit Dayshade first. Bundle id to verify against Info.plist.
 - Checked: 2026-12-22
-- Sprint: lead 261222-silent-vista (night round) · worker: pending · attempt: 1 · model: claude-sonnet-5-6 · branch b-066 (dayshade) and b-066 (homebrew-tap)
+- Sprint: lead 261222-silent-vista (night round) · worker: 261222-prime-iron · attempt: 1 · model: claude-sonnet-5-6 · branch b-066 (dayshade) and b-066 (homebrew-tap)
 
 ### B-065 Open the Dayshade bug form from the app's "Send Feedback…"  `P2`
 - Added: 2026-12-22 · source: sprint 261222-long-eddy (B-063)
 - Done when: `Sources/Feedback.swift` opens `template=bug-report-dayshade.yml` (App preset to Dayshade) with app-version and macos-version still prefilled; unit test updated; live click shows App, App version and macOS version filled; ships with the next app release.
 - Notes: today it opens the shared `bug-report.yml`, whose App dropdown cannot be prefilled from the URL.
 - Checked: 2026-12-22
-- Sprint: lead 261222-silent-vista (night round, orchestrator 261222-jade-gecko 22:10) · worker: pending · attempt: 1 · model: claude-sonnet-5-6 · branch b-065 · ships in v1.11.1
+- Sprint: lead 261222-silent-vista (night round, orchestrator 261222-jade-gecko 22:10) · worker: 261222-early-nebula · attempt: 1 · model: claude-sonnet-5-6 · branch b-065 · ships in v1.11.1
 
 ### B-059 Build a press kit page  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
@@ -34,6 +34,7 @@ last_groomed: 2026-12-15
 - Sprint: lead 261222-silent-vista · sprint session 261222-nimble-zinc (lane A) · worker: 261222-silver-spring · attempt: 1 · model: claude-opus-5-6 · branch b-059
 - Held: 2026-12-22 · ready to merge on branch b-059 at 9d18477 (worker 261222-silver-spring, attempt 1, claude-opus-5-6; lane checks pass, Studio texts passed by orchestrator 261222-jade-gecko with the town sentence removed and the version generated). Not merged: any deploy publishes all of website/, and Steff's answers are pending on (1) the press photo from coachsteff.live/en/about, (2) the photo outside CC BY-SA, (3) a press contact link. Merge and deploy by the lead after her answers.
 - Night round (orchestrator 22:10, Steff asleep, her answers pending): ship the press page WITHOUT Steff's photo, without her town ("Belgian" only) and without a contact link; licence paragraph without the photo sentence. Photo, location and contact wait on Steff's answers (follow-up once she answers).
+- Sprint: lead 261222-silent-vista (night round) · worker: 261222-rapid-woods · attempt: 2 · model: claude-sonnet-5-6 · branch b-059
 
 ## Ready
 
@@ -70,6 +71,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 - Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: 261222-active-elk · attempt: 1 · model: claude-sonnet-5-6 · branch b-062
 - Blocked: 2026-12-22 · (1) and (2) pass: `docs/launch/listings.md` merged; awesome-mac PR open under CoachSteff, https://github.com/jaywcjlove/awesome-mac/pull/6467 (MERGEABLE, all five READMEs). Waiting on: (a) open-source-mac-os-apps requires at least 5 stars in its PR template, Dayshade has 0 (checked 2026-12-22): open that PR once it has 5; (b) AlternativeTo, MacUpdate, MacBase, Mac App Supply and MacNative each need Steff to sign in or make an account; nothing filled in. Yab was unreachable for the worker, the lane and the lead, so whether she is already signed in is unknown. Question to Steff via orchestrator 261222-jade-gecko.
+- Sprint: lead 261222-silent-vista (night round) · worker: 261222-neat-creek · attempt: 2 · model: claude-sonnet-5-6 · branch b-062n
 
 ## Done
 
