@@ -1,7 +1,7 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 51
+next_id: 63
 last_groomed: 2026-12-15
 ---
 
@@ -24,7 +24,61 @@ last_groomed: 2026-12-15
 - Done when: (1) `command grep -rniI "house of coaching\|thoc.svg\|coachsteff.svg\|CoachSteff logo"` over README.md, TRADEMARKS.md, CONTRIBUTING.md, `website/` and `Sources/` finds no copyright or licence statement about either logo and no gradient credit to The House of Coaching (CHANGELOG history and the `thocViolet`/THOC Wall migration code excepted); (2) README's Logos feature line describes the neutral default logo; (3) `AboutInfo.logoExclusion` is removed or reworded so the About pane no longer names either logo; (4) TRADEMARKS.md still reserves the name CoachSteff and the "Designed by CoachSteff" signature; (5) `./test.sh` passes.
 - Notes: after B-048. Also remove the README credit "The original gradients were sampled from The House of Coaching's wallpaper set" (Steff, 2026-12-22: irrelevant, goes).
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+### B-052 Point README, website and app at the feedback channel  `P1`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) README and CONTRIBUTING.md keep "no code contributions" but replace "do not open issues" with a link to the feedback channel from B-051 for bug reports and ideas; (2) the website has a Feedback link in the Open source section and the footer; (3) the app has a "Send Feedback…" item in the menu and a Feedback link in Settings › About, both opening the channel's new-report URL with the Dayshade version and macOS version prefilled; (4) `./test.sh` passes and a live click opens the right URL.
+- Notes: after B-051. Launch plan risk #1: nobody can report a bug today. Dayshade launch on Product Hunt 2027-01-29; feature freeze from 2026-12-28 (bug fixes only until a week after launch).
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-053 Use one tagline everywhere and drop "formerly THOC Wall" from the README opening  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) README's first sentence uses the site's line "A calm, branded desktop for every screen you share", and the README subtitle, `<title>`, og:description, GitHub repo description and the Homebrew cask `desc` all say the same; (2) "formerly THOC Wall" no longer appears in README's opening paragraph (a history note lower down may stay); (3) `tools/deploy-website.sh --check` passes after deploy.
+- Notes: launch plan: "Twee taglines voor Dayshade". Repo description and cask desc are outward-facing; change them with Steff's publish grant.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-054 Move "Sign in" and "Start free" from the website header to the footer  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) the brand bar on `website/index.html` keeps the CoachSteff.live logo but no longer shows "Sign in" or "Start free"; (2) both links sit in the footer; (3) next to every "Download for Mac" the page says "No account needed"; (4) checked in a local preview at desktop and phone width, and live after `tools/deploy-website.sh`.
+- Notes: launch plan: sales language on a free app reads as a funnel.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-055 Make a 30–45 s demo video and a 10 s GIF of Dayshade  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) an MP4 (H.264, 1080p or more, 30–45 s, no voice, text on screen) recorded from the real app shows the full-of-files desktop, one click to hide icons, the sun-following colours and the logo placed on the grid; (2) a 10 s GIF or looping WebM under 5 MB for README and social; (3) both show the neutral logo (B-048), never Steff's own settings or places; (4) README shows the GIF near the top and the website links or embeds the video without third-party scripts.
+- Notes: after B-048 and B-049. Needed for Product Hunt, Reddit and the press kit. Live recording needs Steff's installed copy quit (desktop lock).
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-057 Re-test the launch release from DMG and Homebrew on a clean macOS 15 VM  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: on a fresh Tart clone of the macOS 15 image (Gatekeeper enabled first): (1) the quarantined `releases/latest/download/Dayshade.dmg` passes spctl "Notarized Developer ID" and starts with the neutral logo; (2) `brew install --cask coachsteff/tap/dayshade` installs the same version and `brew uninstall --cask dayshade` removes it; (3) both outcomes recorded with versions and the clone deleted.
+- Notes: after the last release before the freeze (B-048 to B-055). B-022 is the earlier v1.7.0 run; recipe in project memory.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-058 Write the launch FAQ on the website and in the README  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) a FAQ section answers: why no contributions, why the Windows version is closed, what Dayshade costs in CPU and battery, what it sends over the network (nothing unless the update check is on), how it was built; (2) the CPU figure is measured again on the release build (method and number recorded in the item), the test count is recounted from `./test.sh`; (3) Steff approved the wording in a session.
+- Notes: the launch-plan answer on the licence: the macOS code is a learning example you may copy, the Windows version is a separate product. Steff writes launch-channel posts herself; this is site text, drafted for her review.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-059 Build a press kit page  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `website/press/` (linked from the footer) offers the app icon (1024 px PNG), five screenshots with the neutral logo, the demo video, one paragraph about Dayshade, the facts line (version, macOS 15 or newer on Apple silicon, free, site, download, uninstall via Trash or `brew uninstall --cask dayshade`), Steff's photo and bio; (2) a single zip of all of it; (3) bio and photo approved by Steff; (4) live after `tools/deploy-website.sh`.
+- Notes: after B-055. Press mails go out 2027-01-20.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-060 Record the launch baseline: stars, downloads per release, site visitors  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `tools/launch-stats.sh` prints stars, forks and download counts per release asset (from `gh api`, read only) and site visitors per day from the web server logs; (2) its first output is saved with date in `docs/launch/baseline-YYYY-MM-DD.md` before 2027-01-02; (3) rerunning it after the launch gives a comparable table.
+- Notes: the plan says Caddy logs; the site is on Hostinger (rsync), so find where its access logs are first.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
 ## Open
+### B-061 Submit Dayshade to the official Homebrew cask  `P3`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (not yet defined)
+- Notes: Homebrew requires 75 stars (225 when self-submitted) and a repo older than 30 days; goal for after the launch. Own tap already works.
+- Checked: 2026-12-22
+
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
 - Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
@@ -43,6 +97,25 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 
 ## Blocked
+### B-051 Create the public feedback repo  `P1`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) a new public GitHub repo exists with Discussions on (Q&A, Ideas) and issue forms for "Bug report" (app version, macOS version, Mac model, steps) and "Idea"; (2) its README says what it is for, that code contributions are not taken, and links the app sites; (3) a test report filed and closed by an agent shows the form works.
+- Notes: launch plan: the channel must be open before 2027-01-02. B-052 links it everywhere.
+- Waiting on: Steff, one repo for both apps (e.g. `CoachSteff/feedback`, Agentshade and Dayshade labels) or one per app (`CoachSteff/dayshade-feedback`), and may an agent create it under your account?
+- Checked: 2026-12-22
+
+### B-056 Add a "How it was built" section to the website  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) the site has a section on how Dayshade was built: AI coding agents, backlog and sprints (links to BACKLOG.md, CHANGELOG.md, ARCHITECTURE.md), the recounted test count, Developer ID signing and notarization, no telemetry; (2) every number in it checked against the repo on the day of publishing; (3) Steff approved the text.
+- Waiting on: Steff, launch-plan question 5: tell it fully, with agents and numbers, or in one sentence?
+- Checked: 2026-12-22
+
+### B-062 Prepare directory and list submissions for Dayshade  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `docs/launch/listings.md` holds per place (AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps, awesome-mac) its rules, the listing text and the screenshots it needs; (2) the two awesome-list pull requests are drafted against each list's contributing rules; (3) submitted only under Steff's grant, each with its link recorded here.
+- Waiting on: Steff, are the directory accounts yours to create, and may an agent open the two awesome-list pull requests under your GitHub account?
+- Checked: 2026-12-22
+
 ## Done
 ### B-047 Website: Windows coming soon, screenshot shadows, a clearer Install section, macOS-only open source  `P1`
 - Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 11:20: greyed-out "Download for Windows" with "Windows version coming soon"; screenshots with a cast shadow as on coachsteff.live; Install split into Download, Homebrew and build it yourself with lines between; anticipate the Windows release; only the macOS version will be open source)
