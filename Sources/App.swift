@@ -37,13 +37,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             openSettings()
             let sidebar = UserDefaults.standard.bool(forKey: "snapshotSidebar")
             // macOS may keep another app in front, and an inactive window draws its accent controls grey. Telling the
-            // window it is key gives them their colour without taking the focus (B-025). Only for dark pages: light
-            // pages and the sidebar stay as macOS draws them.
+            // window it is key gives them their colour without taking the focus (B-025, B-069).
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
-                guard !sidebar, let window = self?.settingsWindow,
-                      window.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua else { return }
-                window.becomeMain()
-                window.becomeKey()
+                self?.settingsWindow?.becomeMain()
+                self?.settingsWindow?.becomeKey()
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                 func scrollers(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrollers) }
