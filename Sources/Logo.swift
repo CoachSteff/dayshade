@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 enum Logo {
     private static var cache: [String: NSImage] = [:]
 
-    /// "builtin:coachsteff" is Resources/coachsteff.svg, and so on.
+    /// "builtin:yourlogo" is Resources/yourlogo.svg.
     static func builtinURL(_ name: String) -> URL? {
         Bundle.main.url(forResource: name, withExtension: "svg")
             ?? URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent()

@@ -32,7 +32,7 @@ enum LogoTint: String, Codable, CaseIterable, Identifiable {
 struct LogoItem: Codable, Identifiable, Equatable {
     var id = UUID()
     var name: String
-    var path: String                 // "builtin:coachsteff", "builtin:thoc" or a file in Application Support
+    var path: String                 // "builtin:yourlogo" or a file in Application Support
     var rect: GridRect
     var opacity = 0.92
     var tint = LogoTint.original
@@ -41,8 +41,9 @@ struct LogoItem: Codable, Identifiable, Equatable {
     var scope = ScreenScope.all
     var enabled = true
 
-    static let coachsteff = LogoItem(name: "CoachSteff", path: "builtin:coachsteff", rect: .cells(9, 6, 6, 4))
-    static let thoc = LogoItem(name: "The House of Coaching", path: "builtin:thoc", rect: .cells(9, 7, 6, 2))
+    static let yourLogo = LogoItem(name: "Your Logo", path: "builtin:yourlogo", rect: .cells(9, 6, 6, 4))
+    /// Built-ins of earlier versions; saved settings that use one load as `yourLogo`.
+    static let retiredBuiltins: Set = ["builtin:coachsteff", "builtin:thoc"]
 }
 
 enum BarPlacement: String, Codable, CaseIterable, Identifiable {
@@ -107,7 +108,7 @@ struct WallSettings: Codable, Equatable {
     var place = "Brussels, Belgium"
     var latitude = 50.85
     var longitude = 4.35
-    var logos = [LogoItem.coachsteff]
+    var logos = [LogoItem.yourLogo]
     var bars: [BarItem] = []
     var overlaysHidden = false
     var showMenuIcon = true
@@ -245,6 +246,12 @@ struct WallSettings: Codable, Equatable {
         settings.schemes = ColorSchemeItem.builtins.map { b in settings.schemes.first { $0.id == b.id } ?? b }
             + settings.schemes.filter { s in !ColorSchemeItem.builtins.contains { $0.id == s.id } }
         settings.theme = Theme.named(settings.theme).id
+        // The CoachSteff and House of Coaching logos are no longer built in: the neutral logo takes their place,
+        // keeping where and how the user had them.
+        for i in settings.logos.indices where LogoItem.retiredBuiltins.contains(settings.logos[i].path) {
+            settings.logos[i].name = LogoItem.yourLogo.name
+            settings.logos[i].path = LogoItem.yourLogo.path
+        }
         // Motion runs from Still (0) to 500%; a hand-edited or newer value outside that is pulled in.
         settings.motion = min(max(settings.motion, 0), maxMotion)
         return settings

@@ -659,7 +659,7 @@ struct LogosPane: View {
             }
             TrailingActions {
                 Button("Add Logo…", systemImage: "plus") { addFile() }
-                ForEach([LogoItem.coachsteff, .thoc], id: \.path) { item in
+                ForEach([LogoItem.yourLogo], id: \.path) { item in
                     if !state.settings.logos.contains(where: { $0.path == item.path }) {
                         Button("Add \(item.name)") { add(item) }
                     }
