@@ -129,6 +129,68 @@ struct Card<Content: View>: View {
     }
 }
 
+/// One setting: its name on the left, its control on the right edge of the card, an optional explanation
+/// underneath. Every pane builds its rows from this, so all controls in a card end on one trailing edge (B-044).
+struct SettingRow<Control: View>: View {
+    let title: String
+    var caption: String? = nil
+    /// A problem with this setting, shown in red where the caption goes.
+    var warning: String? = nil
+    @ViewBuilder var control: Control
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: SettingRowMetrics.captionSpacing) {
+            HStack(spacing: 12) {
+                Text(title)
+                Spacer(minLength: 12)
+                control.fixedSize()
+            }
+            if let warning {
+                Text(warning).font(.callout).foregroundStyle(.red)
+            } else if let caption {
+                Text(caption).font(.callout).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
+enum SettingRowMetrics {
+    /// Between a row and its caption, the same in every card.
+    static let captionSpacing: CGFloat = 4
+    /// Width of a slider's track, so sliders line up in a column.
+    static let sliderWidth: CGFloat = 200
+}
+
+extension SettingRow where Control == RowSwitch {
+    /// A switch row; the switch keeps the title as its accessibility label.
+    init(_ title: String, isOn: Binding<Bool>, caption: String? = nil, warning: String? = nil) {
+        self.init(title: title, caption: caption, warning: warning) { RowSwitch(title: title, isOn: isOn) }
+    }
+}
+
+struct RowSwitch: View {
+    let title: String
+    @Binding var isOn: Bool
+    var body: some View {
+        Toggle(isOn: $isOn) { EmptyView() }
+            .toggleStyle(.switch)
+            .labelsHidden()
+            .accessibilityLabel(title)
+    }
+}
+
+/// Puts buttons that act on the card (Add, Import, Export) on its trailing edge.
+struct TrailingActions<Content: View>: View {
+    @ViewBuilder var content: Content
+    var body: some View {
+        HStack {
+            Spacer(minLength: 0)
+            content
+        }
+    }
+}
+
 struct SliderRow: View {
     let title: String
     @Binding var value: Double
@@ -138,6 +200,7 @@ struct SliderRow: View {
     var low = "", high = ""
     /// How the value reads; a percentage by default (1.0 = 100%).
     var format: (Double) -> String = { "\(Int(($0 * 100).rounded()))%" }
+    var caption: String? = nil
 
     @State private var editing = false
 
@@ -148,17 +211,12 @@ struct SliderRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(title)
-                Spacer()
-                Text(format(value))
-                    .font(.callout.weight(.medium)).monospacedDigit()
-                    .foregroundStyle(editing ? Color.thocViolet : .secondary)
-            }
-            HStack(spacing: 10) {
-                Text(low).font(.caption).foregroundStyle(.secondary).frame(width: 52, alignment: .trailing)
+        SettingRow(title: title, caption: caption) {
+            HStack(spacing: 8) {
+                Text(low).font(.caption).foregroundStyle(.secondary).frame(width: 48, alignment: .trailing)
                 Slider(value: position, in: 0...1) { editing = $0 }
+                    .accessibilityLabel(title)
+                    .frame(width: SettingRowMetrics.sliderWidth)
                     .overlay(alignment: .topLeading) {
                         // A bubble that rides above the knob while dragging.
                         GeometryReader { g in
@@ -176,7 +234,11 @@ struct SliderRow: View {
                         }
                         .allowsHitTesting(false)
                     }
-                Text(high).font(.caption).foregroundStyle(.secondary).frame(width: 52, alignment: .leading)
+                Text(high).font(.caption).foregroundStyle(.secondary).frame(width: 48, alignment: .leading)
+                Text(format(value))
+                    .font(.callout.weight(.medium)).monospacedDigit()
+                    .foregroundStyle(editing ? Color.thocViolet : .secondary)
+                    .frame(width: 46, alignment: .trailing)
             }
         }
     }
@@ -222,14 +284,16 @@ struct ColorsPane: View {
     let location: LocationService
 
     var body: some View {
-        Card(title: "Appearance", caption: "Auto follows macOS light and dark mode.") {
-            Picker("Appearance", selection: $state.settings.appearance) {
-                Label("Auto", systemImage: "circle.lefthalf.filled").tag(AppearanceMode.auto)
-                Label("Light", systemImage: "sun.max.fill").tag(AppearanceMode.light)
-                Label("Dark", systemImage: "moon.fill").tag(AppearanceMode.dark)
+        Card(title: "Appearance") {
+            SettingRow(title: "Light or dark", caption: "Auto follows macOS light and dark mode.") {
+                Picker("Appearance", selection: $state.settings.appearance) {
+                    Label("Auto", systemImage: "circle.lefthalf.filled").tag(AppearanceMode.auto)
+                    Label("Light", systemImage: "sun.max.fill").tag(AppearanceMode.light)
+                    Label("Dark", systemImage: "moon.fill").tag(AppearanceMode.dark)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
         }
 
         SchemesCard(state: state)
@@ -251,16 +315,16 @@ struct DayCycleRow: View {
     @Bindable var state: WallState
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Toggle("Cycle through the day", isOn: $state.settings.dayCycle)
+        SettingRow("Cycle through the day", isOn: $state.settings.dayCycle,
+                   caption: "Plays the colours through a whole day in a loop, lingering at dawn and dusk. Off returns to the real time of day; the system wallpaper always keeps the real time.")
+        SettingRow(title: "Length of a day") {
             Picker("Length of a day", selection: $state.settings.dayCycleSpeed) {
                 ForEach(DayCycleSpeed.allCases) { Text($0.label).tag($0) }
             }
             .pickerStyle(.segmented)
-            .disabled(!state.settings.dayCycle)
-            Text("Plays the colours through a whole day in a loop, lingering at dawn and dusk. Off returns to the real time of day; the system wallpaper always keeps the real time.")
-                .font(.callout).foregroundStyle(.secondary)
+            .labelsHidden()
         }
+        .disabled(!state.settings.dayCycle)
     }
 }
 
@@ -270,10 +334,12 @@ struct SchemesCard: View {
     var body: some View {
         Card(title: "Colour schemes",
              caption: "Day cycle blends the theme's Night, Dawn, Morning, Midday, Afternoon, Golden hour and Dusk with the sun, so editing those changes the cycle too. Pick any scheme to keep it all day.") {
-            Picker("Theme", selection: Binding(get: { state.settings.theme }, set: { state.settings.selectTheme($0) })) {
-                ForEach(Theme.all) { Text($0.name).tag($0.id) }
+            SettingRow(title: "Theme") {
+                Picker("Theme", selection: Binding(get: { state.settings.theme }, set: { state.settings.selectTheme($0) })) {
+                    ForEach(Theme.all) { Text($0.name).tag($0.id) }
+                }
+                .labelsHidden()
             }
-            .fixedSize()
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 5), spacing: 12) {
                 swatch(id: "cycle", name: "Day cycle") {
                     LinearGradient(colors: ["dawn", "morning", "midday", "golden", "dusk", "night"].map { state.settings.cyclePalette($0).colors[4].rgb.color },
@@ -296,7 +362,7 @@ struct SchemesCard: View {
                 }
                 .buttonStyle(.plain)
             }
-            HStack {
+            TrailingActions {
                 Button("Import…", systemImage: "square.and.arrow.down", action: importSchemes)
                 Button("Export All…", systemImage: "square.and.arrow.up") { export(state.settings.schemes, name: "Dayshade schemes") }
             }
@@ -436,12 +502,14 @@ struct TimeCard: View {
     var body: some View {
         let times = sunTimes(on: Date(), latitude: state.settings.latitude, longitude: state.settings.longitude)
         Card(title: "Time of day", caption: "Colours follow the real sun where you are.") {
-            Picker("Location", selection: modeBinding) {
-                Label("Use my location", systemImage: "location.fill").tag(LocationMode.auto)
-                Label("Choose a place", systemImage: "magnifyingglass").tag(LocationMode.manual)
+            SettingRow(title: "Location") {
+                Picker("Location", selection: modeBinding) {
+                    Label("Use my location", systemImage: "location.fill").tag(LocationMode.auto)
+                    Label("Choose a place", systemImage: "magnifyingglass").tag(LocationMode.manual)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
 
             HStack(spacing: 14) {
                 Image(systemName: state.settings.locationMode == .auto ? "location.circle.fill" : "mappin.circle.fill")
@@ -458,9 +526,10 @@ struct TimeCard: View {
             }
 
             if state.settings.locationMode == .auto {
-                HStack {
-                    Button("Update Location", systemImage: "location") { location.locate() }
-                    Text("Approximate, city level. Refreshes when your Mac wakes.").font(.caption).foregroundStyle(.secondary)
+                HStack(spacing: 12) {
+                    Text("Approximate, city level. Refreshes when your Mac wakes.").font(.callout).foregroundStyle(.secondary)
+                    Spacer(minLength: 12)
+                    Button("Update Location", systemImage: "location") { location.locate() }.fixedSize()
                 }
             } else {
                 HStack {
@@ -491,14 +560,13 @@ struct TimeCard: View {
             }
 
             Divider()
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text("Try a time")
-                    Spacer()
-                    Text(scrubLabel).monospacedDigit().foregroundStyle(.secondary)
-                }
-                HStack {
+            SettingRow(title: "Try a time") {
+                HStack(spacing: 8) {
                     Slider(value: Binding(get: { state.scrubHour ?? currentHour }, set: { state.scrub(to: $0) }), in: 0...24)
+                        .accessibilityLabel("Try a time")
+                        .frame(width: SettingRowMetrics.sliderWidth)
+                    Text(scrubLabel).monospacedDigit().foregroundStyle(.secondary)
+                        .frame(width: 46, alignment: .trailing)
                     Button("Now") { state.returnToNow() }.disabled(state.scrubHour == nil && state.previewStart == nil)
                     Button("Play a day") { state.playDay() }
                 }
@@ -588,7 +656,7 @@ struct LogosPane: View {
                     }
                 }
             }
-            HStack {
+            TrailingActions {
                 Button("Add Logo…", systemImage: "plus") { addFile() }
                 ForEach([LogoItem.coachsteff, .thoc], id: \.path) { item in
                     if !state.settings.logos.contains(where: { $0.path == item.path }) {
@@ -609,19 +677,20 @@ struct LogosPane: View {
         if let i = state.settings.logos.firstIndex(where: { $0.id == selectedID }) {
             let logo = $state.settings.logos[i]
             Card(title: "Look") {
-                TextField("Name", text: logo.name).textFieldStyle(.roundedBorder)
-                Picker("Colour", selection: logo.tint) {
-                    ForEach(LogoTint.allCases) { Text($0.label).tag($0) }
+                NameRow(name: logo.name)
+                SettingRow(title: "Colour") {
+                    Picker("Colour", selection: logo.tint) {
+                        ForEach(LogoTint.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
-                .pickerStyle(.segmented)
                 if logo.wrappedValue.tint == .custom {
-                    ColorPicker("Tint", selection: hexBinding(logo.tintHex), supportsOpacity: false)
+                    TintRow(hex: logo.tintHex)
                 }
                 SliderRow(title: "Opacity", value: logo.opacity, range: 0.1...1, low: "Faint", high: "Solid")
-                Toggle("Soft shadow", isOn: logo.shadow)
-                Picker("Show on", selection: logo.scope) {
-                    ForEach(ScreenScope.allCases) { Text($0.label).tag($0) }
-                }
+                SettingRow("Soft shadow", isOn: logo.shadow)
+                ScopeRow(scope: logo.scope)
             }
         }
     }
@@ -675,14 +744,16 @@ struct BarsPane: View {
                     BarThumb(bar: bar, preview: preview)
                 }
             }
-            Menu("Add Bar", systemImage: "plus") {
-                Button("Under the menu bar") {
-                    add(BarItem(name: "Menu bar strip", placement: .menuBar, opacity: 0.14, cornerRadius: 0, border: false))
+            TrailingActions {
+                Menu("Add Bar", systemImage: "plus") {
+                    Button("Under the menu bar") {
+                        add(BarItem(name: "Menu bar strip", placement: .menuBar, opacity: 0.14, cornerRadius: 0, border: false))
+                    }
+                    Button("Behind the Dock") { add(BarItem(name: "Dock shelf", placement: .dock, cornerRadius: 22)) }
+                    Button("Custom area") { add(BarItem(name: "Shelf \(state.settings.bars.count + 1)", placement: .custom)) }
                 }
-                Button("Behind the Dock") { add(BarItem(name: "Dock shelf", placement: .dock, cornerRadius: 22)) }
-                Button("Custom area") { add(BarItem(name: "Shelf \(state.settings.bars.count + 1)", placement: .custom)) }
+                .fixedSize()
             }
-            .fixedSize()
         }
 
         if !state.settings.bars.isEmpty {
@@ -693,13 +764,15 @@ struct BarsPane: View {
                 if let i = selectedIndex {
                     let bar = $state.settings.bars[i]
                     Divider()
-                    Picker("Sits", selection: bar.placement) {
-                        ForEach(BarPlacement.allCases) { Text($0.label).tag($0) }
+                    SettingRow(title: "Sits") {
+                        Picker("Sits", selection: bar.placement) {
+                            ForEach(BarPlacement.allCases) { Text($0.label).tag($0) }
+                        }
+                        .labelsHidden()
                     }
                     if bar.wrappedValue.placement == .dock {
-                        SliderRow(title: "Width", value: bar.dockWidth, range: 0.15...1, low: "Narrow", high: "Full")
-                        Text("Follows the Dock's height and side. Hidden while the Dock hides itself.")
-                            .font(.callout).foregroundStyle(.secondary)
+                        SliderRow(title: "Width", value: bar.dockWidth, range: 0.15...1, low: "Narrow", high: "Full",
+                                  caption: "Follows the Dock's height and side. Hidden while the Dock hides itself.")
                     }
                 }
             }
@@ -708,22 +781,23 @@ struct BarsPane: View {
         if let i = selectedIndex {
             let bar = $state.settings.bars[i]
             Card(title: "Look") {
-                TextField("Name", text: bar.name).textFieldStyle(.roundedBorder)
-                Picker("Glass", selection: bar.style) {
-                    ForEach(BarStyle.allCases) { Text($0.label).tag($0) }
+                NameRow(name: bar.name)
+                SettingRow(title: "Glass") {
+                    Picker("Glass", selection: bar.style) {
+                        ForEach(BarStyle.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
                 }
-                .pickerStyle(.segmented)
                 if bar.wrappedValue.style == .custom {
-                    ColorPicker("Tint", selection: hexBinding(bar.tintHex), supportsOpacity: false)
+                    TintRow(hex: bar.tintHex)
                 }
                 SliderRow(title: "Opacity", value: bar.opacity, range: 0.03...0.8, low: "Airy", high: "Solid")
                 SliderRow(title: "Corner radius", value: bar.cornerRadius, range: 0...40, low: "Square", high: "Round",
                           format: { "\(Int($0.rounded())) pt" })
-                Toggle("Hairline edge", isOn: bar.border)
-                Toggle("Drop shadow", isOn: bar.shadow)
-                Picker("Show on", selection: bar.scope) {
-                    ForEach(ScreenScope.allCases) { Text($0.label).tag($0) }
-                }
+                SettingRow("Hairline edge", isOn: bar.border)
+                SettingRow("Drop shadow", isOn: bar.shadow)
+                ScopeRow(scope: bar.scope)
             }
         }
     }
@@ -750,6 +824,40 @@ struct BarsPane: View {
     private func remove(_ bar: BarItem) {
         state.settings.bars.removeAll { $0.id == bar.id }
         if selected == bar.id { selected = nil }
+    }
+}
+
+/// The Name row of a logo's or bar's Look card.
+struct NameRow: View {
+    @Binding var name: String
+    var body: some View {
+        SettingRow(title: "Name") {
+            TextField("Name", text: $name).textFieldStyle(.roundedBorder).labelsHidden()
+                .frame(width: 240)
+        }
+    }
+}
+
+/// The custom tint well of a logo or bar.
+struct TintRow: View {
+    @Binding var hex: String
+    var body: some View {
+        SettingRow(title: "Tint") {
+            ColorPicker("Tint", selection: hexBinding($hex), supportsOpacity: false).labelsHidden()
+        }
+    }
+}
+
+/// Which displays a logo or bar shows on.
+struct ScopeRow: View {
+    @Binding var scope: ScreenScope
+    var body: some View {
+        SettingRow(title: "Show on") {
+            Picker("Show on", selection: $scope) {
+                ForEach(ScreenScope.allCases) { Text($0.label).tag($0) }
+            }
+            .labelsHidden()
+        }
     }
 }
 
@@ -790,10 +898,8 @@ struct ShortcutRecorder: View {
     @State private var monitor: Any?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        SettingRow(title: title, caption: hint, warning: message) {
             HStack {
-                Text(title)
-                Spacer(minLength: 12)
                 Button { recording.toggle() } label: {
                     Text(recording ? "Type shortcut…" : shortcut.isSet ? shortcut.display() : "Record Shortcut")
                         .monospacedDigit()
@@ -806,15 +912,15 @@ struct ShortcutRecorder: View {
                         .help("Remove this shortcut")
                 }
             }
-            if let message {
-                Text(message).font(.callout).foregroundStyle(.red)
-            } else if let suggestion, !shortcut.isSet, !recording {
-                Text("Off until you record one. \(suggestion.display()) is a good choice.")
-                    .font(.callout).foregroundStyle(.secondary)
-            }
         }
         .onChange(of: recording) { _, on in on ? start() : stop() }
         .onDisappear { recording = false; stop() }
+    }
+
+    /// Shown under the row while no shortcut is set.
+    private var hint: String? {
+        guard let suggestion, !shortcut.isSet, !recording else { return nil }
+        return "Off until you record one. \(suggestion.display()) is a good choice."
     }
 
     private func start() {
@@ -854,22 +960,18 @@ struct GeneralPane: View {
 
     var body: some View {
         Card(title: "Startup and menu bar") {
-            Toggle("Open at login", isOn: Binding(get: { loginEnabled }, set: setLogin))
-            if let loginError { Text(loginError).font(.callout).foregroundStyle(.red) }
-            Toggle("Show icon in the menu bar", isOn: $state.settings.showMenuIcon)
-            if !state.settings.showMenuIcon {
-                Text("To get back here, open Dayshade again from your Applications folder.")
-                    .font(.callout).foregroundStyle(.secondary)
-            }
+            SettingRow("Open at login", isOn: Binding(get: { loginEnabled }, set: setLogin), warning: loginError)
+            SettingRow("Show icon in the menu bar", isOn: $state.settings.showMenuIcon,
+                       caption: state.settings.showMenuIcon ? nil : "To get back here, open Dayshade again from your Applications folder.")
         }
 
         Card(title: "Presenting") {
-            Toggle("Hide desktop icons", isOn: $state.presenting)
-            Text("Covers the files on your desktop with the plain wallpaper, logos and bars, on every display, for meetings and screen sharing. Windows, the menu bar and the Dock stay on top. Quitting Dayshade always brings the icons back.")
-                .font(.callout).foregroundStyle(.secondary)
+            SettingRow("Hide desktop icons", isOn: $state.presenting,
+                       caption: "Covers the files on your desktop with the plain wallpaper, logos and bars, on every display, for meetings and screen sharing. Windows, the menu bar and the Dock stay on top. Quitting Dayshade always brings the icons back.")
         }
 
-        Card(title: "Keyboard shortcuts") {
+        Card(title: "Keyboard shortcuts",
+             caption: "Each works from any app, with no extra permissions, and shows next to its item in the menu bar menu. All are off until you record one; a combination can belong to one action only.") {
             ForEach(ShortcutAction.allCases) { action in
                 ShortcutRecorder(title: action.title, shortcut: state.settings[shortcut: action],
                                  recording: recordingBinding(action), message: state.shortcutMessage(for: action),
@@ -877,37 +979,37 @@ struct GeneralPane: View {
                                  record: { state.recordShortcut($0, for: action) },
                                  clear: { state.clearShortcut(for: action) })
             }
-            Text("Each works from any app, with no extra permissions, and shows next to its item in the menu bar menu. All are off until you record one; a combination can belong to one action only.")
-                .font(.callout).foregroundStyle(.secondary)
         }
 
         Card(title: "Animation") {
-            Toggle("Pause animation", isOn: $state.userPaused)
-            Toggle("Hide logos and bars", isOn: $state.settings.overlaysHidden)
-            Picker("Frame rate", selection: $state.settings.frameRate) {
-                ForEach(FrameRate.allCases) { Text($0.label).tag($0) }
+            SettingRow("Pause animation", isOn: $state.userPaused)
+            SettingRow("Hide logos and bars", isOn: $state.settings.overlaysHidden)
+            SettingRow(title: "Frame rate",
+                       caption: "Drawing stops while the screen sleeps or a full-screen app covers it, and slows down in Low Power Mode.") {
+                Picker("Frame rate", selection: $state.settings.frameRate) {
+                    ForEach(FrameRate.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
             }
-            .pickerStyle(.segmented)
-            Text("Drawing stops while the screen sleeps or a full-screen app covers it, and slows down in Low Power Mode.")
-                .font(.callout).foregroundStyle(.secondary)
         }
 
         Card(title: "System wallpaper") {
-            Toggle("Keep the system wallpaper in step", isOn: $state.settings.syncSystemWallpaper)
-            Text("Every ten minutes, saves a still of the current colours as your macOS wallpaper, so the lock screen and Mission Control match. Replaces the wallpaper you have set now.")
-                .font(.callout).foregroundStyle(.secondary)
+            SettingRow("Keep the system wallpaper in step", isOn: $state.settings.syncSystemWallpaper,
+                       caption: "Every ten minutes, saves a still of the current colours as your macOS wallpaper, so the lock screen and Mission Control match. Replaces the wallpaper you have set now.")
             Group {
-                Toggle("Show logos on the login screen", isOn: $state.settings.loginScreenLogos)
-                Toggle("Show bars on the login screen", isOn: $state.settings.loginScreenBars)
+                SettingRow("Show logos on the login screen", isOn: $state.settings.loginScreenLogos)
+                SettingRow("Show bars on the login screen", isOn: $state.settings.loginScreenBars)
             }
             .disabled(!state.settings.syncSystemWallpaper)
-            Button("Export Current Frame…", systemImage: "square.and.arrow.up", action: exportFrame)
+            TrailingActions {
+                Button("Export Current Frame…", systemImage: "square.and.arrow.up", action: exportFrame)
+            }
         }
 
         Card(title: "Updates") {
-            Toggle("Check for updates automatically", isOn: $state.settings.checkForUpdates)
-            Text("Off until you turn it on. Once a day, Dayshade asks GitHub for the number of the latest release and tells you when a newer one is out. It sends nothing else and installs nothing. Check for Updates… in the menu works either way, switched on or not.")
-                .font(.callout).foregroundStyle(.secondary)
+            SettingRow("Check for updates automatically", isOn: $state.settings.checkForUpdates,
+                       caption: "Off until you turn it on. Once a day, Dayshade asks GitHub for the number of the latest release and tells you when a newer one is out. It sends nothing else and installs nothing. Check for Updates… in the menu works either way, switched on or not.")
         }
 
         Card {
@@ -982,9 +1084,7 @@ struct AboutPane: View {
 
         Card(title: "Links") {
             ForEach([AboutInfo.website, AboutInfo.source], id: \.url) { link in
-                HStack {
-                    Text(link.title)
-                    Spacer()
+                SettingRow(title: link.title) {
                     Link(link.display, destination: link.url)
                 }
             }
