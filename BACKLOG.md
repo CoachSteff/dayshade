@@ -24,6 +24,13 @@ last_groomed: 2026-12-15
 - Done when: (1) `command grep -rniI "house of coaching\|thoc.svg\|coachsteff.svg\|CoachSteff logo"` over README.md, TRADEMARKS.md, CONTRIBUTING.md, `website/` and `Sources/` finds no copyright or licence statement about either logo and no gradient credit to The House of Coaching (CHANGELOG history and the `thocViolet`/THOC Wall migration code excepted); (2) README's Logos feature line describes the neutral default logo; (3) `AboutInfo.logoExclusion` is removed or reworded so the About pane no longer names either logo; (4) TRADEMARKS.md still reserves the name CoachSteff and the "Designed by CoachSteff" signature; (5) `./test.sh` passes.
 - Notes: after B-048. Also remove the README credit "The original gradients were sampled from The House of Coaching's wallpaper set" (Steff, 2026-12-22: irrelevant, goes).
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+### B-051 Create the public feedback repo  `P1`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) the new public repo `CoachSteff/feedback`, shared by all apps, exists with Discussions on (Q&A, Ideas) and issue forms (each with an "App" dropdown, one label per app) for "Bug report" (app version, macOS version, Mac model, steps) and "Idea"; (2) its README says what it is for, that code contributions are not taken, and links the app sites; (3) a test report filed and closed by an agent shows the form works.
+- Notes: launch plan: the channel must be open before 2027-01-02. B-052 links it everywhere.
+- Notes: Steff (2026-12-22) chose one shared repo; app code repos keep issues closed. Agents may create it under her GitHub account.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
 ### B-052 Point README, website and app at the feedback channel  `P1`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) README and CONTRIBUTING.md keep "no code contributions" but replace "do not open issues" with a link to the feedback channel from B-051 for bug reports and ideas; (2) the website has a Feedback link in the Open source section and the footer; (3) the app has a "Send Feedback…" item in the menu and a Feedback link in Settings › About, both opening the channel's new-report URL with the Dayshade version and macOS version prefilled; (4) `./test.sh` passes and a live click opens the right URL.
@@ -56,13 +63,13 @@ last_groomed: 2026-12-15
 
 ### B-058 Write the launch FAQ on the website and in the README  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) a FAQ section answers: why no contributions, why the Windows version is closed, what Dayshade costs in CPU and battery, what it sends over the network (nothing unless the update check is on), how it was built; (2) the CPU figure is measured again on the release build (method and number recorded in the item), the test count is recounted from `./test.sh`; (3) Steff approved the wording in a session.
-- Notes: the launch-plan answer on the licence: the macOS code is a learning example you may copy, the Windows version is a separate product. Steff writes launch-channel posts herself; this is site text, drafted for her review.
+- Done when: (1) a FAQ section answers: why no contributions, why the Windows version is closed, what Dayshade costs in CPU and battery, what it sends over the network (nothing unless the update check is on), how it was built; (2) the CPU figure is measured again on the release build (method and number recorded in the item), the test count is recounted from `./test.sh`; (3) reviewed by the CoachSteff.live Studio.
+- Notes: the launch-plan answer on the licence: the macOS code is a learning example you may copy, the Windows version is a separate product. Steff (2026-12-22): she does not review; the texts go through the CoachSteff.live Studio.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 
 ### B-059 Build a press kit page  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) `website/press/` (linked from the footer) offers the app icon (1024 px PNG), five screenshots with the neutral logo, the demo video, one paragraph about Dayshade, the facts line (version, macOS 15 or newer on Apple silicon, free, site, download, uninstall via Trash or `brew uninstall --cask dayshade`), Steff's photo and bio; (2) a single zip of all of it; (3) bio and photo approved by Steff; (4) live after `tools/deploy-website.sh`.
+- Done when: (1) `website/press/` (linked from the footer) offers the app icon (1024 px PNG), five screenshots with the neutral logo, the demo video, one paragraph about Dayshade, the facts line (version, macOS 15 or newer on Apple silicon, free, site, download, uninstall via Trash or `brew uninstall --cask dayshade`), Steff's photo and bio; (2) a single zip of all of it; (3) bio and photo taken from coachsteff.live and checked by the CoachSteff.live Studio; (4) live after `tools/deploy-website.sh`.
 - Notes: after B-055. Press mails go out 2027-01-20.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 
@@ -70,6 +77,18 @@ last_groomed: 2026-12-15
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) `tools/launch-stats.sh` prints stars, forks and download counts per release asset (from `gh api`, read only) and site visitors per day from the web server logs; (2) its first output is saved with date in `docs/launch/baseline-YYYY-MM-DD.md` before 2027-01-02; (3) rerunning it after the launch gives a comparable table.
 - Notes: the plan says Caddy logs; the site is on Hostinger (rsync), so find where its access logs are first.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-056 Add a "How it was built" section to the website  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) the site tells the full story of where Dayshade comes from and how it was built: its start as THOC Wall for Steff's own talks, the move to Dayshade and the CoachSteff brand, the release history; that the content, the launch campaign and the social media planning are made with AI in the CoachSteff.live Studio, with a link to it; AI coding agents, backlog and sprints (links to BACKLOG.md, CHANGELOG.md, ARCHITECTURE.md), the recounted test count, Developer ID signing and notarization, no telemetry; (2) every number in it checked against the repo on the day of publishing; (3) reviewed by the CoachSteff.live Studio; Steff does not review.
+- Notes: Steff (2026-12-22): tell it fully, with agents and numbers; the story is part of the education she builds with her audience. Base it on the repo history and LeftBrain, not on memory.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-062 Prepare directory and list submissions for Dayshade  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `docs/launch/listings.md` holds per place (AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps, awesome-mac) its rules, the listing text and the screenshots it needs; (2) the two awesome-list pull requests are drafted against each list's contributing rules; (3) the awesome-list pull requests opened by an agent under Steff's GitHub account and the directory listings submitted, each with its link recorded here.
+- Notes: Steff (2026-12-22) granted agents to open the pull requests under her GitHub account. Directory sign-ups that need a new account or a captcha: hand that one step to Steff, then continue.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 
 ## Open
@@ -97,25 +116,6 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 
 ## Blocked
-### B-051 Create the public feedback repo  `P1`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) a new public GitHub repo exists with Discussions on (Q&A, Ideas) and issue forms for "Bug report" (app version, macOS version, Mac model, steps) and "Idea"; (2) its README says what it is for, that code contributions are not taken, and links the app sites; (3) a test report filed and closed by an agent shows the form works.
-- Notes: launch plan: the channel must be open before 2027-01-02. B-052 links it everywhere.
-- Waiting on: Steff, one repo for both apps (e.g. `CoachSteff/feedback`, Agentshade and Dayshade labels) or one per app (`CoachSteff/dayshade-feedback`), and may an agent create it under your account?
-- Checked: 2026-12-22
-
-### B-056 Add a "How it was built" section to the website  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) the site has a section on how Dayshade was built: AI coding agents, backlog and sprints (links to BACKLOG.md, CHANGELOG.md, ARCHITECTURE.md), the recounted test count, Developer ID signing and notarization, no telemetry; (2) every number in it checked against the repo on the day of publishing; (3) Steff approved the text.
-- Waiting on: Steff, launch-plan question 5: tell it fully, with agents and numbers, or in one sentence?
-- Checked: 2026-12-22
-
-### B-062 Prepare directory and list submissions for Dayshade  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) `docs/launch/listings.md` holds per place (AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps, awesome-mac) its rules, the listing text and the screenshots it needs; (2) the two awesome-list pull requests are drafted against each list's contributing rules; (3) submitted only under Steff's grant, each with its link recorded here.
-- Waiting on: Steff, are the directory accounts yours to create, and may an agent open the two awesome-list pull requests under your GitHub account?
-- Checked: 2026-12-22
-
 ## Done
 ### B-047 Website: Windows coming soon, screenshot shadows, a clearer Install section, macOS-only open source  `P1`
 - Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 11:20: greyed-out "Download for Windows" with "Windows version coming soon"; screenshots with a cast shadow as on coachsteff.live; Install split into Download, Homebrew and build it yourself with lines between; anticipate the Windows release; only the macOS version will be open source)
