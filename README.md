@@ -23,7 +23,7 @@
   <!-- badges:end -->
 </p>
 
-> **An educational example, not a project to contribute to.** Dayshade is published so you can read it, copy it and adapt it under its licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Bug reports and ideas are welcome in the [feedback channel](https://github.com/CoachSteff/feedback). Please do not open pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
+> **An educational example, not a project to contribute to.** Dayshade is published so you can read it, copy it and adapt it under its licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). [Report a bug](https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml) or [suggest an idea](https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml) in the feedback channel. Please do not open pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Dayshade is a calm, branded desktop for every screen you share: a living wallpaper for macOS. Soft mesh gradients drift slowly behind your desktop icons, their colours follow the sun where you are, and they deepen when your Mac switches to dark mode.
 
