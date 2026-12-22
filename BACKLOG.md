@@ -79,7 +79,7 @@ last_groomed: 2026-12-15
 - Sprint: lead 261222-silent-vista (night round) · worker: 261222-prime-iron · attempt: 1 · model: claude-sonnet-5-6 · branch b-066 (dayshade) and b-066 (homebrew-tap)
 - Done: 2026-12-22 · evidence: (1) tools/update-tap.sh writes `uninstall quit: "io.github.coachsteff.dayshade"` after `app`, ./test.sh fails without it (worker showed exit 1 with the old script), 772 passed at merge 98d3c8e; (2) tap main 47aff03 (fix for 1.11.0) then 438e9a3 (1.11.1, line kept; lead checked the raw cask on GitHub); (3) fresh macOS 15.7.7 VM: public cask left pid 1814 running after uninstall; new cask quit it, no process, app or cask left; clone deleted. Existing installs get it after `brew upgrade`/`reinstall` (in the changelog). Worker 261222-prime-iron, attempt 1, claude-sonnet-5-6.
 - Released: v1.11.1
-
+- Public v1.11.1 check (2026-12-22, fresh macOS 15.7.7 VM, `docs/launch/vm-retest-v1.11.1.md`): DMG sha256 bf42dce7… equals the release asset, spctl Notarized Developer ID, stapler valid, only Your Logo (lead viewed the Logos screenshot); `brew install --cask coachsteff/tap/dayshade` 1.11.1 ran (pid 1714) and `brew uninstall` printed "Quitting application 'io.github.coachsteff.dayshade'... quit successfully", no process, app or cask left.
 
 ### B-065 Open the Dayshade bug form from the app's "Send Feedback…"  `P2`
 - Added: 2026-12-22 · source: sprint 261222-long-eddy (B-063)
@@ -89,7 +89,7 @@ last_groomed: 2026-12-15
 - Sprint: lead 261222-silent-vista (night round, orchestrator 261222-jade-gecko 22:10) · worker: 261222-early-nebula · attempt: 1 · model: claude-sonnet-5-6 · branch b-065 · ships in v1.11.1
 - Done: 2026-12-22 · evidence: Sources/Feedback.swift:12 opens `template=bug-report-dayshade.yml&app-version=…&macos-version=…` (the form presets App and sets the labels; field ids confirmed with `gh api`); Tests/FeedbackTests.swift:5 asserts the exact URL; `./test.sh` 772 passed at merge 2e8032b. Live click with the form shown prefilled NOT verified: GitHub requires sign-in and the Yab browser was unreachable; headless Chromium showed the sign-in redirect keeps template and both versions in return_to. Worker 261222-early-nebula, attempt 1, claude-sonnet-5-6.
 - Released: v1.11.1
-
+- Public v1.11.1 check (2026-12-22, fresh macOS 15.7.7 VM, worker 261222-zesty-crow, `docs/launch/vm-retest-v1.11.1.md`): Send Feedback… opened https://github.com/login?return_to=…/issues/new?template=bug-report-dayshade.yml&app-version=1.11.1&macos-version=15.7.7 (lead read the decoded URL file); the signed-in form itself still not seen.
 
 ### B-067 LinkedIn crops of the demo video  `P2`
 - Added: 2026-12-22 · source: orchestrator 261222-jade-gecko (night round, 22:10)
