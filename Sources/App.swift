@@ -33,11 +33,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             // Only a simulated answer (`-simulatedLatestVersion`) shows a notice here: a snapshot never asks GitHub.
             if UserDefaults.standard.string(forKey: "simulatedLatestVersion") != nil { updates.checkNow() }
             openSettings()
+            let sidebar = UserDefaults.standard.bool(forKey: "snapshotSidebar")
+            // macOS may keep another app in front, and an inactive window draws its accent controls grey. Telling the
+            // window it is key gives them their colour without taking the focus (B-025). Only for dark pages: light
+            // pages and the sidebar stay as macOS draws them.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+                guard !sidebar, let window = self?.settingsWindow,
+                      window.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua else { return }
+                window.becomeMain()
+                window.becomeKey()
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                 func scrollers(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrollers) }
                 let content = self?.settingsWindow?.contentView
                 let views = content.map { scrollers($0).compactMap(\.documentView) } ?? []
-                let sidebar = UserDefaults.standard.bool(forKey: "snapshotSidebar")
                 let page = sidebar
                     ? views.min { $0.bounds.width < $1.bounds.width }
                     : views.max { $0.bounds.width * $0.bounds.height < $1.bounds.width * $1.bounds.height }
