@@ -9,6 +9,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 ### Changed
 
 - Website: a greyed-out *Download for Windows* button with "Windows version coming soon" next to every *Download for Mac*; screenshots cast the same soft shadow as on coachsteff.live; Install is grouped by platform, with Download, Homebrew and Build it yourself separated by lines; the site and README say only the macOS version is open source (B-047)
+- Website: the *Download for Windows* button has a soft filled background; *Designed by CoachSteff* links to design.coachsteff.live; the footer names the macOS code licence in full, AGPL-3.0-or-later (B-047)
 
 ## [1.10.1] - 2026-12-22
 
