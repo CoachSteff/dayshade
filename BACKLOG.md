@@ -1,12 +1,29 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 48
+next_id: 51
 last_groomed: 2026-12-15
 ---
 
 ## Doing
 ## Ready
+### B-048 Make a neutral "Your Logo" the only built-in logo  `P1`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose)
+- Done when: (1) `Resources/yourlogo.svg` is the neutral logo from Steff's Drive (`…/CoachSteff - Logo/YourLogo.svg`), copied by `build.sh`; `Resources/coachsteff.svg` and `Resources/thoc.svg` are gone from the repo and from the built app bundle; (2) a fresh install (no settings.v1) shows the neutral logo as its one default logo, and the Logos pane offers it as the only built-in; (3) saved settings that reference `builtin:coachsteff` or `builtin:thoc` load as the neutral logo in the same rect, covered by a test; (4) `./test.sh` passes.
+- Notes: default is `LogoItem.coachsteff` in `Sources/Settings.swift:44,110`; built-in list in `Sources/SettingsView.swift:662`; path doc in `Sources/Logo.swift:8`. The "Designed by CoachSteff" signature (About pane, website, README author line) stays.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-049 Show the neutral logo in every example picture and on the website  `P1`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose)
+- Done when: (1) the website wallpaper examples (`website/index.html` hero and frames, `img/coachsteff.svg` as `wall-logo`) use the neutral logo; (2) every example image (`website/img/*.webp`, `hero-*.jpg`, `og.jpg`, README pictures) is regenerated and shows the neutral logo, never the CoachSteff or THOC logo (checked by eye on each file); (3) alt texts no longer name the CoachSteff logo; (4) the brand bar (`coachsteff-ink.svg`) and the "Designed by CoachSteff" section stay unchanged; (5) `tools/deploy-website.sh --check` passes after deploy.
+- Notes: depends on B-048 for the Settings pictures. Snapshot recipe for the Settings pictures in project memory (2026-12-22, clean settings via `-settings.v1`, now with the neutral logo instead of CoachSteff).
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+
+### B-050 Drop the logo copyright notes for The House of Coaching and CoachSteff logos  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose)
+- Done when: (1) `command grep -rniI "house of coaching\|thoc.svg\|coachsteff.svg\|CoachSteff logo"` over README.md, TRADEMARKS.md, CONTRIBUTING.md, `website/` and `Sources/` finds no copyright or licence statement about either logo (CHANGELOG history and the `thocViolet`/THOC Wall migration code excepted); (2) README's Logos feature line describes the neutral default logo; (3) `AboutInfo.logoExclusion` is removed or reworded so the About pane no longer names either logo; (4) TRADEMARKS.md still reserves the name CoachSteff and the "Designed by CoachSteff" signature; (5) `./test.sh` passes.
+- Notes: after B-048. Open question for Steff: keep or drop the README credit "The original gradients were sampled from The House of Coaching's wallpaper set" (a credit, not a logo notice).
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
