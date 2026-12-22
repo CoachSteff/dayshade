@@ -50,7 +50,8 @@ struct Theme: Identifiable {
 
     // Every palette is a 3x3 grid read row by row: the top row is the top edge of the screen, the middle colour
     // sits behind the logo. Like Classic, centres stay light to mid so the logo and its shadow read on top,
-    // and night stays a mid tone the dark-mode deepening can take down further.
+    // and night stays a mid tone the dark-mode deepening can take down further. Each Night keeps its theme's own
+    // hue family (plum, sea blue, pine, slate, gold, meadow) so the themes stay apart after dark (B-045, tested).
     static let all: [Theme] = [
         classic,
         Theme(id: "dune", name: "Dune", [
@@ -66,8 +67,8 @@ struct Theme: Identifiable {
             [0xBE9CDC, 0xE1A696, 0xF5A961, 0xF7B460, 0xFAC781, 0xF59849, 0xE88A38, 0xF39F4D, 0xDE7D3C],
             // dusk: violet sky above rose dunes
             [0x7F63D9, 0x9F63D3, 0xC66CC2, 0xAA81E0, 0xEE95AA, 0xF89D84, 0xDD8D8B, 0xF6A87C, 0xCA819D],
-            // night: indigo and plum, the dunes a dim mauve
-            [0x3F34B6, 0x5A3BAE, 0x7640B0, 0x4A5AC3, 0x805CBF, 0xA45AA7, 0x935D9E, 0xAA6695, 0x724CA9],
+            // night: plum sky over wine-rose dunes
+            [0x513D87, 0x673E8D, 0x7D418A, 0x705296, 0xA268A3, 0xA1568D, 0x934F71, 0xAA6078, 0x87497E],
         ]),
         Theme(id: "monochrome", name: "Monochrome", [
             // Neutral greys only (R = G = B), lighter towards midday, the centre a step lighter than its ring.
@@ -92,8 +93,8 @@ struct Theme: Identifiable {
             [0x5D90DE, 0x7AA8E1, 0xB4B6D7, 0x36B5C8, 0xA4D7CE, 0xE7C4A0, 0x0B91AC, 0x59B7B9, 0xDEAF8E],
             // dusk: deep blue with a violet edge
             [0x3E5FC4, 0x5963C6, 0x826FC5, 0x2490C3, 0x6A92CB, 0xBD8FB9, 0x0C8E9F, 0x36A1B2, 0x8A8CC2],
-            // night: deep sea blues and dark teal
-            [0x2243A2, 0x284BA4, 0x3945A4, 0x106AA3, 0x2A62AD, 0x4157AE, 0x06808F, 0x1474A3, 0x2B55A6],
+            // night: deep sea blue, petrol in the shallows
+            [0x234993, 0x17559B, 0x13619D, 0x026C96, 0x2785A9, 0x0570A5, 0x036A79, 0x03758E, 0x02629C],
         ]),
         Theme(id: "forest", name: "Forest", [
             // dawn: misty lilac above, moss and fern below
@@ -108,8 +109,8 @@ struct Theme: Identifiable {
             [0x99C3A0, 0xC0CD91, 0xDCC483, 0x6EB47A, 0xC3D590, 0xDFBD7D, 0x44945F, 0x82A95B, 0xBA9E51],
             // dusk: blue-violet above dark green
             [0x6C7FBD, 0x8483BC, 0xA58BB2, 0x459B8A, 0x88A7A2, 0xC09DA1, 0x2C816E, 0x578F79, 0x889078],
-            // night: pine and deep blue
-            [0x284D94, 0x2B5593, 0x3C4D8F, 0x136D6F, 0x29677D, 0x3A5E86, 0x066D5C, 0x18735D, 0x2B5D6C],
+            // night: pine and dark teal
+            [0x1A4D68, 0x15586A, 0x19636B, 0x006566, 0x3A7F7B, 0x1B7269, 0x036152, 0x1D6C5B, 0x035F5C],
         ]),
         Theme(id: "mountain", name: "Mountain", [
             // dawn: alpenglow pink on the snow, slate below
@@ -124,8 +125,8 @@ struct Theme: Identifiable {
             [0x8FA0D0, 0xB5A5CA, 0xDBB3A5, 0xD3C3CF, 0xE4CBBE, 0xE1BBAD, 0x7A85A2, 0x9D96A8, 0x96869B],
             // dusk: alpine violet
             [0x5C64BA, 0x7965BB, 0x9B6AB9, 0x898BC9, 0xC59EC3, 0xB58EBA, 0x5A6796, 0x7377A1, 0x6B6B9E],
-            // night: slate blue, the snow faintly lit
-            [0x2B3C86, 0x38448A, 0x494894, 0x4B5D9E, 0x6A79B1, 0x5769AA, 0x3A4A6F, 0x465678, 0x3A4571],
+            // night: slate and lavender, the snow faintly moonlit
+            [0x3A4B7A, 0x4B5082, 0x5D5589, 0x57608C, 0x8281AB, 0x746998, 0x43507B, 0x5C5F86, 0x524B78],
         ]),
         Theme(id: "sunflower", name: "Sunflower", [
             // dawn: lilac sky, petals still pale
@@ -140,8 +141,8 @@ struct Theme: Identifiable {
             [0xAAB4D3, 0xE0C191, 0xEDB15F, 0xECBC39, 0xF1CD76, 0xEBA227, 0x6E9E48, 0xC89A3A, 0xD88A2C],
             // dusk: violet over burnt orange
             [0x7B75CC, 0xA878C0, 0xCF85AA, 0xD8A67A, 0xEFB87F, 0xE89E68, 0x6A8E56, 0x91905B, 0xB18650],
-            // night: indigo above dim olive fields
-            [0x3241AB, 0x4947A9, 0x6649A3, 0x59679E, 0x8A70A0, 0x9D6D8C, 0x457461, 0x5B7562, 0x6C6A65],
+            // night: dim gold and amber fields under a plum edge
+            [0x71497A, 0x935147, 0xA25E2B, 0xA26A07, 0xBA8E1C, 0xB47308, 0x76771A, 0x9E8000, 0xA25F12],
         ]),
         Theme(id: "greenfield", name: "Greenfield", [
             // dawn: soft sky over dewy grass
@@ -156,8 +157,8 @@ struct Theme: Identifiable {
             [0x75A9DB, 0xAEB7CA, 0xDCBEA0, 0x9ECC95, 0xD1D79E, 0xDCC487, 0x56A94B, 0x8BB447, 0xB6B145],
             // dusk: violet sky over cooling green
             [0x6075CF, 0x7C74CF, 0xA384C4, 0x78A6CA, 0xAEA8C4, 0xD5A7B2, 0x3FA07D, 0x67A782, 0x919E86],
-            // night: deep sky blue, dark meadow
-            [0x2943B0, 0x3447B0, 0x4947B0, 0x2370A7, 0x3E61AE, 0x5356AF, 0x028978, 0x1D7F82, 0x366C94],
+            // night: dark meadow greens under a blue-green sky
+            [0x01605C, 0x046B53, 0x14764A, 0x287C42, 0x4D9351, 0x448335, 0x1E7729, 0x44842A, 0x40731A],
         ]),
     ]
 }

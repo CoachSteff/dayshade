@@ -69,6 +69,29 @@ import Foundation
     check(hue(sand) > 50 && hue(deepSand) < 50 && deepSand.L < sand.L, "dark ochre turns copper, not olive-brown")
     check(Theme.all.filter { !$0.naturalNight }.map(\.id) == ["classic"], "only Classic uses the jewel shift")
 
+    // Each theme stays recognisable after dark (B-045): the mean colour of every theme's Night scheme, as shown
+    // in light mode and deepened for dark mode at full night, is a clear OKLab distance from every other theme's.
+    // Before B-045 the nights converged on blue-violet (closest pair 0.024 light, 0.016 dark).
+    func meanLab(_ labs: [Lab]) -> Lab {
+        Lab(L: labs.map(\.L).reduce(0, +) / 9, a: labs.map(\.a).reduce(0, +) / 9, b: labs.map(\.b).reduce(0, +) / 9)
+    }
+    func distance(_ x: Lab, _ y: Lab) -> Double {
+        ((x.L - y.L) * (x.L - y.L) + (x.a - y.a) * (x.a - y.a) + (x.b - y.b) * (x.b - y.b)).squareRoot()
+    }
+    let nights = Theme.all.map { theme -> (id: String, light: Lab, dark: Lab) in
+        let night = theme.presets[6].palette.colors
+        return (theme.id, meanLab(night), meanLab(night.map { $0.deepened(night: 1, natural: theme.naturalNight) }))
+    }
+    for (i, x) in nights.enumerated() {
+        for y in nights[(i + 1)...] {
+            let light = distance(x.light, y.light), dark = distance(x.dark, y.dark)
+            check(light >= 0.06, "\(x.id) and \(y.id) nights differ in light mode: \(light)")
+            check(dark >= 0.05, "\(x.id) and \(y.id) nights differ in dark mode: \(dark)")
+        }
+    }
+    let monoNight = nights.first { $0.id == "monochrome" }!
+    check(chroma(monoNight.light) < 1e-4 && chroma(monoNight.dark) < 1e-4, "Monochrome's night stays grey")
+
     // Picking: a built-in scheme selects its theme; switching theme keeps the time of day of a kept scheme.
     var pick = WallSettings()
     pick.pickScheme("ocean.dusk")
