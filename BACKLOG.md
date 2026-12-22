@@ -42,13 +42,6 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 - Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: 261222-fine-pulsar · attempt: 1 · model: claude-sonnet-5-6 · branch b-058 (with B-058)
 
-### B-062 Prepare directory and list submissions for Dayshade  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) `docs/launch/listings.md` holds, for each of AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps and awesome-mac: its rules URL read on the day, an eligibility verdict, a duplicate check, the listing text within that place's limits (English, no em dashes, no income claims) and the screenshots it needs named as existing files; (2) the two awesome-list pull requests follow every contributing rule (checked rule by rule in the file), one entry each, opened under CoachSteff, checks not failing; (3) each directory submitted with its confirmation or listing link recorded here, or stopped at a sign-up, captcha, mail confirmation or payment with that exact step named as a hand-over to Steff; nothing says launch conversations or feedback are handled by AI.
-- Notes: Steff (2026-12-22) granted agents to open the pull requests under her GitHub account. Directory sign-ups that need a new account or a captcha: hand that one step to Steff, then continue.
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: 261222-active-elk · attempt: 1 · model: claude-sonnet-5-6 · branch b-062
-
 ## Ready
 
 ## Open
@@ -82,6 +75,15 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 
 ## Blocked
+
+### B-062 Prepare directory and list submissions for Dayshade  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `docs/launch/listings.md` holds, for each of AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps and awesome-mac: its rules URL read on the day, an eligibility verdict, a duplicate check, the listing text within that place's limits (English, no em dashes, no income claims) and the screenshots it needs named as existing files; (2) the two awesome-list pull requests follow every contributing rule (checked rule by rule in the file), one entry each, opened under CoachSteff, checks not failing; (3) each directory submitted with its confirmation or listing link recorded here, or stopped at a sign-up, captcha, mail confirmation or payment with that exact step named as a hand-over to Steff; nothing says launch conversations or feedback are handled by AI.
+- Notes: Steff (2026-12-22) granted agents to open the pull requests under her GitHub account. Directory sign-ups that need a new account or a captcha: hand that one step to Steff, then continue.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: 261222-active-elk · attempt: 1 · model: claude-sonnet-5-6 · branch b-062
+- Blocked: 2026-12-22 · (1) and (2) pass: `docs/launch/listings.md` merged; awesome-mac PR open under CoachSteff, https://github.com/jaywcjlove/awesome-mac/pull/6467 (MERGEABLE, all five READMEs). Waiting on: (a) open-source-mac-os-apps requires at least 5 stars in its PR template, Dayshade has 0 (checked 2026-12-22): open that PR once it has 5; (b) AlternativeTo, MacUpdate, MacBase, Mac App Supply and MacNative each need Steff to sign in or make an account; nothing filled in. Yab was unreachable for the worker, the lane and the lead, so whether she is already signed in is unknown. Question to Steff via orchestrator 261222-jade-gecko.
+
 ## Done
 
 ### B-064 Remove "No account needed" from the website  `P1`
