@@ -7,7 +7,7 @@ The code in this repository is licensed under the GNU Affero General Public Lice
 **Not covered by those licences, all rights reserved by Steff Vanhaverbeke:**
 
 - the name CoachSteff and the signature "Designed by CoachSteff";
-- the CoachSteff.live logo of the brand bar, in `website/img/coachsteff-ink.svg` and `website/img/coachsteff-mark.svg`;
+- the CoachSteff.live logo of the brand bar, in `website/img/coachsteff-ink.svg`, `website/img/coachsteff.svg` (its dark version) and `website/img/coachsteff-mark.svg`;
 - the places that carry the brand: the brand bar, the "Designed by CoachSteff" section and the footer of
   `website/index.html`, the author line in the README and the About panel.
 
