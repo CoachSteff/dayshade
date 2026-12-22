@@ -20,7 +20,7 @@ done
 SIGN_IDENTITY="${DAYSHADE_SIGN_IDENTITY:-Developer ID Application: CS Workx (BE) (D285U6J897)}"
 NOTARY_PROFILE="${DAYSHADE_NOTARY_PROFILE:-cs-workx-notary}"
 
-VERSION="1.9.0"
+VERSION="1.10.0"
 # Fail before the slow signing and notarization when the tap checkout is not there.
 if [[ $RELEASE == 1 ]]; then tools/update-tap.sh --check; fi
 BUILD="$(git rev-list --count HEAD 2>/dev/null || echo 1)"

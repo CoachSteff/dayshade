@@ -6,6 +6,8 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-22
+
 ### Added
 
 - Themes for the day cycle in Settings › Colours: Classic (today's colours) plus Dune, Monochrome, Ocean, Forest, Mountain, Sunflower and Greenfield, each with its own seven time-of-day schemes that shade with the sun; each scheme can also be kept all day from the *Colour Scheme* menu (*Theme* submenu); saved settings load as Classic and keep edited and own schemes; `--render --theme` (B-043)
@@ -165,7 +167,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/CoachSteff/dayshade/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/CoachSteff/dayshade/compare/v1.7.0...v1.9.0
 [1.8.0]: https://github.com/CoachSteff/dayshade/commits/4ad5279
 [1.7.0]: https://github.com/CoachSteff/dayshade/compare/v1.6.0...v1.7.0
