@@ -39,7 +39,7 @@ Dayshade is a calm, branded desktop for every screen you share: a living wallpap
 - **Themes for the day.** Eight themes each bring their own seven schemes: Classic (the original colours), Dune (sand, ochre and dusk violet), Monochrome (neutral greys only), Ocean (teals and deep blues), Forest (greens and moss), Mountain (slate, snow and alpine dusk), Sunflower (yellows and warm greens) and Greenfield (fresh greens and sky). Whichever you pick still shades with the sun.
 - **Follows light and dark mode.** Dark mode uses deep versions of every scheme (jewel tones for Classic; the other themes keep their own hues, and Monochrome stays grey) and crossfades when macOS switches.
 - **Your colour schemes.** Edit the built-in schemes, add as many of your own as you like, and share them as small JSON files.
-- **Logos.** The CoachSteff logo is in by default, and The House of Coaching logo is one click away. Add your own marks (SVG, PDF or PNG) and place each one on a grid.
+- **Logos.** A neutral "Your Logo" placeholder is in by default. Add your own marks (SVG, PDF or PNG) and place each one on a grid.
 - **Bars and shelves.** Glassy panels on the wallpaper: a strip under the menu bar, a shelf behind the Dock, or zones for files on your desktop.
 - **A clean screen for presenting.** One click hides the desktop icons on every display, so a screen share or a projector shows the wallpaper and your logos instead of forty files and a folder called *temp*.
 - **Light on your Mac.** It draws nothing while the screen sleeps or a full-screen app covers it, and slows down in Low Power Mode. Typical use is around 5 to 8% of one CPU core.
@@ -314,10 +314,8 @@ Copyright © 2026 Steff Vanhaverbeke. Dayshade for macOS, the app in this reposi
 
 A Windows version of Dayshade is planned. Only the macOS version is open source: the Windows version will not be, and it is not part of this repository.
 
-**The built-in logos are covered by neither licence.** The CoachSteff logo in `Resources/coachsteff.svg` belongs to Steff Vanhaverbeke, The House of Coaching logo in `Resources/thoc.svg` to The House of Coaching. If you build your own version, replace them with your own.
-
 Versions up to and including 1.2.0 were released under the GNU GPL, version 3 or later.
 
 ## Author
 
-Designed by CoachSteff (Steff Vanhaverbeke). Website: [dayshade.coachsteff.live](https://dayshade.coachsteff.live). The original gradients were sampled from The House of Coaching's wallpaper set.
+Designed by CoachSteff (Steff Vanhaverbeke). Website: [dayshade.coachsteff.live](https://dayshade.coachsteff.live).

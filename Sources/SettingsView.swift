@@ -1080,7 +1080,6 @@ struct AboutPane: View {
                 Link("Docs and images: \(AboutInfo.docsLicence.display)", destination: AboutInfo.docsLicence.url)
             }
             .font(.callout)
-            Text(AboutInfo.logoExclusion).font(.callout).foregroundStyle(.secondary)
         }
 
         Card(title: "Links") {
