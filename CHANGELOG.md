@@ -10,6 +10,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 - Every Settings pane now lays out each setting as its name on the left and its control on the right, with all controls in a card ending on one edge and explanations under their row: segmented and pop-up pickers, sliders, the name field and tint well no longer sit straight after their label; sliders line up in one column with their value at the end; Add, Import, Export and Export Current Frame sit on the right (B-044)
 - Colours › Time of day › *Try a time* shows the clock time next to its slider instead of a second "Now" beside the Now button (B-046)
+- The website's Settings pictures show the new layout (B-044)
 
 ## [1.10.0] - 2026-12-22
 
