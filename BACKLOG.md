@@ -7,15 +7,17 @@ last_groomed: 2026-12-15
 
 ## Doing
 
-## Ready
-
-## Open
 ### B-069 Keep accent controls in light page snapshots when another app is in front  `P3`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-025 worker
 - Done when: `-snapshotSettings` of a light page with another app frontmost draws toggles and accent buttons in the accent colour, byte-equal to the frontmost picture; dark output unchanged; `./test.sh` passes.
 - Notes: B-025 limited its becomeMain/becomeKey step to dark pages so light output stayed byte-equal; dropping that dark check should fix light too (untested). Today's workaround (project memory): bring the snapshot app to the front via System Events.
 - Checked: 2026-12-22
+- Sprint: lead 261222-silent-vista (night round, orchestrator 22:46) · worker: 261222-bold-eddy · attempt: 1 · model: claude-opus-5-6 · branch b-069
 
+
+## Ready
+
+## Open
 ### B-068 Add Steff's press photo, location and contact to the press kit once she decides  `P2`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-059 (night round: shipped without them)
 - Done when: per Steff's answers to (1) which photo, (2) whether the photo stays outside CC BY-SA (then README Licence and TRADEMARKS.md name the file as all rights reserved, press use only), (3) a contact link, and (4) whether the bio names her town: the press page and zip follow them, `tools/press-kit.sh --check` and `./test.sh` pass, live after `tools/deploy-website.sh`.
