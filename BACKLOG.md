@@ -6,13 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-045 Give each theme its own night colours so it stays recognisable after dark  `P1`
-- Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 10:20: "tune the night colours per theme so each theme stays recognisable after dark (Classic may keep its current night)")
-- Done when: (1) at 7:00 and 22:00 in December (night, and dawn before sunrise) Dune, Ocean, Forest, Mountain, Sunflower and Greenfield each keep a hue family of their own, clearly distinct from each other and from Classic, in light and in dark; Classic's night may stay as it is; (2) Monochrome stays pure grey (R=G=B) at every hour, light and dark; (3) by day (12:00, 17:00) every theme looks as before or better; the logo stays readable at every hour; (4) a test asserts the night palettes of the themes differ pairwise by a minimum OKLab distance (mean colour), and Monochrome chroma stays about 0; (5) a new contact sheet, all 8 themes x light/dark x 7:00/12:00/17:00/22:00 (via `--render --theme`), shown to Steff, where the night columns are clearly distinct per theme; CHANGELOG; `./test.sh` passes.
-- Notes: B-043 sheet (sprint session data `b-043/themes-contact-sheet.png`) shows Dune, Sunflower, Greenfield and Classic converging on blue-violet at night. Look at the themes' night/dawn schemes in `Sources/Themes.swift` and any shared night shading in `Sources/Palette.swift` (paletteForSun, deepened); `website/hero.js` ports Palette.swift, keep it in step if shared code changes.
-- Promoted: 2026-12-22 · by: session 261221-strong-cherry · confirmed: 2026-12-22 (Steff, via coordinator)
-- Sprint: 261221-strong-cherry · worker: 261222-new-sand · attempt: 1 · model: claude-opus-5-5 · branch b-045
-
 ## Ready
 ### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
 - Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
@@ -41,6 +34,14 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-045 Give each theme its own night colours so it stays recognisable after dark  `P1`
+- Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 10:20: "tune the night colours per theme so each theme stays recognisable after dark (Classic may keep its current night)")
+- Done when: (1) at 7:00 and 22:00 in December (night, and dawn before sunrise) Dune, Ocean, Forest, Mountain, Sunflower and Greenfield each keep a hue family of their own, clearly distinct from each other and from Classic, in light and in dark; Classic's night may stay as it is; (2) Monochrome stays pure grey (R=G=B) at every hour, light and dark; (3) by day (12:00, 17:00) every theme looks as before or better; the logo stays readable at every hour; (4) a test asserts the night palettes of the themes differ pairwise by a minimum OKLab distance (mean colour), and Monochrome chroma stays about 0; (5) a new contact sheet, all 8 themes x light/dark x 7:00/12:00/17:00/22:00 (via `--render --theme`), shown to Steff, where the night columns are clearly distinct per theme; CHANGELOG; `./test.sh` passes.
+- Notes: B-043 sheet (sprint session data `b-043/themes-contact-sheet.png`) shows Dune, Sunflower, Greenfield and Classic converging on blue-violet at night. Look at the themes' night/dawn schemes in `Sources/Themes.swift` and any shared night shading in `Sources/Palette.swift` (paletteForSun, deepened); `website/hero.js` ports Palette.swift, keep it in step if shared code changes.
+- Promoted: 2026-12-22 · by: session 261221-strong-cherry · confirmed: 2026-12-22 (Steff, via coordinator)
+- Sprint: 261221-strong-cherry · worker: 261222-new-sand · attempt: 1 · model: claude-opus-5-5 · branch b-045
+- Done: 2026-12-22 · evidence: (1) cause was the themes' own Night rows (all indigo/blue, hue 231-300); six Night rows retuned in `Sources/Themes.swift` (Dune plum/wine-rose, Ocean deep sea blue, Forest pine-teal, Mountain slate-lavender, Sunflower dim gold/amber, Greenfield meadow green), Classic and Monochrome unchanged, Palette.swift and hero.js unchanged; (2)(4) tests in `Tests/ThemeTests.swift`: pairwise night OKLab distance >= 0.06 light, >= 0.05 dark, Monochrome chroma < 1e-4 (min distance light 0.024 -> 0.071, dark 0.016 -> 0.053); (3)(5) lead viewed the new contact sheet (sprint session data `b-045/themes-contact-sheet.png`): night columns distinct per theme, Monochrome grey, logo readable, day unchanged; CHANGELOG, ARCHITECTURE; merged b-045, `./test.sh` 763 passed.
+
 ### B-043 Add themed day cycles: Dune, Monochrome, Ocean, Forest, Mountain, Sunflower, Greenfield  `P2`
 - Added: 2026-12-21 · source: Steff ("a more diverse color palette … desert (dune), black & white (monochrome), ocean, forest, mountain, sunflower, greenfield, etc.")
 - Done when: (1) Settings › Colours lets the user pick a theme for the day cycle: today's colours (as "Classic") plus Dune, Monochrome, Ocean, Forest, Mountain, Sunflower and Greenfield; (2) each theme has its own seven time-of-day schemes (dawn to night), so it still shades with the sun; (3) each theme also works as a single scheme kept all day, in the menu's Colour Scheme list; (4) dark mode deepening gives each theme a sensible night look (Monochrome stays grey, no tint); (5) saved settings load as Classic and keep users' edited and own schemes; tests cover the theme list and the load; (6) a contact sheet of every theme at four hours of the day, light and dark, reviewed by the lead; README and website feature text updated; `./test.sh` passes.
