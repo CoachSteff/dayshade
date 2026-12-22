@@ -659,7 +659,7 @@ struct LogosPane: View {
             }
             TrailingActions {
                 Button("Add Logo…", systemImage: "plus") { addFile() }
-                ForEach([LogoItem.coachsteff, .thoc], id: \.path) { item in
+                ForEach([LogoItem.yourLogo], id: \.path) { item in
                     if !state.settings.logos.contains(where: { $0.path == item.path }) {
                         Button("Add \(item.name)") { add(item) }
                     }
@@ -1080,7 +1080,6 @@ struct AboutPane: View {
                 Link("Docs and images: \(AboutInfo.docsLicence.display)", destination: AboutInfo.docsLicence.url)
             }
             .font(.callout)
-            Text(AboutInfo.logoExclusion).font(.callout).foregroundStyle(.secondary)
         }
 
         Card(title: "Links") {

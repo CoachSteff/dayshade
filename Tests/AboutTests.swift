@@ -13,7 +13,6 @@ import Foundation
     check(AboutInfo.tagline.hasPrefix("A living wallpaper"), "tagline")
     check(AboutInfo.licence.contains("GNU Affero General Public License, version 3 or later"), "AGPL v3-or-later")
     check(AboutInfo.licence.contains("CC BY-SA 4.0"), "CC BY-SA 4.0")
-    check(AboutInfo.logoExclusion == "The CoachSteff and The House of Coaching logos are not covered by these licences.", "logo exclusion")
     // What the standard About panel showed before B-038 (Info.plist copyright included) is in the About pane.
     check(AboutInfo.copyright.contains("Steff Vanhaverbeke") && AboutInfo.licence.contains("GNU Affero"), "Info.plist copyright and licence")
     check(AboutInfo.website.display == "dayshade.coachsteff.live" && AboutInfo.source.display == "github.com/CoachSteff/dayshade",

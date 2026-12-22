@@ -32,6 +32,7 @@ MainActor.assumeIsolated {
     dayCycleTests()
     themeTests()
     feedbackTests()
+    logoTests()
 }
 
 print("\(passes) passed, \(failures) failed")

@@ -28,7 +28,6 @@ struct AboutInfo {
     static var signature: String { "\(signaturePrefix) \(designer.title)" }
     static let copyright = "© 2026 Steff Vanhaverbeke"
     static let licence = "Copyleft: the code is free software under the GNU Affero General Public License, version 3 or later; the documentation and images under CC BY-SA 4.0. You may use, study, share and change them, as long as what you share stays under the same licence."
-    static let logoExclusion = "The CoachSteff and The House of Coaching logos are not covered by these licences."
 
     static let designer = Link(title: "CoachSteff", display: "coachsteff.live",
                                url: URL(string: "https://coachsteff.live")!)
