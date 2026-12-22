@@ -23,10 +23,10 @@ last_groomed: 2026-12-15
 
 ### B-058 Write the launch FAQ on the website and in the README  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) a FAQ section answers: why no contributions, why the Windows version is closed, what Dayshade costs in CPU and battery, what it sends over the network (nothing unless the update check is on), how it was built; (2) the CPU figure is measured again on the release build (method and number recorded in the item), the test count is recounted from `./test.sh`; (3) reviewed by the CoachSteff.live Studio.
+- Done when: (1) `#faq` after "Open source" on website/index.html and a matching FAQ in README.md answer, with the same facts: why no contributions (per CONTRIBUTING.md), why the Windows version is closed (no date, no requirements), what Dayshade costs in CPU and battery, what it sends over the network, how it was built (linking `#how-it-was-built`); (2) CPU measured again on the public v1.11.0 release build, with method, settings, sample count and number recorded in this item; the README CPU line matches it; the battery answer says what was and was not measured; test count recounted from `./test.sh`; (3) the network answer lists every path found in Sources: the opt-in daily update check, the manual Check for Updates, Apple geocoding when you use location or place search, links opened in your browser; (4) reviewed by the CoachSteff.live Studio (voice check, brand-voice review and quality-control gate, results recorded, then the orchestrator's pass); (5) no em dashes, checked at 1440 and 390 px light and dark, the rest of the page unchanged.
 - Notes: the launch-plan answer on the licence: the macOS code is a learning example you may copy, the Windows version is a separate product. Steff (2026-12-22): she does not review; the texts go through the CoachSteff.live Studio.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: pending · attempt: 1 · model: pending · branch b-058
+- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: 261222-fine-pulsar · attempt: 1 · model: claude-sonnet-5-6 · branch b-058
 
 ### B-059 Build a press kit page  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
@@ -37,10 +37,10 @@ last_groomed: 2026-12-15
 
 ### B-056 Add a "How it was built" section to the website  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) the site tells the full story of where Dayshade comes from and how it was built: its start as THOC Wall for Steff's own talks, the move to Dayshade and the CoachSteff brand, the release history; that the content, the launch campaign and the social media planning are made with AI in the CoachSteff.live Studio, with a link to it; AI coding agents, backlog and sprints (links to BACKLOG.md, CHANGELOG.md, ARCHITECTURE.md), the recounted test count, Developer ID signing and notarization, no telemetry; (2) every number in it checked against the repo on the day of publishing; (3) reviewed by the CoachSteff.live Studio; Steff does not review.
+- Done when: (1) `#how-it-was-built` after `#faq` on website/index.html tells the full story: THOC Wall origins, the rename to Dayshade and the CoachSteff brand, the release history, AI coding agents, backlog and sprints (links to BACKLOG.md, CHANGELOG.md, docs/ARCHITECTURE.md), that the content, the launch campaign and the social media planning are made with AI in the CoachSteff.live Studio (linked), the recounted test count, Developer ID signing and notarization, no telemetry (network paths stated precisely as in B-058); (2) every number has its count command recorded in this item, run on the day of publishing; (3) reviewed by the CoachSteff.live Studio (voice check, brand-voice review and quality-control gate, then the orchestrator's pass); Steff does not review; (4) no em dashes, checked at 1440 and 390 px light and dark, the rest of the page unchanged.
 - Notes: Steff (2026-12-22): tell it fully, with agents and numbers; the story is part of the education she builds with her audience. Base it on the repo history and LeftBrain, not on memory.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: pending · attempt: 1 · model: pending · branch b-056
+- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: 261222-fine-pulsar · attempt: 1 · model: claude-sonnet-5-6 · branch b-058 (with B-058)
 
 ### B-062 Prepare directory and list submissions for Dayshade  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
