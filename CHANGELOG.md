@@ -6,10 +6,26 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-22
+
+### Added
+
+- A public feedback channel for bug reports and ideas, [CoachSteff/feedback](https://github.com/CoachSteff/feedback): *Send Feedback…* in the menu and a Feedback link in Settings › About open a new bug report with the Dayshade and macOS versions filled in; README, CONTRIBUTING and the website point there instead of saying "do not open issues" (B-051, B-052)
+- `tools/launch-stats.sh` prints stars, forks and downloads per release asset; the first baseline is in `docs/launch/` (B-060)
+
 ### Changed
 
 - Website: a greyed-out *Download for Windows* button with "Windows version coming soon" next to every *Download for Mac*; screenshots cast the same soft shadow as on coachsteff.live; Install is grouped by platform, with Download, Homebrew and Build it yourself separated by lines; the site and README say only the macOS version is open source (B-047)
 - Website: the *Download for Windows* button has a soft filled background; *Designed by CoachSteff* links to design.coachsteff.live; the footer names the macOS code licence in full, AGPL-3.0-or-later (B-047)
+- The one built-in logo is a neutral "Your Logo" placeholder, on by default; saved settings that used the CoachSteff or The House of Coaching logo show it in the same place (B-048)
+- The website and README pictures show the neutral logo (B-049)
+- The About pane no longer carries a note on the built-in logos; README and TRADEMARKS drop the notes on the old logos and the gradient credit (B-050)
+- One tagline everywhere, "A calm, branded desktop for every screen you share": README, website title and link previews, the GitHub description and the Homebrew cask (B-053)
+- Website: *Sign in* and *Start free* moved from the header to the footer, and every *Download for Mac* says "No account needed" (B-054)
+
+### Removed
+
+- The CoachSteff and The House of Coaching logos from the app (B-048)
 
 ## [1.10.1] - 2026-12-22
 
@@ -180,7 +196,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.10.1...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/CoachSteff/dayshade/compare/v1.10.1...v1.11.0
 [1.10.1]: https://github.com/CoachSteff/dayshade/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/CoachSteff/dayshade/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/CoachSteff/dayshade/compare/v1.7.0...v1.9.0
