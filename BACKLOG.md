@@ -1,11 +1,17 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 47
+next_id: 48
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+### B-047 Website: Windows coming soon, screenshot shadows, a clearer Install section, macOS-only open source  `P1`
+- Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 11:20: greyed-out "Download for Windows" with "Windows version coming soon"; screenshots with a cast shadow as on coachsteff.live; Install split into Download, Homebrew and build it yourself with lines between; anticipate the Windows release; only the macOS version will be open source)
+- Done when: (1) next to every "Download for Mac" button a disabled "Download for Windows" button (no link, aria-disabled) with "Windows version coming soon"; (2) every screenshot (four frames, Settings pictures) and the simulated screens cast the coachsteff.live shadow (`figure img { box-shadow: var(--shadow) }`: light `0 10px 30px #03031414, 0 2px 6px #0303140d`, dark `0 14px 34px #00000047, 0 2px 8px #0000002e`); (3) Install is grouped by platform: macOS with Download, Homebrew and Build it yourself separated by horizontal lines, then Windows, coming soon, with no invented requirements; (4) the site and README say the macOS version is open source and the Windows version will not be; (5) `./test.sh`, deployed with `tools/deploy-website.sh`, checked live in Chromium and WebKit, light and dark, desktop and phone width.
+- Promoted: 2026-12-22 · by: session 261221-strong-cherry · confirmed: 2026-12-22 (Steff, via coordinator)
+- Sprint: 261221-strong-cherry · worker: lead · attempt: 1 · model: claude-opus-5-5 · branch main
+
 ## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`

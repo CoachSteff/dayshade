@@ -306,10 +306,12 @@ Settings are stored in the user defaults domain `io.github.coachsteff.dayshade`.
 
 ## Licence
 
-Copyright © 2026 Steff Vanhaverbeke. Dayshade is free software, with two licences:
+Copyright © 2026 Steff Vanhaverbeke. Dayshade for macOS, the app in this repository, is free software, with two licences:
 
 - **The code** is released under the **GNU Affero General Public License, version 3 or later**. You may use, study, share and change it, as long as anything you distribute, or offer to others over a network, stays under the same licence and keeps its source open. See [LICENSE](LICENSE).
 - **The documentation, the website and the images** (this README, everything in `docs/` and `website/`, the renders and the app icon) are released under **Creative Commons Attribution-ShareAlike 4.0 International**. You may share and adapt them, as long as you credit Steff Vanhaverbeke and share your version under the same licence. See [LICENSE-DOCS](LICENSE-DOCS).
+
+A Windows version of Dayshade is planned. Only the macOS version is open source: the Windows version will not be, and it is not part of this repository.
 
 **The built-in logos are covered by neither licence.** The CoachSteff logo in `Resources/coachsteff.svg` belongs to Steff Vanhaverbeke, The House of Coaching logo in `Resources/thoc.svg` to The House of Coaching. If you build your own version, replace them with your own.
 

@@ -49,10 +49,12 @@
       <h1>Dayshade</h1>
       <p class="tagline">A calm, branded desktop for every screen you share.</p>
       <p class="lead">You switch screens or start sharing, and the whole room sees your desktop. Dayshade makes that moment look neat: soft colours that are easy on the eyes, your own logo in place, and a background that quietly follows the time of day.</p>
-      <p class="buttons">
+      <p class="buttons hero-buttons">
         <a class="button primary" href="https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg">Download for Mac</a>
+        <button type="button" class="button soon" disabled aria-disabled="true" aria-describedby="win-soon-hero">Download for Windows</button>
         <a class="button" href="https://github.com/CoachSteff/dayshade">View on GitHub</a>
       </p>
+      <p class="soon-note hero-soon" id="win-soon-hero">Windows version coming soon</p>
       <!-- badges:start -->
       <ul class="pills" aria-label="Project facts">
         <li><a class="pill" href="https://github.com/CoachSteff/dayshade/releases" title="Release"><span class="pill-label">release</span><span class="pill-value">v1.10.1</span></a></li>
@@ -234,50 +236,80 @@
 
     <section class="wrap" id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install</h2>
-      <p class="section-lead">Free, signed and notarized by Apple. For macOS 15 Sequoia or later on a Mac with Apple silicon. <a href="#build">Developers can build it from source</a>.</p>
-      <div class="install">
-        <div>
-          <h3>Download</h3>
-          <p><a class="button primary" href="https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg">Download for Mac</a></p>
-          <p class="note">Always the latest version, as a disk image. Older versions and the changelog are on <a href="https://github.com/CoachSteff/dayshade/releases">GitHub</a>.</p>
-          <p class="step">Or with Homebrew</p>
-          <div class="code wrap-code"><pre><code>brew install --cask coachsteff/tap/dayshade</code></pre><button type="button" class="copy" aria-label="Copy the Homebrew install command">Copy</button></div>
-          <p class="note">Update checks are off by default. You can opt in under Settings › General, and Dayshade then asks GitHub once a day whether a newer version is out. It never downloads or installs anything by itself.</p>
+      <p class="section-lead">Free. Dayshade runs on the Mac today; a Windows version is coming soon.</p>
+
+      <div class="platform" id="mac" aria-labelledby="mac-title">
+        <h3 class="platform-title" id="mac-title">macOS</h3>
+        <p class="platform-req">macOS 15 Sequoia or later, on a Mac with Apple silicon. Signed and notarized by Apple.</p>
+
+        <div class="install part" id="download">
+          <div>
+            <h4>Download</h4>
+            <p><a class="button primary" href="https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg">Download for Mac</a></p>
+            <p class="note">Always the latest version, as a disk image. Older versions and the changelog are on <a href="https://github.com/CoachSteff/dayshade/releases">GitHub</a>.</p>
+            <p class="note">Update checks are off by default. You can opt in under Settings › General, and Dayshade then asks GitHub once a day whether a newer version is out. It never downloads or installs anything by itself.</p>
+          </div>
+          <div>
+            <h4>Then</h4>
+            <ol class="steps">
+              <li><strong>Open <code>Dayshade.dmg</code></strong> and drag Dayshade onto the Applications folder.</li>
+              <li><strong>Open Dayshade from Applications.</strong> The first time, macOS says it was downloaded from the internet and that Apple checked it; click <em>Open</em>.</li>
+              <li><strong>Look for the sun icon</strong> in the menu bar. To start Dayshade with your Mac, turn on <em>Open at login</em> in Settings.</li>
+            </ol>
+          </div>
         </div>
-        <div>
-          <h3>Then</h3>
-          <ol class="steps">
-            <li><strong>Open <code>Dayshade.dmg</code></strong> and drag Dayshade onto the Applications folder.</li>
-            <li><strong>Open Dayshade from Applications.</strong> The first time, macOS says it was downloaded from the internet and that Apple checked it; click <em>Open</em>.</li>
-            <li><strong>Look for the sun icon</strong> in the menu bar. To start Dayshade with your Mac, turn on <em>Open at login</em> in Settings.</li>
-          </ol>
+
+        <hr class="part-rule">
+
+        <div class="install part" id="homebrew">
+          <div>
+            <h4>Homebrew</h4>
+            <p class="note">If you already use <a href="https://brew.sh">Homebrew</a>, install the same signed app from the CoachSteff tap.</p>
+          </div>
+          <div>
+            <p class="step">Install</p>
+            <div class="code wrap-code"><pre><code>brew install --cask coachsteff/tap/dayshade</code></pre><button type="button" class="copy" aria-label="Copy the Homebrew install command">Copy</button></div>
+            <p class="step">Update later</p>
+            <div class="code wrap-code"><pre><code>brew upgrade --cask dayshade</code></pre><button type="button" class="copy" aria-label="Copy the Homebrew update command">Copy</button></div>
+          </div>
+        </div>
+
+        <hr class="part-rule">
+
+        <div class="install part build" id="build">
+          <div>
+            <h4>Build it yourself</h4>
+            <p class="note">The macOS version is open source. For developers who want to read or change the code. You need:</p>
+            <ul class="checklist">
+              <li>macOS 15 Sequoia or later</li>
+              <li>A Mac with Apple silicon</li>
+              <li>Xcode command line tools, installed with<br><code>xcode-select --install</code></li>
+            </ul>
+          </div>
+          <div>
+            <p class="step">1. Download the code</p>
+            <div class="code"><pre><code>git clone https://github.com/CoachSteff/dayshade.git</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></div>
+            <p class="step">2. Build, install and start it</p>
+            <div class="code"><pre><code>cd dayshade &amp;&amp; ./build.sh install</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></div>
+            <p class="note">It takes about a minute in Terminal, with nothing else to download. Dayshade lands in your Applications folder and starts.</p>
+          </div>
         </div>
       </div>
 
-      <div class="install build" id="build">
-        <div>
-          <h3>Build it yourself</h3>
-          <p class="note">For developers who want to read or change the code. You need:</p>
-          <ul class="checklist">
-            <li>macOS 15 Sequoia or later</li>
-            <li>A Mac with Apple silicon</li>
-            <li>Xcode command line tools, installed with<br><code>xcode-select --install</code></li>
-          </ul>
-        </div>
-        <div>
-          <h3>In Terminal</h3>
-          <p class="step">1. Download the code</p>
-          <div class="code"><pre><code>git clone https://github.com/CoachSteff/dayshade.git</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></div>
-          <p class="step">2. Build, install and start it</p>
-          <div class="code"><pre><code>cd dayshade &amp;&amp; ./build.sh install</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></div>
-          <p class="note">It takes about a minute, with nothing else to download. Dayshade lands in your Applications folder and starts.</p>
+      <div class="platform" id="windows" aria-labelledby="windows-title">
+        <h3 class="platform-title" id="windows-title">Windows</h3>
+        <div class="install part">
+          <div>
+            <p><button type="button" class="button soon" disabled aria-disabled="true" aria-describedby="win-soon-install">Download for Windows</button></p>
+            <p class="soon-note" id="win-soon-install">Windows version coming soon</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="wrap narrow" aria-labelledby="oss-title">
       <h2 id="oss-title">Open source</h2>
-      <p>Dayshade is free software. The code is released under the GNU Affero General Public License, version 3 or later, and the documentation, this website and the images under Creative Commons Attribution-ShareAlike 4.0. You may use it, study it, share it and change it, as long as what you share stays open under the same terms. It is plain Swift and SwiftUI, with no dependencies to download. Read the code on <a href="https://github.com/CoachSteff/dayshade">GitHub</a>, or start with <a href="https://github.com/CoachSteff/dayshade/blob/main/docs/ARCHITECTURE.md">how the pieces fit together</a>.</p>
+      <p>Dayshade for macOS is free software; the Windows version, when it comes, will not be open source. The macOS code is released under the GNU Affero General Public License, version 3 or later, and the documentation, this website and the images under Creative Commons Attribution-ShareAlike 4.0. You may use it, study it, share it and change it, as long as what you share stays open under the same terms. It is plain Swift and SwiftUI, with no dependencies to download. Read the code on <a href="https://github.com/CoachSteff/dayshade">GitHub</a>, or start with <a href="https://github.com/CoachSteff/dayshade/blob/main/docs/ARCHITECTURE.md">how the pieces fit together</a>.</p>
     </section>
 
     <section class="wrap" aria-labelledby="maker-title">
@@ -294,7 +326,7 @@
   </main>
 
   <footer class="wrap footer">
-    <p>© 2026 Steff Vanhaverbeke · <a href="https://github.com/CoachSteff/dayshade">GitHub</a> · Code <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE">AGPL-3.0</a> · Docs and images <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE-DOCS">CC BY-SA 4.0</a></p>
+    <p>© 2026 Steff Vanhaverbeke · <a href="https://github.com/CoachSteff/dayshade">GitHub</a> · macOS code <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE">AGPL-3.0</a> · Docs and images <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE-DOCS">CC BY-SA 4.0</a></p>
     <a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener">
       <svg viewBox="0 0 562 562" fill="currentColor" aria-hidden="true"><path d="M336.39,34.08c3.16,0,5.94.5,8.32,1.48,2.38.99,4.2,2.38,5.49,4.16,1.28,1.78,1.88,3.76,1.78,5.94s-1.14,4.46-3.12,6.83c-4.16,5.75-7.82,11.24-10.99,16.48-3.17,5.25-5.94,10.65-8.32,16.19-2.38,5.55-4.41,11.34-6.09,17.37-1.68,6.04-3.12,12.62-4.31,19.75-.99,4.95-1.78,13.71-2.37,26.28-.59,12.58-1.14,27.08-1.63,43.51-.5,16.44-.99,33.81-1.48,52.12-.5,18.32-.94,35.59-1.34,51.83,11.09-3.16,21.78-7.67,32.08-13.51,10.29-5.84,19.8-14.6,28.51-26.28,1.98-2.77,3.86-4.46,5.64-5.05,1.78-.59,3.07-.3,3.86.89.79,1.19.99,3.12.59,5.79s-1.59,5.89-3.56,9.65c-3.76,6.93-8.12,12.87-13.07,17.82-4.95,4.95-10.35,9.21-16.19,12.77s-12.03,6.64-18.56,9.21c-6.53,2.58-13.17,4.85-19.9,6.83-.39,11.49-.74,21.44-1.03,29.85-.3,8.42-.64,14.51-1.03,18.27-2.16,19.8-6.23,36.93-12.21,51.38-5.99,14.45-13.02,26.28-21.11,35.49s-16.69,15.79-25.8,19.75-17.82,5.35-26.14,4.16c-11.09-1.78-20-5.89-26.73-12.33-6.73-6.44-11.63-14.11-14.7-23.02s-4.46-18.66-4.16-29.25c.3-10.59,1.93-21.04,4.9-31.33,4.35-14.45,9.95-26.08,16.78-34.9,6.83-8.81,14.4-15.79,22.72-20.94s17.23-8.96,26.73-11.43,19.2-4.6,29.11-6.39c0-14.06-.1-28.51-.3-43.36-.2-14.85-.25-29.8-.15-44.85s.44-30.04,1.03-45c.59-14.95,1.77-29.55,3.54-43.81,2.16-19.01,5.54-34.55,10.15-46.63,4.61-12.07,9.57-21.48,14.88-28.22,5.31-6.73,10.54-11.33,15.69-13.81,5.15-2.47,9.3-3.71,12.47-3.71l.02.02ZM227.39,445.43c9.9-2.58,18.07-7.48,24.5-14.7,6.43-7.23,11.53-16.24,15.29-27.03s6.48-23.02,8.17-36.68c1.68-13.66,2.82-28.41,3.42-44.25-9.5,2.38-18.66,5.15-27.47,8.32s-16.98,7.28-24.5,12.33c-7.53,5.05-14.16,11.34-19.9,18.86-5.75,7.53-10.1,17.03-13.07,28.51-.79,2.97-1.39,6.68-1.78,11.14-.4,4.46-.4,8.96,0,13.51.39,4.55,1.34,9.01,2.82,13.37,1.48,4.35,3.61,8.02,6.39,10.99,2.77,2.97,6.28,5.1,10.54,6.39s9.45,1.04,15.59-.74v-.02Z"/></svg>
       <span>Designed by CoachSteff</span>

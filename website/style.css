@@ -10,6 +10,8 @@
   --accent: #9b5de5;        /* the app's violet */
   --accent-text: #6e35c2;   /* darker violet, readable as text on a light background */
   --shadow: 0 20px 50px -20px rgba(40, 20, 80, 0.35), 0 4px 12px rgba(40, 20, 80, 0.08);
+  /* Screenshot cast shadow, the same values as coachsteff.live's `figure img` (--shadow there) */
+  --shot-shadow: 0 10px 30px rgba(3, 3, 20, 0.08), 0 2px 6px rgba(3, 3, 20, 0.05);
   --radius: 18px;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -24,6 +26,7 @@
     --line: #2c2939;
     --accent-text: #c7a3f7;
     --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shot-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
   }
 }
 
@@ -113,6 +116,11 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
 }
 .button.primary { background: var(--accent-text); border-color: transparent; color: #fff; }
 .button:hover { transform: translateY(-1px); }
+/* "Download for Windows": shown, greyed out and not clickable until the Windows version exists */
+.button.soon, .button.soon:hover { font: inherit; font-weight: 600; color: var(--muted); background: transparent; border: 1px dashed var(--line); cursor: not-allowed; opacity: 0.75; transform: none; }
+.soon-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.hero-buttons { margin-bottom: 10px; }
+.hero-soon { margin-bottom: 64px; }
 
 @media (prefers-color-scheme: dark) {
   .button.primary { background: #7c45d0; }
@@ -123,7 +131,7 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
   margin: 0;
   border-radius: var(--radius) var(--radius) 0 0;
   overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shot-shadow);
   background: #000;
 }
 .screen { container-type: inline-size; position: relative; }
@@ -294,7 +302,7 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
 
 figure { margin: 0; }
 
-.frames img, .settings img { border-radius: 12px; box-shadow: var(--shadow); }
+.frames img, .settings img { border-radius: 12px; box-shadow: var(--shot-shadow); }
 
 figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
 figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 6px; }
@@ -323,7 +331,6 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 
 .settings { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 768px) { .settings { grid-template-columns: 1fr 1fr; } }
-.settings img { box-shadow: none; }
 
 /* ---------- Install ---------- */
 
@@ -357,11 +364,16 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 }
 .copy:hover { background: rgba(255, 255, 255, 0.22); }
 .note { color: var(--muted); font-size: 1rem; }
-.install h3 { margin-top: 0; }
+.install h4 { margin: 0 0 12px; font-size: 1.15rem; }
 .steps { padding-left: 1.3em; margin: 0; }
 .steps li { margin-bottom: 14px; }
 .steps li::marker { color: var(--accent-text); font-weight: 700; }
-.install.build { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+.part-rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+/* Install is grouped by platform, so a Windows download can slot in beside the Mac one later */
+.platform { margin-top: 40px; }
+.platform + .platform { margin-top: 56px; padding-top: 40px; border-top: 2px solid var(--line); }
+.platform-title { font-size: 1.5rem; margin: 0 0 4px; }
+.platform-req { color: var(--muted); font-size: 1rem; margin: 0 0 32px; }
 
 /* ---------- Made by ---------- */
 
