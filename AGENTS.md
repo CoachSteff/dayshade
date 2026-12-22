@@ -10,6 +10,7 @@ Pointers only; the substance lives in the documents below.
 - Website: `tools/deploy-website.sh` after every release and every change in `website/`
 - Tests: `./test.sh`, described in the README
 - Badges and website pills: `swift tools/badges.swift` after a version bump or badge change; `./test.sh` checks them
+- Press kit (`website/press/`): `tools/press-kit.sh` rebuilds the zip after `tools/badges.swift` or a change to the page; `./test.sh` checks it
 - Visual checks without screen recording: `--render` and `-snapshotSettings`, both in the README
 - Changes ship as releases: BACKLOG.md, CHANGELOG.md, the release skill.
 - Brand, licences and what may be copied: [TRADEMARKS.md](TRADEMARKS.md), [CONTRIBUTING.md](CONTRIBUTING.md)

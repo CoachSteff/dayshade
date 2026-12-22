@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Fixed
+
+- *Send Feedback…* opens the Dayshade bug form with the app already chosen (B-065)
+
 ## [1.11.0] - 2026-12-22
 
 ### Added

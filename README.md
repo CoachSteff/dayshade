@@ -290,6 +290,8 @@ The badges at the top of this README and the pills on the website come from one 
 
 `./build.sh release` builds the same app, signs it with the Developer ID of CS Workx (BE) with the hardened runtime, has Apple notarize it, staples the ticket and leaves `build/Dayshade-<version>.dmg` (the app and an Applications shortcut, itself signed, notarized and stapled) and `build/Dayshade-<version>.zip` ready to attach to a GitHub release. It stops at the first step that fails. Add `install` to install that copy too. The plain `./build.sh` signs ad hoc and stays the way to build for yourself.
 
+After raising `VERSION` in `build.sh`, and before the release commit, run `swift tools/badges.swift` and then `tools/press-kit.sh`: the first writes the version into the badges and the press page, the second rebuilds the press kit zip from that page. `./test.sh` fails while either is out of step.
+
 It needs two things in the keychain of the Mac that builds:
 
 - the identity "Developer ID Application: CS Workx (BE) (D285U6J897)" (`security find-identity -v -p codesigning`);
