@@ -7,11 +7,6 @@ last_groomed: 2026-12-15
 
 ## Doing
 
-### B-067 LinkedIn crops of the demo video  `P2`
-- Added: 2026-12-22 · source: orchestrator 261222-jade-gecko (night round, 22:10)
-- Done when: (1) 1080x1350 (4:5) and 1080x1080 versions of the 37 s demo and of the 10 s loop, h264, yuv420p, no audio, same content; (2) every caption fully inside the frame and readable at phone size, checked on a contact sheet of one frame per second; (3) only Your Logo and dummy files; (4) paths given to the orchestrator; nothing posted.
-- Sprint: lead 261222-silent-vista (night round) · worker: 261222-prime-ocean · attempt: 1 · model: claude-opus-5-6 · not published (session data folder)
-
 ### B-066 Quit Dayshade on `brew uninstall`  `P2`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-057 (lane C 261222-long-cherry)
 - Done when: (1) the tap's `Casks/dayshade.rb` has `uninstall quit: "io.github.coachsteff.dayshade"`, kept by `tools/update-tap.sh` and checked by `./test.sh`; (2) on a clean macOS 15 VM, `brew uninstall --cask dayshade` while Dayshade runs ends the process; (3) tap pushed after the matching GitHub release exists.
@@ -70,6 +65,13 @@ last_groomed: 2026-12-15
 - Sprint: lead 261222-silent-vista (night round) · worker: 261222-neat-creek · attempt: 2 · model: claude-sonnet-5-6 · branch b-062n
 
 ## Done
+
+### B-067 LinkedIn crops of the demo video  `P2`
+- Added: 2026-12-22 · source: orchestrator 261222-jade-gecko (night round, 22:10)
+- Done when: (1) 1080x1350 (4:5) and 1080x1080 versions of the 37 s demo and of the 10 s loop, h264, yuv420p, no audio, same content; (2) every caption fully inside the frame and readable at phone size, checked on a contact sheet of one frame per second; (3) only Your Logo and dummy files; (4) paths given to the orchestrator; nothing posted.
+- Sprint: lead 261222-silent-vista (night round) · worker: 261222-prime-ocean · attempt: 1 · model: claude-opus-5-6 · not published (session data folder)
+- Done: 2026-12-22 · evidence: (1) lead's ffprobe: demo 1080x1350 and 1080x1080 at 37.4 s, loop 1080x1350 and 1080x1080 at 10.0 s, h264, 30 fps, video stream only (7.1 to 9.1 MB and 2.1 to 2.6 MB); re-cut by ffmpeg from the B-055 4K takes and caption images with a crop that follows the action, same texts and timing; (2) lead viewed a one-frame-per-second contact sheet of the 4:5 demo (Opus): every caption inside the frame and readable, the click, the colours and the logo drag visible; (3) only Your Logo, dummy files, the app and the VM menu bar; (4) files in the lead's session data folder `linkedin/` (not published), paths sent to orchestrator 261222-jade-gecko. Rebuild: `bash work/all.sh` there.
+
 
 ### B-059 Build a press kit page  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
