@@ -1,11 +1,24 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 63
+next_id: 66
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+
+### B-063 Put "Report a bug" and "Suggest an idea" buttons in the website's brand bar  `P1`
+- Added: 2026-12-22 · source: Steff, 22 Dec 2026 20:01 (via orchestrator 261222-bright-sparrow): "ik dacht dat we een makkelijke weg gingen bouwen voor mensen om feedback te geven? Ik vind die niet meteen terug op de sites?"; 20:05: feedback stays on GitHub only, "Maak duidelijke links in de balk van het logo, buttons bovenaan rechts."
+- Done when: (1) the brand bar on `website/index.html` keeps the CoachSteff.live logo on the left and shows two buttons on the right, "Report a bug" and "Suggest an idea", opening `https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml` and `…?template=idea-dayshade.yml` (forms with App already set to Dayshade); (2) the Feedback links in the Open source paragraph and the footer go to the same two forms instead of the repo home page; (3) README.md's feedback mention links the same two forms (commit only); (4) buttons look right and stay on one line with the logo at 1440 and 390 px, light and dark, in a local preview and live after `tools/deploy-website.sh`; (5) `./test.sh` passes; Sign in and Start free stay in the footer (B-054).
+- Notes: website only, no app release. The app's "Send Feedback…" still opens the shared `bug-report.yml` (App dropdown not prefilled): follow-up B-065.
+- Promoted: 2026-12-22 · by: 261222-long-eddy · confirmed: 2026-12-22 (Steff, 20:05, via orchestrator)
+
+### B-064 Remove "No account needed" from the website  `P1`
+- Added: 2026-12-22 · source: Steff, 22 Dec 2026 20:05 (via orchestrator 261222-bright-sparrow): "Onder 'Download for Mac' staat nu 'No account needed'. Dat moet eraf, want is erg verwarrend. [...] Verwijderen dus."
+- Done when: (1) no "No account needed" anywhere in `website/` (HTML and the unused `.no-account` CSS removed); (2) the Download for Mac buttons and their surroundings still look right at 1440 and 390 px, live after `tools/deploy-website.sh`.
+- Notes: reverses B-054 criterion 3 (Steff, 22 Dec 2026 20:05).
+- Promoted: 2026-12-22 · by: 261222-long-eddy · confirmed: 2026-12-22 (Steff, 20:05, via orchestrator)
+
 ## Ready
 
 ### B-055 Make a 30–45 s demo video and a 10 s GIF of Dayshade  `P2`
@@ -45,6 +58,12 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 
 ## Open
+### B-065 Open the Dayshade bug form from the app's "Send Feedback…"  `P2`
+- Added: 2026-12-22 · source: sprint 261222-long-eddy (B-063)
+- Done when: `Sources/Feedback.swift` opens `template=bug-report-dayshade.yml` (App preset to Dayshade) with app-version and macos-version still prefilled; unit test updated; live click shows App, App version and macOS version filled; ships with the next app release.
+- Notes: today it opens the shared `bug-report.yml`, whose App dropdown cannot be prefilled from the URL.
+- Checked: 2026-12-22
+
 ### B-061 Submit Dayshade to the official Homebrew cask  `P3`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (not yet defined)
@@ -121,7 +140,7 @@ last_groomed: 2026-12-15
 
 ### B-054 Move "Sign in" and "Start free" from the website header to the footer  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) the brand bar on `website/index.html` keeps the CoachSteff.live logo but no longer shows "Sign in" or "Start free"; (2) both links sit in the footer; (3) next to every "Download for Mac" the page says "No account needed"; (4) checked in a local preview at desktop and phone width, and live after `tools/deploy-website.sh`.
+- Done when: (1) the brand bar on `website/index.html` keeps the CoachSteff.live logo but no longer shows "Sign in" or "Start free"; (2) both links sit in the footer; (3) ~~next to every "Download for Mac" the page says "No account needed"~~ (reversed by Steff, 22 Dec 2026 20:05: removed, see B-064); (4) checked in a local preview at desktop and phone width, and live after `tools/deploy-website.sh`.
 - Notes: launch plan: sales language on a free app reads as a funnel.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 - Sprint: lead 261222-long-brook · worker: 261222-bold-wolf · attempt: 1 · model: claude-sonnet-5-6 · branch b-053
