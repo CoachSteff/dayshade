@@ -7,6 +7,29 @@ last_groomed: 2026-12-15
 
 ## Doing
 
+### B-026 Honour -forceAppearance for the Settings window on a normal launch  `P3`
+- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
+- Done when: `-openSettings YES -forceAppearance dark` opens a dark Settings window while the system is light, so live checks can capture dark without touching the system setting; normal launch without the argument unchanged.
+- Notes: macOS 27 ignores `-AppleInterfaceStyle Dark`; `Sources/App.swift` applies `forceAppearance` only to snapshots.
+- Checked: 2026-12-21
+- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-wise-deer · attempt: 1 · model: claude-opus-5-6 · branch b-026
+
+
+### B-025 Draw vibrant controls in dark page snapshots  `P3`
+- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
+- Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
+- Notes: same cause as B-012 (vibrant layers skipped by `cacheDisplay`); the B-012 fix runs only with `-snapshotSidebar`.
+- Checked: 2026-12-21
+- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-refined-glass · attempt: 1 · model: claude-opus-5-6 · branch b-025
+
+
+### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
+- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
+- Done when: `./build.sh release` builds and mounts no image with `hdiutil` (macOS 27 prints "'hdiutil create' is deprecated, use 'diskutil image create'"), and the resulting DMG still passes B-018's checks 2 and 4.
+- Checked: 2026-12-21
+- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-deft-cobble · attempt: 1 · model: claude-sonnet-5-6 · branch b-024
+
+
 ## Ready
 
 ## Open
@@ -21,23 +44,6 @@ last_groomed: 2026-12-15
 - Done when: (not yet defined)
 - Notes: Homebrew requires 75 stars (225 when self-submitted) and a repo older than 30 days; goal for after the launch. Own tap already works.
 - Checked: 2026-12-22
-
-### B-025 Draw vibrant controls in dark page snapshots  `P3`
-- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
-- Done when: `-snapshotSettings -settingsPane general -forceAppearance dark` shows toggles and accent buttons in the accent colour like the real dark window (compared with a `screencapture -l`), light page output byte-equal to before; `./test.sh` passes.
-- Notes: same cause as B-012 (vibrant layers skipped by `cacheDisplay`); the B-012 fix runs only with `-snapshotSidebar`.
-- Checked: 2026-12-21
-
-### B-026 Honour -forceAppearance for the Settings window on a normal launch  `P3`
-- Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
-- Done when: `-openSettings YES -forceAppearance dark` opens a dark Settings window while the system is light, so live checks can capture dark without touching the system setting; normal launch without the argument unchanged.
-- Notes: macOS 27 ignores `-AppleInterfaceStyle Dark`; `Sources/App.swift` applies `forceAppearance` only to snapshots.
-- Checked: 2026-12-21
-
-### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
-- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
-- Done when: `./build.sh release` builds and mounts no image with `hdiutil` (macOS 27 prints "'hdiutil create' is deprecated, use 'diskutil image create'"), and the resulting DMG still passes B-018's checks 2 and 4.
-- Checked: 2026-12-21
 
 ## Blocked
 
