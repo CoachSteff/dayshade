@@ -6,48 +6,64 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-## Ready
 ### B-048 Make a neutral "Your Logo" the only built-in logo  `P1`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose)
 - Done when: (1) `Resources/yourlogo.svg` is the neutral logo from Steff's Drive (`…/CoachSteff - Logo/YourLogo.svg`), copied by `build.sh`; `Resources/coachsteff.svg` and `Resources/thoc.svg` are gone from the repo and from the built app bundle; (2) a fresh install (no settings.v1) shows the neutral logo as its one default logo, and the Logos pane offers it as the only built-in; (3) saved settings that reference `builtin:coachsteff` or `builtin:thoc` load as the neutral logo in the same rect, covered by a test; (4) `./test.sh` passes.
 - Notes: default is `LogoItem.coachsteff` in `Sources/Settings.swift:44,110`; built-in list in `Sources/SettingsView.swift:662`; path doc in `Sources/Logo.swift:8`. The "Designed by CoachSteff" signature (About pane, website, README author line) stays.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: 261222-fresh-pond · attempt: 1 · model: claude-sonnet-5-6 · branch b-048
 
 ### B-049 Show the neutral logo in every example picture and on the website  `P1`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose)
 - Done when: (1) the website wallpaper examples (`website/index.html` hero and frames, `img/coachsteff.svg` as `wall-logo`) use the neutral logo; (2) every example image (`website/img/*.webp`, `hero-*.jpg`, `og.jpg`, README pictures) is regenerated and shows the neutral logo, never the CoachSteff or THOC logo (checked by eye on each file); (3) alt texts no longer name the CoachSteff logo; (4) the brand bar (`coachsteff-ink.svg`) and the "Designed by CoachSteff" section stay unchanged; (5) `tools/deploy-website.sh --check` passes after deploy.
 - Notes: depends on B-048 for the Settings pictures. Snapshot recipe for the Settings pictures in project memory (2026-12-22, clean settings via `-settings.v1`, now with the neutral logo instead of CoachSteff).
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: pending (after B-048) · attempt: 1 · model: claude-opus-5-6 · branch b-049
 
 ### B-050 Drop the logo copyright notes for The House of Coaching and CoachSteff logos  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose)
 - Done when: (1) `command grep -rniI "house of coaching\|thoc.svg\|coachsteff.svg\|CoachSteff logo"` over README.md, TRADEMARKS.md, CONTRIBUTING.md, `website/` and `Sources/` finds no copyright or licence statement about either logo and no gradient credit to The House of Coaching (CHANGELOG history and the `thocViolet`/THOC Wall migration code excepted); (2) README's Logos feature line describes the neutral default logo; (3) `AboutInfo.logoExclusion` is removed or reworded so the About pane no longer names either logo; (4) TRADEMARKS.md still reserves the name CoachSteff and the "Designed by CoachSteff" signature; (5) `./test.sh` passes.
 - Notes: after B-048. Also remove the README credit "The original gradients were sampled from The House of Coaching's wallpaper set" (Steff, 2026-12-22: irrelevant, goes).
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: 261222-fresh-pond · attempt: 1 · model: claude-sonnet-5-6 · branch b-048
+
 ### B-051 Create the public feedback repo  `P1`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) the new public repo `CoachSteff/feedback`, shared by all apps, exists with Discussions on (Q&A, Ideas) and issue forms (each with an "App" dropdown, one label per app) for "Bug report" (app version, macOS version, Mac model, steps) and "Idea"; (2) its README says what it is for, that code contributions are not taken, and links the app sites; (3) a test report filed and closed by an agent shows the form works.
 - Notes: launch plan: the channel must be open before 2027-01-02. B-052 links it everywhere.
 - Notes: Steff (2026-12-22) chose one shared repo; app code repos keep issues closed. Agents may create it under her GitHub account.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: 261222-warm-ruby · attempt: 1 · model: claude-sonnet-5-6 · branch none (repo CoachSteff/feedback)
 
 ### B-052 Point README, website and app at the feedback channel  `P1`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) README and CONTRIBUTING.md keep "no code contributions" but replace "do not open issues" with a link to the feedback channel from B-051 for bug reports and ideas; (2) the website has a Feedback link in the Open source section and the footer; (3) the app has a "Send Feedback…" item in the menu and a Feedback link in Settings › About, both opening the channel's new-report URL with the Dayshade version and macOS version prefilled; (4) `./test.sh` passes and a live click opens the right URL.
 - Notes: after B-051. Launch plan risk #1: nobody can report a bug today. Dayshade launch on Product Hunt 2027-01-29. No feature freeze (Steff, 2026-12-22): release as soon as possible, LinkedIn teasing starts 2026-12-23.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: 261222-deep-hazel · attempt: 1 · model: claude-sonnet-5-6 · branch b-052
 
 ### B-053 Use one tagline everywhere and drop "formerly THOC Wall" from the README opening  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) README's first sentence uses the site's line "A calm, branded desktop for every screen you share", and the README subtitle, `<title>`, og:description, GitHub repo description and the Homebrew cask `desc` all say the same; (2) "formerly THOC Wall" no longer appears in README's opening paragraph (a history note lower down may stay); (3) `tools/deploy-website.sh --check` passes after deploy.
 - Notes: launch plan: "Twee taglines voor Dayshade". Repo description and cask desc are outward-facing; change them with Steff's publish grant.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: 261222-bold-wolf · attempt: 1 · model: claude-sonnet-5-6 · branch b-053
 
 ### B-054 Move "Sign in" and "Start free" from the website header to the footer  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) the brand bar on `website/index.html` keeps the CoachSteff.live logo but no longer shows "Sign in" or "Start free"; (2) both links sit in the footer; (3) next to every "Download for Mac" the page says "No account needed"; (4) checked in a local preview at desktop and phone width, and live after `tools/deploy-website.sh`.
 - Notes: launch plan: sales language on a free app reads as a funnel.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: 261222-bold-wolf · attempt: 1 · model: claude-sonnet-5-6 · branch b-053
+
+### B-060 Record the launch baseline: stars, downloads per release, site visitors  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `tools/launch-stats.sh` prints stars, forks and download counts per release asset (from `gh api`, read only) and site visitors per day from the web server logs; (2) its first output is saved with date in `docs/launch/baseline-YYYY-MM-DD.md` before 2027-01-02; (3) rerunning it after the launch gives a comparable table.
+- Notes: the plan says Caddy logs; the site is on Hostinger (rsync), so find where its access logs are first.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-long-brook · worker: 261222-fresh-river · attempt: 1 · model: claude-sonnet-5-6 · branch b-060
+
+## Ready
 
 ### B-055 Make a 30–45 s demo video and a 10 s GIF of Dayshade  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
@@ -71,12 +87,6 @@ last_groomed: 2026-12-15
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) `website/press/` (linked from the footer) offers the app icon (1024 px PNG), five screenshots with the neutral logo, the demo video, one paragraph about Dayshade, the facts line (version, macOS 15 or newer on Apple silicon, free, site, download, uninstall via Trash or `brew uninstall --cask dayshade`), Steff's photo and bio; (2) a single zip of all of it; (3) bio and photo taken from coachsteff.live and checked by the CoachSteff.live Studio; (4) live after `tools/deploy-website.sh`.
 - Notes: after B-055. Press mails go out 2027-01-20.
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-
-### B-060 Record the launch baseline: stars, downloads per release, site visitors  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) `tools/launch-stats.sh` prints stars, forks and download counts per release asset (from `gh api`, read only) and site visitors per day from the web server logs; (2) its first output is saved with date in `docs/launch/baseline-YYYY-MM-DD.md` before 2027-01-02; (3) rerunning it after the launch gives a comparable table.
-- Notes: the plan says Caddy logs; the site is on Hostinger (rsync), so find where its access logs are first.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 
 ### B-056 Add a "How it was built" section to the website  `P2`
