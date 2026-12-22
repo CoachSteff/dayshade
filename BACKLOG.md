@@ -7,20 +7,6 @@ last_groomed: 2026-12-15
 
 ## Doing
 
-### B-066 Quit Dayshade on `brew uninstall`  `P2`
-- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-057 (lane C 261222-long-cherry)
-- Done when: (1) the tap's `Casks/dayshade.rb` has `uninstall quit: "io.github.coachsteff.dayshade"`, kept by `tools/update-tap.sh` and checked by `./test.sh`; (2) on a clean macOS 15 VM, `brew uninstall --cask dayshade` while Dayshade runs ends the process; (3) tap pushed after the matching GitHub release exists.
-- Notes: found in B-057: uninstall removes the app but it keeps running (wallpaper, menu bar icon) until quit. Until fixed, texts that give `brew uninstall` say to quit Dayshade first. Bundle id to verify against Info.plist.
-- Checked: 2026-12-22
-- Sprint: lead 261222-silent-vista (night round) · worker: 261222-prime-iron · attempt: 1 · model: claude-sonnet-5-6 · branch b-066 (dayshade) and b-066 (homebrew-tap)
-
-### B-065 Open the Dayshade bug form from the app's "Send Feedback…"  `P2`
-- Added: 2026-12-22 · source: sprint 261222-long-eddy (B-063)
-- Done when: `Sources/Feedback.swift` opens `template=bug-report-dayshade.yml` (App preset to Dayshade) with app-version and macos-version still prefilled; unit test updated; live click shows App, App version and macOS version filled; ships with the next app release.
-- Notes: today it opens the shared `bug-report.yml`, whose App dropdown cannot be prefilled from the URL.
-- Checked: 2026-12-22
-- Sprint: lead 261222-silent-vista (night round, orchestrator 261222-jade-gecko 22:10) · worker: 261222-early-nebula · attempt: 1 · model: claude-sonnet-5-6 · branch b-065 · ships in v1.11.1
-
 ## Ready
 
 ## Open
@@ -67,6 +53,26 @@ last_groomed: 2026-12-15
 
 ## Done
 
+### B-066 Quit Dayshade on `brew uninstall`  `P2`
+- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-057 (lane C 261222-long-cherry)
+- Done when: (1) the tap's `Casks/dayshade.rb` has `uninstall quit: "io.github.coachsteff.dayshade"`, kept by `tools/update-tap.sh` and checked by `./test.sh`; (2) on a clean macOS 15 VM, `brew uninstall --cask dayshade` while Dayshade runs ends the process; (3) tap pushed after the matching GitHub release exists.
+- Notes: found in B-057: uninstall removes the app but it keeps running (wallpaper, menu bar icon) until quit. Until fixed, texts that give `brew uninstall` say to quit Dayshade first. Bundle id to verify against Info.plist.
+- Checked: 2026-12-22
+- Sprint: lead 261222-silent-vista (night round) · worker: 261222-prime-iron · attempt: 1 · model: claude-sonnet-5-6 · branch b-066 (dayshade) and b-066 (homebrew-tap)
+- Done: 2026-12-22 · evidence: (1) tools/update-tap.sh writes `uninstall quit: "io.github.coachsteff.dayshade"` after `app`, ./test.sh fails without it (worker showed exit 1 with the old script), 772 passed at merge 98d3c8e; (2) tap main 47aff03 (fix for 1.11.0) then 438e9a3 (1.11.1, line kept; lead checked the raw cask on GitHub); (3) fresh macOS 15.7.7 VM: public cask left pid 1814 running after uninstall; new cask quit it, no process, app or cask left; clone deleted. Existing installs get it after `brew upgrade`/`reinstall` (in the changelog). Worker 261222-prime-iron, attempt 1, claude-sonnet-5-6.
+- Released: v1.11.1
+
+
+### B-065 Open the Dayshade bug form from the app's "Send Feedback…"  `P2`
+- Added: 2026-12-22 · source: sprint 261222-long-eddy (B-063)
+- Done when: `Sources/Feedback.swift` opens `template=bug-report-dayshade.yml` (App preset to Dayshade) with app-version and macos-version still prefilled; unit test updated; live click shows App, App version and macOS version filled; ships with the next app release.
+- Notes: today it opens the shared `bug-report.yml`, whose App dropdown cannot be prefilled from the URL.
+- Checked: 2026-12-22
+- Sprint: lead 261222-silent-vista (night round, orchestrator 261222-jade-gecko 22:10) · worker: 261222-early-nebula · attempt: 1 · model: claude-sonnet-5-6 · branch b-065 · ships in v1.11.1
+- Done: 2026-12-22 · evidence: Sources/Feedback.swift:12 opens `template=bug-report-dayshade.yml&app-version=…&macos-version=…` (the form presets App and sets the labels; field ids confirmed with `gh api`); Tests/FeedbackTests.swift:5 asserts the exact URL; `./test.sh` 772 passed at merge 2e8032b. Live click with the form shown prefilled NOT verified: GitHub requires sign-in and the Yab browser was unreachable; headless Chromium showed the sign-in redirect keeps template and both versions in return_to. Worker 261222-early-nebula, attempt 1, claude-sonnet-5-6.
+- Released: v1.11.1
+
+
 ### B-067 LinkedIn crops of the demo video  `P2`
 - Added: 2026-12-22 · source: orchestrator 261222-jade-gecko (night round, 22:10)
 - Done when: (1) 1080x1350 (4:5) and 1080x1080 versions of the 37 s demo and of the 10 s loop, h264, yuv420p, no audio, same content; (2) every caption fully inside the frame and readable at phone size, checked on a contact sheet of one frame per second; (3) only Your Logo and dummy files; (4) paths given to the orchestrator; nothing posted.
@@ -84,7 +90,7 @@ last_groomed: 2026-12-15
 - Night round (orchestrator 22:10, Steff asleep, her answers pending): ship the press page WITHOUT Steff's photo, without her town ("Belgian" only) and without a contact link; licence paragraph without the photo sentence. Photo, location and contact wait on Steff's answers (follow-up once she answers).
 - Sprint: lead 261222-silent-vista (night round) · worker: 261222-rapid-woods · attempt: 2 · model: claude-sonnet-5-6 · branch b-059
 - Done: 2026-12-22 · evidence: live https://dayshade.coachsteff.live/press/ (200) and the zip (200, 13.4 MB, 8 files, `unzip -t` clean); footer "Press kit" link live. (1) icon 1024 PNG, five screenshots with only Your Logo (lead saw the live page at 1440 light and 390 dark, the logos picture loads lazily, 1188 px), the demo video, paragraph, facts line with "quit Dayshade, then" uninstall, bio; Steff's photo deliberately left out (orchestrator 22:10, her answer pending, follow-up B-068); (2) version generated by `tools/badges.swift`/`tools/press-kit.sh --check` in `./test.sh`; (3) zip built by `tools/press-kit.sh`, in step; (4) bio from coachsteff.live/en/about, "Belgian" without town, and the lead replaced "co-founder of The House of Coaching and founder of CS Workx" with the claims-ledger line C09 "partner in The House of Coaching"; (5) voice check rhythm warnings only (English: gate decides), quality-control gate PASS 85 0 high on the final page, brand-voice clean, orchestrator's text pass; (6) `./test.sh` 772 passed, deployed 2026-12-22 ~22:25, `--check` passed. Worker 261222-rapid-woods attempt 2 (sonnet); first build 261222-silver-spring (opus).
-
+- Released: v1.11.1
 
 ### B-055 Make a 30–45 s demo video and a 10 s GIF of Dayshade  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
@@ -94,6 +100,7 @@ last_groomed: 2026-12-15
 - Sprint: lead 261222-silent-vista · sprint session 261222-nimble-zinc (lane A) · worker: 261222-swift-slate · attempt: 1 · model: claude-opus-5-6 · branch b-055
 - Done: 2026-12-22 · evidence: (1) lead's ffprobe: h264, yuv420p, 1920x1080, 60 fps, 37.4 s, no audio, 11.0 MB, faststart (lane); (2) recorded from the public v1.11.0 in a clean macOS 15 Tart clone with dummy files: full desktop, one click on Hide Desktop Icons, dawn to night labelled sped up, logo dragged on the grid, end card; (3) `docs/images/dayshade-demo.gif` 10.0 s, 4.67 MB, and `website/media/dayshade-loop.mp4` 10.0 s, 3.3 MB; (4) lead viewed a contact sheet of one frame per second (Opus): only Your Logo, dummy files, nothing of Steff's, no dialogs; (5) README GIF near the top, `#demo` after the hero with a plain `<video>`, no third-party scripts on the live page; lead's headless captures at 1440 and 390 px, light and dark, no overflow. `./test.sh` 772 passed at the merge; deployed 2026-12-22 ~20:55, `--check` passed, live `/media/dayshade-demo.mp4` 200 video/mp4. Sprint: lane A 261222-nimble-zinc, worker 261222-swift-slate, attempt 1, claude-opus-5-6.
 - Studio review (2026-12-22, after deploy, asked by orchestrator 261222-jade-gecko): `#demo` heading and sentence plus the six video captions. quality-control gate PASS 96, 0 high (one `self_answer` tell: the opening caption "About to share your screen?" is answered by the next shot; kept as the hook). Brand-voice: sentence case, no em dashes, no banned phrases, no hype; no change. steff-writer voice_check FAIL on rhythm only (average 7.2 words, short lines): captions are short by design, and the steff-writer skill says its rhythm measure is for Dutch, the gate is the check for English. No caption is factually wrong; no site change, no re-record.
+- Released: v1.11.1
 
 ### B-057 Re-test the launch release from DMG and Homebrew on a clean macOS 15 VM  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
@@ -111,7 +118,7 @@ last_groomed: 2026-12-15
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 - Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: 261222-fine-pulsar · attempt: 1 · model: claude-sonnet-5-6 · branch b-058 (with B-058)
 - Done: 2026-12-22 · evidence: (1) `#how-it-was-built` live after `#faq` with THOC Wall origin and rename (27 Nov 2026, git log), release history (CHANGELOG), agents, backlog, sprints, links to BACKLOG.md, CHANGELOG.md, ARCHITECTURE.md and the CoachSteff.live Studio, 772 tests, Developer ID and notarization, no telemetry; (2) counts rechecked by the lead at a68eecb on 22 Dec: `git rev-list --count` 230, AI co-authored 190 (`git log -i --grep='co-authored-by:.*\(claude\|craft agent\)'`), 14 changelog versions, 10 GitHub releases, 65 backlog items (`grep -cE '^### B-'`), `./test.sh` 772; (3) voice check, brand-voice, quality-control passed, Studio pass by orchestrator 261222-jade-gecko; (4) lead's headless captures at 1440 and 390 px, light and dark, no overflow. Merge e77da56, deployed 2026-12-22 ~20:40, `--check` passed.
-
+- Released: v1.11.1
 
 ### B-058 Write the launch FAQ on the website and in the README  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
@@ -121,7 +128,7 @@ last_groomed: 2026-12-15
 - Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: 261222-fine-pulsar · attempt: 1 · model: claude-sonnet-5-6 · branch b-058
 - CPU method (2026-12-22, lane B worker 261222-fine-pulsar): public v1.11.0 zip from the GitHub release, run from a temp folder with default settings (`-settings.v1` {schemaVersion 1, scheme cycle}), Mac Studio M2 Max, displays 3440x1440 and 1920x1080 at scale 1, awake and unlocked, 30 fps; 40 s warm-up, then 24 samples x 5 s of the process's CPU time: mean 4.84% of one core (min 3.52, max 7.04). WindowServer ran 41-58% meanwhile, not attributable to Dayshade, so not claimed. Battery not measured. Steff's settings exported before, restored and diffed equal after; her copy untouched.
 - Done: 2026-12-22 · evidence: (1) `#faq` website/index.html after Open source and README `## FAQ` answer the five questions with the same facts (lead read both); (2) CPU line above, site and README say "about 5%"; `./test.sh` 772 passed at merge e77da56; (3) network answer lists update check, manual check, location geocoding, place search, clicked links; (4) voice check, brand-voice and quality-control passed (worker), Studio pass by orchestrator 261222-jade-gecko; (5) lead's headless captures at 1440 and 390 px, light and dark, no horizontal overflow. Deployed 2026-12-22 ~20:40 with `tools/deploy-website.sh`, `--check` passed, live page has `#faq`.
-
+- Released: v1.11.1
 
 ### B-064 Remove "No account needed" from the website  `P1`
 - Added: 2026-12-22 · source: Steff, 22 Dec 2026 20:05 (via orchestrator 261222-bright-sparrow): "Onder 'Download for Mac' staat nu 'No account needed'. Dat moet eraf, want is erg verwarrend. [...] Verwijderen dus."
