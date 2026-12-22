@@ -295,6 +295,13 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
 .screen-pause[aria-pressed="true"] .i-play { display: inline; }
 @media (prefers-color-scheme: dark) { .screen-pause { color: #f1eef8; background: rgba(20, 18, 28, 0.55); } }
 
+/* ---------- Demo video (#demo) ---------- */
+
+.demo-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: var(--radius); box-shadow: var(--shot-shadow); background: #000;
+}
+
 /* ---------- The day in four frames ---------- */
 
 .frames { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -374,6 +381,13 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 .platform + .platform { margin-top: 56px; padding-top: 40px; border-top: 2px solid var(--line); }
 .platform-title { font-size: 1.5rem; margin: 0 0 4px; }
 .platform-req { color: var(--muted); font-size: 1rem; margin: 0 0 32px; }
+
+/* ---------- FAQ and How it was built ---------- */
+
+#faq, #how-it-was-built { scroll-margin-top: 96px; }   /* clear the sticky brand bar */
+#faq h3, #how-it-was-built h3 { margin-top: 32px; }
+#faq li { margin-bottom: 10px; }
+#faq ul { padding-left: 1.3em; }
 
 /* ---------- Made by ---------- */
 

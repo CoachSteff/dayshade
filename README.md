@@ -27,6 +27,8 @@
 
 Dayshade is a calm, branded desktop for every screen you share: a living wallpaper for macOS. Soft mesh gradients drift slowly behind your desktop icons, their colours follow the sun where you are, and they deepen when your Mac switches to dark mode.
 
+![Dayshade in ten seconds: a Mac desktop full of files, one click on Hide Desktop Icons in the menu bar and the files are gone, the wallpaper colours run from dawn to night (sped up), and the logo moves across the wallpaper as it is dragged on the grid in Settings](docs/images/dayshade-demo.gif)
+
 | Dawn, light mode | Midday, light mode |
 |---|---|
 | ![Dawn in light mode](docs/images/dawn-light.jpg) | ![Midday in light mode](docs/images/midday-light.jpg) |
@@ -42,7 +44,7 @@ Dayshade is a calm, branded desktop for every screen you share: a living wallpap
 - **Logos.** A neutral "Your Logo" placeholder is in by default. Add your own marks (SVG, PDF or PNG) and place each one on a grid.
 - **Bars and shelves.** Glassy panels on the wallpaper: a strip under the menu bar, a shelf behind the Dock, or zones for files on your desktop.
 - **A clean screen for presenting.** One click hides the desktop icons on every display, so a screen share or a projector shows the wallpaper and your logos instead of forty files and a folder called *temp*.
-- **Light on your Mac.** It draws nothing while the screen sleeps or a full-screen app covers it, and slows down in Low Power Mode. Typical use is around 5 to 8% of one CPU core.
+- **Light on your Mac.** It draws nothing while the screen sleeps or a full-screen app covers it, and slows down in Low Power Mode. On an M2 Max with two displays it used about 5% of one CPU core ([FAQ](#faq)).
 
 It runs as a small menu bar app. It sits at desktop level, so your desktop icons, Finder and every window stay on top, and clicks go straight through to the desktop. Turn on *Hide Desktop Icons* and it covers the icons too, until you turn it off or quit.
 
@@ -306,6 +308,25 @@ Publishing a release, after the release skill's tag:
 3. `tools/deploy-website.sh` publishes `website/` and checks that the live site matches it, shows the new version and has the download link. `tools/deploy-website.sh --check` only checks.
 
 Settings are stored in the user defaults domain `io.github.coachsteff.dayshade`. Logos you add are copied to `~/Library/Application Support/Dayshade/Logos`.
+
+## FAQ
+
+**Why are contributions not accepted?** Dayshade is a working example, published so people can learn from it. Changes come only from Steff's own [backlog](BACKLOG.md), so pull requests are closed without review. You may fork it, copy parts and adapt them under the licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Bug reports and ideas are welcome: [report a bug](https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml) or [suggest an idea](https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml).
+
+**Why is the Windows version closed?** The open part is the macOS code, released under the AGPL as a learning example you may copy. The Windows version is a separate product and will be closed source. It is coming soon.
+
+**What does it cost in CPU and battery?** It used about 5% of one CPU core in a measurement of version 1.11.0. That was on a Mac with an M2 Max chip and two displays, at the default 30 frames per second. It is the average over two minutes, for the Dayshade process alone. [The method is in the backlog](https://github.com/CoachSteff/dayshade/blob/main/BACKLOG.md), item B-058. The extra work it gives the macOS window server was not measured. Battery life has not been measured, so there is no figure for it. Dayshade stops drawing while the screen sleeps or a full-screen app covers it. In Low Power Mode it draws at most 10 frames per second. In Settings you can choose 30, 20 or 10 frames per second, or pause the animation.
+
+**What does it send over the network?** Dayshade has no telemetry, analytics, crash reporting or account. The app uses the network in these cases:
+
+- **Update check**, off by default. If you turn it on, at most once a day, and whenever you choose *Check for Updates…*, it sends one request to GitHub for the latest release, with the app's name and version. As with any web request, GitHub sees your IP address. Details under [Update check](#update-check).
+- **Your location**, only if you choose to use it. macOS finds an approximate position, and Dayshade asks Apple's geocoding service for the name of the place. This happens again at launch and after your Mac wakes.
+- **Place search.** The text you search for goes to Apple's geocoding service.
+- **Links you click**, such as *Send Feedback…* or *View Release*, open in your browser. The feedback link fills in your Dayshade and macOS versions.
+
+On a fresh install it sends nothing by itself: the first place comes from your Mac's time zone, without the network.
+
+**How was it built?** Steff built it with AI coding agents, working from a written backlog. The full story is in [How it was built](https://dayshade.coachsteff.live/#how-it-was-built).
 
 ## Licence
 

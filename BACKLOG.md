@@ -1,63 +1,43 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 66
+next_id: 68
 last_groomed: 2026-12-15
 ---
 
 ## Doing
 
-### B-055 Make a 30–45 s demo video and a 10 s GIF of Dayshade  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) an MP4 (H.264, 1080p or more, 30–45 s, no voice, text on screen) recorded from the real app shows the full-of-files desktop, one click to hide icons, the sun-following colours and the logo placed on the grid; (2) a 10 s GIF or looping WebM under 5 MB for README and social; (3) both show the neutral logo (B-048), never Steff's own settings or places; (4) README shows the GIF near the top and the website links or embeds the video without third-party scripts.
-- Notes: after B-048 and B-049. Needed for Product Hunt, Reddit and the press kit. Live recording needs Steff's installed copy quit (desktop lock).
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-nimble-zinc (lane A) · worker: pending · attempt: 1 · model: pending · branch b-055
+### B-067 LinkedIn crops of the demo video  `P2`
+- Added: 2026-12-22 · source: orchestrator 261222-jade-gecko (night round, 22:10)
+- Done when: (1) 1080x1350 (4:5) and 1080x1080 versions of the 37 s demo and of the 10 s loop, h264, yuv420p, no audio, same content; (2) every caption fully inside the frame and readable at phone size, checked on a contact sheet of one frame per second; (3) only Your Logo and dummy files; (4) paths given to the orchestrator; nothing posted.
+- Sprint: lead 261222-silent-vista (night round) · worker: pending · attempt: 1 · model: claude-opus-5-6 · not published (session data folder)
 
-### B-057 Re-test the launch release from DMG and Homebrew on a clean macOS 15 VM  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: on a fresh Tart clone of the macOS 15 image (Gatekeeper enabled first): (1) the quarantined `releases/latest/download/Dayshade.dmg` passes spctl "Notarized Developer ID" and starts with the neutral logo; (2) `brew install --cask coachsteff/tap/dayshade` installs the same version and `brew uninstall --cask dayshade` removes it; (3) both outcomes recorded with versions and the clone deleted.
-- Notes: after the next release (v1.11.0, with B-048 to B-054). B-022 is the earlier v1.7.0 run; recipe in project memory.
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: pending · attempt: 1 · model: pending · branch b-057
+### B-066 Quit Dayshade on `brew uninstall`  `P2`
+- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-057 (lane C 261222-long-cherry)
+- Done when: (1) the tap's `Casks/dayshade.rb` has `uninstall quit: "io.github.coachsteff.dayshade"`, kept by `tools/update-tap.sh` and checked by `./test.sh`; (2) on a clean macOS 15 VM, `brew uninstall --cask dayshade` while Dayshade runs ends the process; (3) tap pushed after the matching GitHub release exists.
+- Notes: found in B-057: uninstall removes the app but it keeps running (wallpaper, menu bar icon) until quit. Until fixed, texts that give `brew uninstall` say to quit Dayshade first. Bundle id to verify against Info.plist.
+- Checked: 2026-12-22
+- Sprint: lead 261222-silent-vista (night round) · worker: pending · attempt: 1 · model: claude-sonnet-5-6 · branch b-066 (dayshade) and b-066 (homebrew-tap)
 
-### B-058 Write the launch FAQ on the website and in the README  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) a FAQ section answers: why no contributions, why the Windows version is closed, what Dayshade costs in CPU and battery, what it sends over the network (nothing unless the update check is on), how it was built; (2) the CPU figure is measured again on the release build (method and number recorded in the item), the test count is recounted from `./test.sh`; (3) reviewed by the CoachSteff.live Studio.
-- Notes: the launch-plan answer on the licence: the macOS code is a learning example you may copy, the Windows version is a separate product. Steff (2026-12-22): she does not review; the texts go through the CoachSteff.live Studio.
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: pending · attempt: 1 · model: pending · branch b-058
-
-### B-059 Build a press kit page  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) `website/press/` (linked from the footer) offers the app icon (1024 px PNG), five screenshots with the neutral logo, the demo video, one paragraph about Dayshade, the facts line (version, macOS 15 or newer on Apple silicon, free, site, download, uninstall via Trash or `brew uninstall --cask dayshade`), Steff's photo and bio; (2) a single zip of all of it; (3) bio and photo taken from coachsteff.live and checked by the CoachSteff.live Studio; (4) live after `tools/deploy-website.sh`.
-- Notes: after B-055. Press mails go out 2027-01-20.
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-nimble-zinc (lane A) · worker: pending · attempt: 1 · model: pending · branch b-059
-
-### B-056 Add a "How it was built" section to the website  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) the site tells the full story of where Dayshade comes from and how it was built: its start as THOC Wall for Steff's own talks, the move to Dayshade and the CoachSteff brand, the release history; that the content, the launch campaign and the social media planning are made with AI in the CoachSteff.live Studio, with a link to it; AI coding agents, backlog and sprints (links to BACKLOG.md, CHANGELOG.md, ARCHITECTURE.md), the recounted test count, Developer ID signing and notarization, no telemetry; (2) every number in it checked against the repo on the day of publishing; (3) reviewed by the CoachSteff.live Studio; Steff does not review.
-- Notes: Steff (2026-12-22): tell it fully, with agents and numbers; the story is part of the education she builds with her audience. Base it on the repo history and LeftBrain, not on memory.
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: pending · attempt: 1 · model: pending · branch b-056
-
-### B-062 Prepare directory and list submissions for Dayshade  `P2`
-- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (1) `docs/launch/listings.md` holds per place (AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps, awesome-mac) its rules, the listing text and the screenshots it needs; (2) the two awesome-list pull requests are drafted against each list's contributing rules; (3) the awesome-list pull requests opened by an agent under Steff's GitHub account and the directory listings submitted, each with its link recorded here.
-- Notes: Steff (2026-12-22) granted agents to open the pull requests under her GitHub account. Directory sign-ups that need a new account or a captcha: hand that one step to Steff, then continue.
-- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
-- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: pending · attempt: 1 · model: pending · branch b-062
-
-## Ready
-
-## Open
 ### B-065 Open the Dayshade bug form from the app's "Send Feedback…"  `P2`
 - Added: 2026-12-22 · source: sprint 261222-long-eddy (B-063)
 - Done when: `Sources/Feedback.swift` opens `template=bug-report-dayshade.yml` (App preset to Dayshade) with app-version and macos-version still prefilled; unit test updated; live click shows App, App version and macOS version filled; ships with the next app release.
 - Notes: today it opens the shared `bug-report.yml`, whose App dropdown cannot be prefilled from the URL.
 - Checked: 2026-12-22
+- Sprint: lead 261222-silent-vista (night round, orchestrator 261222-jade-gecko 22:10) · worker: pending · attempt: 1 · model: claude-sonnet-5-6 · branch b-065 · ships in v1.11.1
 
+### B-059 Build a press kit page  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `website/press/index.html` in the site's style, linked from the footer as "Press kit", offers the app icon (1024x1024 PNG), five screenshots with the neutral logo from clean settings, the demo video (linked from ../media/), one paragraph about Dayshade, the facts line (version, macOS 15 or newer on Apple silicon, free, site, download, uninstall via Trash or `brew uninstall --cask dayshade`), Steff's photo and bio; (2) the facts-line version is generated by `tools/badges.swift` from build.sh and `./test.sh` fails when it differs; (3) one zip under `website/press/`, built by a script in `tools/`, holding all of it; `unzip -t` passes and its contents match the page; (4) bio and photo taken from coachsteff.live, source URLs recorded, name spelled Vanhaverbeke; (5) reviewed by the CoachSteff.live Studio (voice check, brand-voice review and quality-control gate, then the orchestrator's pass); (6) every link resolves in a local preview at 1440 and 390 px, light and dark, `./test.sh` passes, and it is live after `tools/deploy-website.sh`.
+- Notes: after B-055. Press mails go out 2027-01-20.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-silent-vista · sprint session 261222-nimble-zinc (lane A) · worker: 261222-silver-spring · attempt: 1 · model: claude-opus-5-6 · branch b-059
+- Held: 2026-12-22 · ready to merge on branch b-059 at 9d18477 (worker 261222-silver-spring, attempt 1, claude-opus-5-6; lane checks pass, Studio texts passed by orchestrator 261222-jade-gecko with the town sentence removed and the version generated). Not merged: any deploy publishes all of website/, and Steff's answers are pending on (1) the press photo from coachsteff.live/en/about, (2) the photo outside CC BY-SA, (3) a press contact link. Merge and deploy by the lead after her answers.
+- Night round (orchestrator 22:10, Steff asleep, her answers pending): ship the press page WITHOUT Steff's photo, without her town ("Belgian" only) and without a contact link; licence paragraph without the photo sentence. Photo, location and contact wait on Steff's answers (follow-up once she answers).
+
+## Ready
+
+## Open
 ### B-061 Submit Dayshade to the official Homebrew cask  `P3`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (not yet defined)
@@ -82,7 +62,53 @@ last_groomed: 2026-12-15
 - Checked: 2026-12-21
 
 ## Blocked
+
+### B-062 Prepare directory and list submissions for Dayshade  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `docs/launch/listings.md` holds, for each of AlternativeTo, MacUpdate, MacBase, Mac App Supply, MacNative, open-source-mac-os-apps and awesome-mac: its rules URL read on the day, an eligibility verdict, a duplicate check, the listing text within that place's limits (English, no em dashes, no income claims) and the screenshots it needs named as existing files; (2) the two awesome-list pull requests follow every contributing rule (checked rule by rule in the file), one entry each, opened under CoachSteff, checks not failing; (3) each directory submitted with its confirmation or listing link recorded here, or stopped at a sign-up, captcha, mail confirmation or payment with that exact step named as a hand-over to Steff; nothing says launch conversations or feedback are handled by AI.
+- Notes: Steff (2026-12-22) granted agents to open the pull requests under her GitHub account. Directory sign-ups that need a new account or a captcha: hand that one step to Steff, then continue.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: 261222-active-elk · attempt: 1 · model: claude-sonnet-5-6 · branch b-062
+- Blocked: 2026-12-22 · (1) and (2) pass: `docs/launch/listings.md` merged; awesome-mac PR open under CoachSteff, https://github.com/jaywcjlove/awesome-mac/pull/6467 (MERGEABLE, all five READMEs). Waiting on: (a) open-source-mac-os-apps requires at least 5 stars in its PR template, Dayshade has 0 (checked 2026-12-22): open that PR once it has 5; (b) AlternativeTo, MacUpdate, MacBase, Mac App Supply and MacNative each need Steff to sign in or make an account; nothing filled in. Yab was unreachable for the worker, the lane and the lead, so whether she is already signed in is unknown. Question to Steff via orchestrator 261222-jade-gecko.
+
 ## Done
+
+### B-055 Make a 30–45 s demo video and a 10 s GIF of Dayshade  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `website/media/dayshade-demo.mp4`: ffprobe shows h264, yuv420p, at least 1920x1080, 30 to 45 s, 30 fps or more, no audio stream, faststart, at most 20 MB; (2) recorded from the running public v1.11.0 app (in a fresh macOS 15 Tart clone, neutral user, dummy Desktop files), in order: a desktop full of files, one click on Hide Desktop Icons in the menu bar menu, colours following the sun through a day, a logo placed on the grid in Settings > Logos; English on-screen text, no em dashes, readable at 390 px; (3) a 10 s (plus or minus 0.5) loop `docs/images/dayshade-demo.gif` under 5 MB, plus a WebM or MP4 loop for social under 5 MB; (4) a contact sheet of one frame per second, reviewed frame by frame on Opus: only Your Logo, none of Steff's settings, places, files, user or machine name, no notifications; (5) README shows the GIF near the top with alt text; `website/index.html` has `#demo` at the agreed seam with a plain `<video controls preload="none" playsinline poster>`, no third-party requests; checked at 1440 and 390 px, light and dark; `./test.sh` passes.
+- Notes: after B-048 and B-049. Needed for Product Hunt, Reddit and the press kit. Live recording needs Steff's installed copy quit (desktop lock).
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-silent-vista · sprint session 261222-nimble-zinc (lane A) · worker: 261222-swift-slate · attempt: 1 · model: claude-opus-5-6 · branch b-055
+- Done: 2026-12-22 · evidence: (1) lead's ffprobe: h264, yuv420p, 1920x1080, 60 fps, 37.4 s, no audio, 11.0 MB, faststart (lane); (2) recorded from the public v1.11.0 in a clean macOS 15 Tart clone with dummy files: full desktop, one click on Hide Desktop Icons, dawn to night labelled sped up, logo dragged on the grid, end card; (3) `docs/images/dayshade-demo.gif` 10.0 s, 4.67 MB, and `website/media/dayshade-loop.mp4` 10.0 s, 3.3 MB; (4) lead viewed a contact sheet of one frame per second (Opus): only Your Logo, dummy files, nothing of Steff's, no dialogs; (5) README GIF near the top, `#demo` after the hero with a plain `<video>`, no third-party scripts on the live page; lead's headless captures at 1440 and 390 px, light and dark, no overflow. `./test.sh` 772 passed at the merge; deployed 2026-12-22 ~20:55, `--check` passed, live `/media/dayshade-demo.mp4` 200 video/mp4. Sprint: lane A 261222-nimble-zinc, worker 261222-swift-slate, attempt 1, claude-opus-5-6.
+- Studio review (2026-12-22, after deploy, asked by orchestrator 261222-jade-gecko): `#demo` heading and sentence plus the six video captions. quality-control gate PASS 96, 0 high (one `self_answer` tell: the opening caption "About to share your screen?" is answered by the next shot; kept as the hook). Brand-voice: sentence case, no em dashes, no banned phrases, no hype; no change. steff-writer voice_check FAIL on rhythm only (average 7.2 words, short lines): captions are short by design, and the steff-writer skill says its rhythm measure is for Dutch, the gate is the check for English. No caption is factually wrong; no site change, no re-record.
+
+### B-057 Re-test the launch release from DMG and Homebrew on a clean macOS 15 VM  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: on a fresh Tart clone of the macOS 15 image: (1) `sw_vers` 15.x, `spctl --global-enable` run and "assessments enabled", no Dayshade present; (2) the quarantined `releases/latest/download/Dayshade.dmg` matches the GitHub asset sha256, DMG and app pass spctl "accepted, source=Notarized Developer ID", `stapler validate` passes, the app copied to /Applications keeps quarantine and opens through the real first-open dialog; a screenshot of the guest desktop and the Logos pane shows the neutral Your Logo and no CoachSteff or THOC logo; version 1.11.0; (3) that copy removed, then `brew install --cask coachsteff/tap/dayshade` installs and starts 1.11.0, and `brew uninstall --cask dayshade` leaves no app and no cask listed; (4) `docs/launch/vm-retest-v1.11.0.md` records versions, commands and outcomes; the clone is deleted, the base image kept.
+- Notes: after the next release (v1.11.0, with B-048 to B-054). B-022 is the earlier v1.7.0 run; recipe in project memory.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-silent-vista · sprint session 261222-long-cherry (lane C) · worker: 261222-light-creek · attempt: 1 · model: claude-opus-5-6 · branch b-057
+- Done: 2026-12-22 · evidence: `docs/launch/vm-retest-v1.11.0.md` (merged): (1) fresh Tart clone, macOS 15.7.7 (24G720), assessments enabled, no Dayshade before; (2) DMG sha256 beda2a85…61c5 equal to the GitHub asset digest (lead rechecked with `gh release view`), spctl accepted `source=Notarized Developer ID`, stapler validated, quarantine kept, standard first-open dialog, About 1.11.0 (216), only Your Logo (screenshot review on Opus by worker 261222-light-creek); (3) `brew install --cask coachsteff/tap/dayshade` 1.11.0 starts, `brew uninstall --cask dayshade` leaves no app and no cask; (4) clone deleted (lead: `tart list` shows only the base image and lane A's dayshade-b055). Finding: uninstall leaves a running Dayshade open, follow-up B-066.
+
+
+### B-056 Add a "How it was built" section to the website  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `#how-it-was-built` after `#faq` on website/index.html tells the full story: THOC Wall origins, the rename to Dayshade and the CoachSteff brand, the release history, AI coding agents, backlog and sprints (links to BACKLOG.md, CHANGELOG.md, docs/ARCHITECTURE.md), that the content, the launch campaign and the social media planning are made with AI in the CoachSteff.live Studio (linked), the recounted test count, Developer ID signing and notarization, no telemetry (network paths stated precisely as in B-058); (2) every number has its count command recorded in this item, run on the day of publishing; (3) reviewed by the CoachSteff.live Studio (voice check, brand-voice review and quality-control gate, then the orchestrator's pass); Steff does not review; (4) no em dashes, checked at 1440 and 390 px light and dark, the rest of the page unchanged.
+- Notes: Steff (2026-12-22): tell it fully, with agents and numbers; the story is part of the education she builds with her audience. Base it on the repo history and LeftBrain, not on memory.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: 261222-fine-pulsar · attempt: 1 · model: claude-sonnet-5-6 · branch b-058 (with B-058)
+- Done: 2026-12-22 · evidence: (1) `#how-it-was-built` live after `#faq` with THOC Wall origin and rename (27 Nov 2026, git log), release history (CHANGELOG), agents, backlog, sprints, links to BACKLOG.md, CHANGELOG.md, ARCHITECTURE.md and the CoachSteff.live Studio, 772 tests, Developer ID and notarization, no telemetry; (2) counts rechecked by the lead at a68eecb on 22 Dec: `git rev-list --count` 230, AI co-authored 190 (`git log -i --grep='co-authored-by:.*\(claude\|craft agent\)'`), 14 changelog versions, 10 GitHub releases, 65 backlog items (`grep -cE '^### B-'`), `./test.sh` 772; (3) voice check, brand-voice, quality-control passed, Studio pass by orchestrator 261222-jade-gecko; (4) lead's headless captures at 1440 and 390 px, light and dark, no overflow. Merge e77da56, deployed 2026-12-22 ~20:40, `--check` passed.
+
+
+### B-058 Write the launch FAQ on the website and in the README  `P2`
+- Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
+- Done when: (1) `#faq` after "Open source" on website/index.html and a matching FAQ in README.md answer, with the same facts: why no contributions (per CONTRIBUTING.md), why the Windows version is closed (no date, no requirements), what Dayshade costs in CPU and battery, what it sends over the network, how it was built (linking `#how-it-was-built`); (2) CPU measured again on the public v1.11.0 release build, with method, settings, sample count and number recorded in this item; the README CPU line matches it; the battery answer says what was and was not measured; test count recounted from `./test.sh`; (3) the network answer lists every path found in Sources: the opt-in daily update check, the manual Check for Updates, Apple geocoding when you use location or place search, links opened in your browser; (4) reviewed by the CoachSteff.live Studio (voice check, brand-voice review and quality-control gate, results recorded, then the orchestrator's pass); (5) no em dashes, checked at 1440 and 390 px light and dark, the rest of the page unchanged.
+- Notes: the launch-plan answer on the licence: the macOS code is a learning example you may copy, the Windows version is a separate product. Steff (2026-12-22): she does not review; the texts go through the CoachSteff.live Studio.
+- Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
+- Sprint: lead 261222-silent-vista · sprint session 261222-cool-fountain (lane B) · worker: 261222-fine-pulsar · attempt: 1 · model: claude-sonnet-5-6 · branch b-058
+- CPU method (2026-12-22, lane B worker 261222-fine-pulsar): public v1.11.0 zip from the GitHub release, run from a temp folder with default settings (`-settings.v1` {schemaVersion 1, scheme cycle}), Mac Studio M2 Max, displays 3440x1440 and 1920x1080 at scale 1, awake and unlocked, 30 fps; 40 s warm-up, then 24 samples x 5 s of the process's CPU time: mean 4.84% of one core (min 3.52, max 7.04). WindowServer ran 41-58% meanwhile, not attributable to Dayshade, so not claimed. Battery not measured. Steff's settings exported before, restored and diffed equal after; her copy untouched.
+- Done: 2026-12-22 · evidence: (1) `#faq` website/index.html after Open source and README `## FAQ` answer the five questions with the same facts (lead read both); (2) CPU line above, site and README say "about 5%"; `./test.sh` 772 passed at merge e77da56; (3) network answer lists update check, manual check, location geocoding, place search, clicked links; (4) voice check, brand-voice and quality-control passed (worker), Studio pass by orchestrator 261222-jade-gecko; (5) lead's headless captures at 1440 and 390 px, light and dark, no horizontal overflow. Deployed 2026-12-22 ~20:40 with `tools/deploy-website.sh`, `--check` passed, live page has `#faq`.
+
 
 ### B-064 Remove "No account needed" from the website  `P1`
 - Added: 2026-12-22 · source: Steff, 22 Dec 2026 20:05 (via orchestrator 261222-bright-sparrow): "Onder 'Download for Mac' staat nu 'No account needed'. Dat moet eraf, want is erg verwarrend. [...] Verwijderen dus."
