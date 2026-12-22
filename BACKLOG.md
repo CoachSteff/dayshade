@@ -6,14 +6,15 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-## Ready
 ### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
 - Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
 - Done when: (1) in all five panes (Colours, Logos, Bars, General, About) every setting row is label on the left, control on the right, with all controls ending on the same trailing edge of their card (±1 pt, measured in `-snapshotSettings` output); segmented pickers (e.g. General › Frame rate), pop-up pickers, sliders and steppers no longer sit inline after their label; (2) explanatory text sits under its row, left-aligned, in the secondary style, with the same spacing in every card; controls that cannot sensibly go right (the colour grid, the scheme list, the logo/bar placement grids) are named in the commit with why; (3) before and after `-snapshotSettings` pictures of all five panes, light and dark (`-snapshotScale 2`), saved in the session data and shown to Steff, who approves the look; (4) no setting lost or changed in behaviour, `./test.sh` passes; README screenshots refreshed if they show a changed pane.
 - Notes: rows are built ad hoc in `Sources/SettingsView.swift` (`SliderRow`, inline `Picker`s, `HStack`s); one shared row view (label + trailing control + optional footnote) is the likely fix. Check against B-025/B-030 snapshot items so the pictures stay comparable.
-- Seam: lands after B-041, B-042 and B-043 (they touch SettingsView.swift too); not being built yet (fair-cobalt, 22:12).
+- Seam: lands after B-041, B-042, B-043 and B-045, which are merged (v1.10.0); taken by sprint 261221-strong-cherry 2026-12-22 (fair-cobalt told).
 - Promoted: 2026-12-21 · by: session 261221-fair-cobalt · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261222-gentle-olive · attempt: 1 · model: claude-opus-5-5 · branch b-044
 
+## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
