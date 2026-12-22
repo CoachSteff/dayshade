@@ -483,3 +483,17 @@ kbd { font-family: var(--mono); font-size: 0.85em; padding: 1px 6px; border: 1px
 a.pill:hover { border-color: var(--accent); color: var(--accent-text); }
 a.pill:hover .pill-value { color: var(--accent-text); }
 .buttons:has(+ .pills) { margin-bottom: 24px; }
+
+/* ---------- Press kit (press/index.html) ---------- */
+
+.press-hero .buttons { margin-bottom: 72px; }
+.facts { padding-left: 1.2em; margin: 0; }
+.facts li { margin-bottom: 8px; }
+.press-shots { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+@media (min-width: 768px) { .press-shots { grid-template-columns: repeat(2, 1fr); } }
+.press-shots .portrait img { max-width: min(100%, 380px); }
+.press-video { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shot-shadow); background: #000; }
+.press-bio { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
+.press-bio p:first-child { margin-top: 0; }
+.press-bio img { width: 100%; max-width: 320px; border-radius: 12px; box-shadow: var(--shot-shadow); }
+@media (min-width: 768px) { .press-bio { grid-template-columns: 280px 1fr; } }

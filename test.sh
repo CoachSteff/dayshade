@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds the app's sources (without main.swift) together with Tests/*.swift and runs them.
-# Then checks that the badges in README.md and on the website match tools/badges.swift.
+# Then checks that the badges in README.md and on the website, and the version on the press page, match
+# tools/badges.swift, and that the press kit zip matches the press page.
 # Finally exercises tools/update-tap.sh against a throwaway tap.
 # Exits non-zero when any check fails.
 set -euo pipefail
@@ -10,6 +11,7 @@ SOURCES=$(ls Sources/*.swift | grep -v '/main.swift$')
 swiftc -swift-version 5 -target arm64-apple-macos15 -o build/DayshadeTests $SOURCES Tests/*.swift
 build/DayshadeTests
 swift tools/badges.swift --check
+tools/press-kit.sh --check
 # The tap update the release runs: rewrites version and sha256 in a throwaway tap, commits, never needs a remote.
 TAPTEST="$(mktemp -d)"
 trap 'rm -rf "$TAPTEST"' EXIT
