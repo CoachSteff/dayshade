@@ -5,7 +5,7 @@
 <h1 align="center">Dayshade</h1>
 
 <p align="center">
-  A living desktop wallpaper for macOS. By Steff Vanhaverbeke, <a href="https://coachsteff.live">CoachSteff.live</a>.
+  A calm, branded desktop for every screen you share. By Steff Vanhaverbeke, <a href="https://coachsteff.live">CoachSteff.live</a>.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 > **An educational example, not a project to contribute to.** Dayshade is published so you can read it, copy it and adapt it under its licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Please do not open issues or pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Dayshade (formerly THOC Wall) is a living desktop wallpaper for macOS. Soft mesh gradients drift slowly behind your desktop icons, their colours follow the sun where you are, and they deepen when your Mac switches to dark mode.
+Dayshade is a calm, branded desktop for every screen you share: a living wallpaper for macOS. Soft mesh gradients drift slowly behind your desktop icons, their colours follow the sun where you are, and they deepen when your Mac switches to dark mode.
 
 | Dawn, light mode | Midday, light mode |
 |---|---|
