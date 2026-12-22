@@ -34,7 +34,7 @@ last_groomed: 2026-12-15
 ### B-052 Point README, website and app at the feedback channel  `P1`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: (1) README and CONTRIBUTING.md keep "no code contributions" but replace "do not open issues" with a link to the feedback channel from B-051 for bug reports and ideas; (2) the website has a Feedback link in the Open source section and the footer; (3) the app has a "Send Feedback…" item in the menu and a Feedback link in Settings › About, both opening the channel's new-report URL with the Dayshade version and macOS version prefilled; (4) `./test.sh` passes and a live click opens the right URL.
-- Notes: after B-051. Launch plan risk #1: nobody can report a bug today. Dayshade launch on Product Hunt 2027-01-29; feature freeze from 2026-12-28 (bug fixes only until a week after launch).
+- Notes: after B-051. Launch plan risk #1: nobody can report a bug today. Dayshade launch on Product Hunt 2027-01-29. No feature freeze (Steff, 2026-12-22): release as soon as possible, LinkedIn teasing starts 2026-12-23.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 
 ### B-053 Use one tagline everywhere and drop "formerly THOC Wall" from the README opening  `P2`
@@ -58,7 +58,7 @@ last_groomed: 2026-12-15
 ### B-057 Re-test the launch release from DMG and Homebrew on a clean macOS 15 VM  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
 - Done when: on a fresh Tart clone of the macOS 15 image (Gatekeeper enabled first): (1) the quarantined `releases/latest/download/Dayshade.dmg` passes spctl "Notarized Developer ID" and starts with the neutral logo; (2) `brew install --cask coachsteff/tap/dayshade` installs the same version and `brew uninstall --cask dayshade` removes it; (3) both outcomes recorded with versions and the clone deleted.
-- Notes: after the last release before the freeze (B-048 to B-055). B-022 is the earlier v1.7.0 run; recipe in project memory.
+- Notes: after the next release (v1.11.0, with B-048 to B-054). B-022 is the earlier v1.7.0 run; recipe in project memory.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 
 ### B-058 Write the launch FAQ on the website and in the README  `P2`
