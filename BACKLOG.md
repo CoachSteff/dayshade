@@ -23,13 +23,6 @@ last_groomed: 2026-12-15
 - Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-refined-glass · attempt: 1 · model: claude-opus-5-6 · branch b-025
 
 
-### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
-- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
-- Done when: `./build.sh release` builds and mounts no image with `hdiutil` (macOS 27 prints "'hdiutil create' is deprecated, use 'diskutil image create'"), and the resulting DMG still passes B-018's checks 2 and 4.
-- Checked: 2026-12-21
-- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-deft-cobble · attempt: 1 · model: claude-sonnet-5-6 · branch b-024
-
-
 ## Ready
 
 ## Open
@@ -58,6 +51,14 @@ last_groomed: 2026-12-15
 - Night round 2026-12-22 (worker 261222-neat-creek): 13 more candidates checked, 7 skipped with reasons in listings.md, 6 opened under CoachSteff, all open (lead checked state and author): https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427, https://github.com/gendotnew/macos-apps/pull/401, https://github.com/jeffreyjackson/mac-apps/pull/202, https://github.com/onmyway133/awesome-swiftui/pull/136, https://github.com/abordage/awesome-mac/pull/122, https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165. Still blocked on the five sign-in directories (Steff) and open-source-mac-os-apps (5 stars).
 
 ## Done
+
+### B-024 Move the DMG step from hdiutil to diskutil image  `P3`
+- Added: 2026-12-21 · source: session 261221-lean-bamboo, B-018
+- Done when: `./build.sh release` builds and mounts no image with `hdiutil` (macOS 27 prints "'hdiutil create' is deprecated, use 'diskutil image create'"), and the resulting DMG still passes B-018's checks 2 and 4.
+- Checked: 2026-12-21
+- Sprint: lead 261222-silent-vista (night round, item 6) · worker: 261222-deft-cobble · attempt: 1 · model: claude-sonnet-5-6 · branch b-024
+- Done: 2026-12-22 · evidence: build.sh:91 `diskutil image create from --format UDZO --volumeName "Dayshade"` (the old DMG is removed first at build.sh:87); `grep -n hdiutil build.sh test.sh tools/*` finds nothing (lead). Worker ran `DAYSHADE_TAP_DIR=/tmp/b024-tap ./build.sh release`: no deprecation line, notarization accepted; B-018 checks 2 and 4 on the quarantined DMG: spctl accepted `Notarized Developer ID`, stapler valid, mounted read-only with the app and the Applications link, app 1.11.1 (264) passes codesign/spctl/stapler. Real tap untouched (head 438e9a3). `./test.sh` 772 passed at the merge. Note: the DMG volume is now APFS (was HFS+); open it in the clean macOS 15 VM at the next release. Changelog: none, internal. Worker 261222-deft-cobble, attempt 1, claude-sonnet-5-6.
+
 
 ### B-066 Quit Dayshade on `brew uninstall`  `P2`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-057 (lane C 261222-long-cherry)
