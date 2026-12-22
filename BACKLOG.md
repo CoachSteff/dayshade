@@ -21,8 +21,8 @@ last_groomed: 2026-12-15
 
 ### B-050 Drop the logo copyright notes for The House of Coaching and CoachSteff logos  `P2`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose)
-- Done when: (1) `command grep -rniI "house of coaching\|thoc.svg\|coachsteff.svg\|CoachSteff logo"` over README.md, TRADEMARKS.md, CONTRIBUTING.md, `website/` and `Sources/` finds no copyright or licence statement about either logo (CHANGELOG history and the `thocViolet`/THOC Wall migration code excepted); (2) README's Logos feature line describes the neutral default logo; (3) `AboutInfo.logoExclusion` is removed or reworded so the About pane no longer names either logo; (4) TRADEMARKS.md still reserves the name CoachSteff and the "Designed by CoachSteff" signature; (5) `./test.sh` passes.
-- Notes: after B-048. Open question for Steff: keep or drop the README credit "The original gradients were sampled from The House of Coaching's wallpaper set" (a credit, not a logo notice).
+- Done when: (1) `command grep -rniI "house of coaching\|thoc.svg\|coachsteff.svg\|CoachSteff logo"` over README.md, TRADEMARKS.md, CONTRIBUTING.md, `website/` and `Sources/` finds no copyright or licence statement about either logo and no gradient credit to The House of Coaching (CHANGELOG history and the `thocViolet`/THOC Wall migration code excepted); (2) README's Logos feature line describes the neutral default logo; (3) `AboutInfo.logoExclusion` is removed or reworded so the About pane no longer names either logo; (4) TRADEMARKS.md still reserves the name CoachSteff and the "Designed by CoachSteff" signature; (5) `./test.sh` passes.
+- Notes: after B-048. Also remove the README credit "The original gradients were sampled from The House of Coaching's wallpaper set" (Steff, 2026-12-22: irrelevant, goes).
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
