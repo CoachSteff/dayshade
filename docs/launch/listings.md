@@ -7,6 +7,13 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | Place | Status | Link or next step |
 |---|---|---|
 | awesome-mac | Pull request opened | https://github.com/jaywcjlove/awesome-mac/pull/6467 |
+| awesome-swift-macos-apps | Pull request opened | https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427 |
+| macos-apps (gendotnew) | Pull request opened | https://github.com/gendotnew/macos-apps/pull/401 |
+| mac-apps (jeffreyjackson) | Pull request opened | https://github.com/jeffreyjackson/mac-apps/pull/202 |
+| awesome-swiftui | Pull request opened | https://github.com/onmyway133/awesome-swiftui/pull/136 |
+| awesome-mac (abordage) | Pull request opened | https://github.com/abordage/awesome-mac/pull/122 |
+| Mac-Menubar-Megalist | Issue opened | https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165 |
+| awesome-macOS (iCHAIT) | Refused by GitHub | Only collaborators can open pull requests |
 | open-source-mac-os-apps | Not opened: not eligible today | Needs 5 stars on the repository (0 today) |
 | AlternativeTo | Stopped | Cloudflare bot check, then account with e-mail verification |
 | MacUpdate | Stopped | Sign-in or new account |
@@ -14,7 +21,32 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | Mac App Supply | Stopped | Sign-in or sign-up |
 | MacNative | Stopped | Sign-in |
 
-No directory form was filled in or sent. No account was created. The Yab browser was not reachable from this session, so the pages were read in a browser that is not signed in anywhere. Whether Yab is already signed in to one of these places is therefore unknown.
+No directory form was filled in or sent. No account was created anywhere. The Yab browser was not reachable from this session, so the pages were read in a browser that is not signed in anywhere. Whether Yab is already signed in to one of these places is therefore unknown.
+
+## Lists that take a pull request or issue (second round)
+
+Rules read and pull requests opened on 22 December 2026. Every submission says that the sender is the author and adds one entry. No checks had a failure at the time of writing, and none had a review or comment yet.
+
+| Place | Rules | Verdict | Submission and state |
+|---|---|---|---|
+| [awesome-swift-macos-apps](https://github.com/jaywcjlove/awesome-swift-macos-apps) | [CONTRIBUTING](https://github.com/jaywcjlove/awesome-swift-macos-apps/blob/main/docs/CONTRIBUTING.md), [template](https://github.com/jaywcjlove/awesome-swift-macos-apps/blob/main/docs/PULL_REQUEST_TEMPLATE.md) | Eligible: open source Swift, clear README, licence | [PR 427](https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427): Wallpaper, English and Chinese (the Chinese line is machine-made). Open, mergeable, no checks |
+| [gendotnew/macos-apps](https://github.com/gendotnew/macos-apps) | [contributing](https://github.com/gendotnew/macos-apps/blob/master/contributing.md) | Eligible: no minimum | [PR 401](https://github.com/gendotnew/macos-apps/pull/401): Utilities. Open, mergeable, no checks |
+| [jeffreyjackson/mac-apps](https://github.com/jeffreyjackson/mac-apps) | [CONTRIBUTING](https://github.com/jeffreyjackson/mac-apps/blob/master/CONTRIBUTING.md) | Eligible: self-submission welcome | [PR 202](https://github.com/jeffreyjackson/mac-apps/pull/202): Screensavers and Wallpapers. Open, mergeable; the "Links" check waits for a maintainer to approve the run |
+| [awesome-swiftui](https://github.com/onmyway133/awesome-swiftui) | No contributing file; recent merged pull requests add at the end of the section | Eligible: SwiftUI app | [PR 136](https://github.com/onmyway133/awesome-swiftui/pull/136): Open source apps, macOS. Open, mergeable, no checks |
+| [abordage/awesome-mac](https://github.com/abordage/awesome-mac) | [CONTRIBUTING](https://github.com/abordage/awesome-mac/blob/main/.github/CONTRIBUTING.md), [template](https://github.com/abordage/awesome-mac/blob/main/.github/PULL_REQUEST_TEMPLATE.md) | Eligible: no minimum stars stated, open source | [PR 122](https://github.com/abordage/awesome-mac/pull/122): `repositories.yaml`, System Tools, Wallpaper. Open, mergeable, all checks passed |
+| [Mac-Menubar-Megalist](https://github.com/SKaplanOfficial/Mac-Menubar-Megalist) | README: open an issue for a missing app | Eligible: lists every menu bar app | [Issue 165](https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165): Wallpapers. Open |
+
+### Skipped
+
+| Place | Reason |
+|---|---|
+| [iCHAIT/awesome-macOS](https://github.com/iCHAIT/awesome-macOS) | Eligible by its [rules](https://github.com/iCHAIT/awesome-macOS/blob/master/.github/contributing.md), but the repository lets only collaborators open pull requests. A fork with the branch `add-dayshade` exists under CoachSteff |
+| [matteocrippa/awesome-swift](https://github.com/matteocrippa/awesome-swift) | Needs at least 15 stars |
+| [onmyway133/awesome-open-source-mac-apps](https://github.com/onmyway133/awesome-open-source-mac-apps) | Needs at least 1,000 stars |
+| [simonsruggi/awesome-mac-open-source](https://github.com/simonsruggi/awesome-mac-open-source) | Needs at least 10 stars and a repository that is 30 days old |
+| [guyzyl/awesome-macos-apps](https://github.com/guyzyl/awesome-macos-apps) | Personal list of apps the owner uses |
+| [milanaryal/awesome-macos](https://github.com/milanaryal/awesome-macos) | No merged pull requests; last push January 2026 |
+| [herrbischoff/awesome-macos-command-line](https://github.com/herrbischoff/awesome-macos-command-line) | Archived, and about the command line |
 
 ## Facts used
 
