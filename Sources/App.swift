@@ -22,14 +22,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     })
 
     func applicationDidFinishLaunching(_ note: Notification) {
+        // Testing aid: `-forceAppearance dark` (or `light`) also covers the app's own windows and menus. Without it
+        // the appearance stays unset, so everything follows the system.
+        if let forced = Self.forcedAppearance(UserDefaults.standard.string(forKey: "forceAppearance")) {
+            NSApp.appearance = NSAppearance(named: forced)
+        }
         applyAppearance(animated: false)
         // Testing aid: `-snapshotSettings out.png -settingsPane logos` saves a picture of Settings and quits.
         if let out = UserDefaults.standard.string(forKey: "snapshotSettings") {
             state.persist = false
             // The picture follows `-forceAppearance` too; `-snapshotSidebar YES` takes the sidebar instead of the page.
-            if let forced = UserDefaults.standard.string(forKey: "forceAppearance") {
-                NSApp.appearance = NSAppearance(named: forced == "dark" ? .darkAqua : .aqua)
-            }
             // Only a simulated answer (`-simulatedLatestVersion`) shows a notice here: a snapshot never asks GitHub.
             if UserDefaults.standard.string(forKey: "simulatedLatestVersion") != nil { updates.checkNow() }
             openSettings()
@@ -127,10 +129,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func checkForUpdatesIfDue() { updates.checkIfDue(automatic: state.settings.checkForUpdates) }
 
+    /// The appearance `-forceAppearance` asks for: `dark`, anything else is light, no argument is nil (follow the system).
+    nonisolated static func forcedAppearance(_ argument: String?) -> NSAppearance.Name? {
+        argument.map { $0 == "dark" ? .darkAqua : .aqua }
+    }
+
     private func applyAppearance(animated: Bool) {
-        let forced = UserDefaults.standard.string(forKey: "forceAppearance")
-        let dark = forced.map { $0 == "dark" }
-            ?? (NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua)
+        let forced = Self.forcedAppearance(UserDefaults.standard.string(forKey: "forceAppearance"))
+        let dark = (forced ?? NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua])) == .darkAqua
         state.setSystemDark(dark, animated: animated)
     }
 

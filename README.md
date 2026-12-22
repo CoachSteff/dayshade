@@ -163,7 +163,7 @@ Add `--dark` for dark mode. It uses your saved settings; `--theme dune` (or any 
 | Option | Effect |
 |---|---|
 | `-simulatedHour 19.5` | Pins the clock to that hour |
-| `-forceAppearance dark` | Ignores the system appearance |
+| `-forceAppearance dark` | Ignores the system appearance (`dark` or `light`), for the wallpaper and for the Settings window and menus |
 | `-presenting YES` | Starts with the desktop icons hidden |
 | `-openSettings YES -settingsPane colors` | Opens Settings at launch, on that pane (`colors` or `colours`, `logos`, `bars`, `general` or `about`) |
 | `-simulatedAppVersion 1.5.0` | Compares releases as if this version were running (the request itself still names the real version) |

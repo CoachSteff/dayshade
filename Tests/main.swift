@@ -33,6 +33,7 @@ MainActor.assumeIsolated {
     themeTests()
     feedbackTests()
     logoTests()
+    appearanceTests()
 }
 
 print("\(passes) passed, \(failures) failed")
