@@ -88,7 +88,7 @@ if [[ $RELEASE == 1 ]]; then
   mkdir -p "$STAGE"
   ditto "$APP" "$STAGE/Dayshade.app"
   ln -s /Applications "$STAGE/Applications"
-  hdiutil create -volname "Dayshade" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG" >/dev/null
+  diskutil image create from --format UDZO --volumeName "Dayshade" "$STAGE" "$DMG" >/dev/null
   rm -rf "$STAGE"
   codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"
   xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
