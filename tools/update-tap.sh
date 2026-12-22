@@ -23,6 +23,13 @@ SHA="$(shasum -a 256 "$DMG" | awk '{print $1}')"
 sed -E -i '' \
   -e "s/^( *version )\"[^\"]*\"$/\1\"$VERSION\"/" \
   -e "s/^( *sha256 )\"[^\"]*\"$/\1\"$SHA\"/" "$CASK"
+# `brew uninstall` must quit a running Dayshade, else it survives its own removal. Stanza order: after app, before zap.
+QUIT='  uninstall quit: "io.github.coachsteff.dayshade"'
+if ! grep -qxF "$QUIT" "$CASK"; then
+  QUIT="$QUIT" awk '{ print } /^  app / { print ""; print ENVIRON["QUIT"] }' "$CASK" > "$CASK.tmp"
+  cat "$CASK.tmp" > "$CASK" && rm "$CASK.tmp"
+fi
+grep -qxF "$QUIT" "$CASK" || fail "uninstall quit line not added to $CASK"
 grep -q "^  version \"$VERSION\"$" "$CASK" || fail "version line not updated in $CASK"
 grep -q "^  sha256 \"$SHA\"$" "$CASK" || fail "sha256 line not updated in $CASK"
 
