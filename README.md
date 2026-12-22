@@ -23,7 +23,7 @@
   <!-- badges:end -->
 </p>
 
-> **An educational example, not a project to contribute to.** Dayshade is published so you can read it, copy it and adapt it under its licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Please do not open issues or pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
+> **An educational example, not a project to contribute to.** Dayshade is published so you can read it, copy it and adapt it under its licences, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Bug reports and ideas are welcome in the [feedback channel](https://github.com/CoachSteff/feedback). Please do not open pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Dayshade is a calm, branded desktop for every screen you share: a living wallpaper for macOS. Soft mesh gradients drift slowly behind your desktop icons, their colours follow the sun where you are, and they deepen when your Mac switches to dark mode.
 
@@ -88,6 +88,7 @@ Click the sun-on-the-horizon icon in the menu bar for:
 - **About Dayshade**: opens Settings on its About pane: version, author, licence and links
 - **Update to x.y.z available…**: shown only when a newer release is out; opens its release page
 - **Check for Updates…**: asks GitHub now and tells you whether a newer release is out
+- **Send Feedback…**: opens a new bug report in the [feedback channel](https://github.com/CoachSteff/feedback) in your browser, with your Dayshade and macOS versions filled in (Settings › About has the same link)
 - today's sunrise and sunset, and where the sun is now
 - **Hide Desktop Icons**: presenting mode. The wallpaper, logos and bars cover the files on your desktop, on every display, including one you plug in while it's on. Clicks on the desktop do nothing, so the hidden files can't be opened by accident; windows, the menu bar and the Dock work as usual. The menu bar sun turns solid while it's on. Turn it off, or quit Dayshade, and the icons are back. It never touches Finder or your macOS settings, and it always starts off.
 - **Colour Scheme**: switch schemes without opening Settings: Day Cycle, the current theme's seven schemes and your own; *Theme* below them holds every theme's Day Cycle and schemes. *Next Colour Scheme* at its top steps to the next one

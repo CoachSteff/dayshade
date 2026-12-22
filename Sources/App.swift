@@ -336,6 +336,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if let url = updates.available?.url { NSWorkspace.shared.open(url) }
     }
 
+    @objc private func sendFeedback() { NSWorkspace.shared.open(Feedback.bugReportURL(for: .current)) }
+
     @objc private func togglePresenting() { state.presenting.toggle() }
     @objc private func togglePause() { state.userPaused.toggle() }
     @objc private func toggleOverlays() { state.settings.overlaysHidden.toggle() }
@@ -367,6 +369,7 @@ extension AppDelegate: NSMenuDelegate {
         _ = item("About Dayshade", #selector(showAbout))
         if let title = updates.menuTitle { _ = item(title, #selector(openRelease)) }
         _ = item("Check for Updates…", #selector(checkForUpdates))
+        _ = item("Send Feedback…", #selector(sendFeedback))
         menu.addItem(.separator())
         let sun = state.sun(at: Date())
         let times = sunTimes(on: Date(), latitude: state.settings.latitude, longitude: state.settings.longitude)
