@@ -8,5 +8,6 @@ the code under the [GNU AGPL v3 or later](LICENSE), the documentation, website a
 [CC BY-SA 4.0](LICENSE-DOCS). Leave out the CoachSteff name, logos and the "Designed by CoachSteff" signature
 ([TRADEMARKS.md](TRADEMARKS.md)).
 
-Please **do not open issues or pull requests**. They will be closed without review. Changes come only from Steff's own
+Bug reports and ideas go to the [feedback channel](https://github.com/CoachSteff/feedback). Please **do not open pull requests**
+here; they will be closed without review. Changes come only from Steff's own
 backlog ([BACKLOG.md](BACKLOG.md)) and are announced in the [changelog](CHANGELOG.md).

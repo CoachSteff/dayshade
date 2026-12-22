@@ -1089,6 +1089,9 @@ struct AboutPane: View {
                     Link(link.display, destination: link.url)
                 }
             }
+            SettingRow(title: "Feedback") {
+                Link("Report a bug", destination: Feedback.bugReportURL(for: info))
+            }
         }
     }
 }
