@@ -121,6 +121,11 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em;
 .soon-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
 .hero-buttons { margin-bottom: 10px; }
 .hero-soon { margin-bottom: 64px; }
+/* "No account needed", a quiet line under each "Download for Mac" */
+.no-account { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.hero-buttons { align-items: flex-start; }
+.download { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+p.no-account { margin-top: -8px; }  /* under the button in Install */
 
 @media (prefers-color-scheme: dark) {
   .button.primary { background: #7c45d0; }
@@ -436,18 +441,8 @@ kbd { font-family: var(--mono); font-size: 0.85em; padding: 1px 6px; border: 1px
 .brandbar-inner { display: flex; align-items: center; gap: 16px; min-height: 72px; }
 .brand { display: block; flex: none; }
 .brand img { height: 50px; width: auto; }
-.brand-links { margin-left: auto; display: flex; align-items: center; gap: 20px; }
-.signin { color: var(--text); font-size: 0.95rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
-.signin:hover { text-decoration: underline; }
-.btn-cs {
-  background: #0086b3; color: #fff; font-size: 0.95rem; font-weight: 600; text-decoration: none;
-  padding: 9px 18px; border-radius: 999px; white-space: nowrap;
-}
-.btn-cs:hover { background: #00739a; }
 @media (max-width: 420px) {
   .brand img { height: 40px; }
-  .brand-links { gap: 12px; }
-  .btn-cs { padding: 8px 14px; }
 }
 .hero { padding-top: 64px; }
 
