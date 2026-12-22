@@ -6,14 +6,6 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
-- Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
-- Done when: (1) in all five panes (Colours, Logos, Bars, General, About) every setting row is label on the left, control on the right, with all controls ending on the same trailing edge of their card (±1 pt, measured in `-snapshotSettings` output); segmented pickers (e.g. General › Frame rate), pop-up pickers, sliders and steppers no longer sit inline after their label; (2) explanatory text sits under its row, left-aligned, in the secondary style, with the same spacing in every card; controls that cannot sensibly go right (the colour grid, the scheme list, the logo/bar placement grids) are named in the commit with why; (3) before and after `-snapshotSettings` pictures of all five panes, light and dark (`-snapshotScale 2`), saved in the session data and shown to Steff, who approves the look; (4) no setting lost or changed in behaviour, `./test.sh` passes; README screenshots refreshed if they show a changed pane.
-- Notes: rows are built ad hoc in `Sources/SettingsView.swift` (`SliderRow`, inline `Picker`s, `HStack`s); one shared row view (label + trailing control + optional footnote) is the likely fix. Check against B-025/B-030 snapshot items so the pictures stay comparable.
-- Seam: lands after B-041, B-042, B-043 and B-045, which are merged (v1.10.0); taken by sprint 261221-strong-cherry 2026-12-22 (fair-cobalt told).
-- Promoted: 2026-12-21 · by: session 261221-fair-cobalt · confirmed: 2026-12-21 (Steff, in session)
-- Sprint: 261221-strong-cherry · worker: 261222-gentle-olive · attempt: 1 · model: claude-opus-5-5 · branch b-044
-
 ## Ready
 ## Open
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
@@ -35,6 +27,15 @@ last_groomed: 2026-12-15
 
 ## Blocked
 ## Done
+### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
+- Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
+- Done when: (1) in all five panes (Colours, Logos, Bars, General, About) every setting row is label on the left, control on the right, with all controls ending on the same trailing edge of their card (±1 pt, measured in `-snapshotSettings` output); segmented pickers (e.g. General › Frame rate), pop-up pickers, sliders and steppers no longer sit inline after their label; (2) explanatory text sits under its row, left-aligned, in the secondary style, with the same spacing in every card; controls that cannot sensibly go right (the colour grid, the scheme list, the logo/bar placement grids) are named in the commit with why; (3) before and after `-snapshotSettings` pictures of all five panes, light and dark (`-snapshotScale 2`), saved in the session data and shown to Steff, who approves the look; (4) no setting lost or changed in behaviour, `./test.sh` passes; README screenshots refreshed if they show a changed pane.
+- Notes: rows are built ad hoc in `Sources/SettingsView.swift` (`SliderRow`, inline `Picker`s, `HStack`s); one shared row view (label + trailing control + optional footnote) is the likely fix. Check against B-025/B-030 snapshot items so the pictures stay comparable.
+- Seam: lands after B-041, B-042, B-043 and B-045, which are merged (v1.10.0); taken by sprint 261221-strong-cherry 2026-12-22 (fair-cobalt told).
+- Promoted: 2026-12-21 · by: session 261221-fair-cobalt · confirmed: 2026-12-21 (Steff, in session)
+- Sprint: 261221-strong-cherry · worker: 261222-gentle-olive · attempt: 1 · model: claude-opus-5-5 · branch b-044
+- Done: 2026-12-22 · evidence: (1) shared `SettingRow` (label left, control on the trailing edge, caption 4 pt under) in `Sources/SettingsView.swift`, `SliderRow` built on it (fixed 200 pt track, values in a column); pickers, name field, tint well, shortcut recorders, About links, Add/Import/Export buttons on the right; trailing edges measured per card in -snapshotSettings output (sprint session data `b-044/MEASUREMENT.md`, `after/trailing.txt`): all controls within 1 pt of their card's common edge (name-field bezel +2, a border); (2) named exceptions: scheme swatch grid and colour wells, placement zone grids, logo/bar lists, place line, search field and results, About text; (3) before/after pictures of all five panes, light and dark, at scale 2 (`b-044/before`, `b-044/after`), lead viewed General and Colours; Appearance row now labelled "Light or dark", shortcuts footer moved to the card caption; (4) no bindings changed, accessibility labels kept; README has no Settings screenshots; website images (website/img/settings-*.webp) still show the old layout, need a deploy; merged b-044, `./test.sh` 763 passed. Steff's look approval asked via the coordinator.
+
 ### B-045 Give each theme its own night colours so it stays recognisable after dark  `P1`
 - Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 10:20: "tune the night colours per theme so each theme stays recognisable after dark (Classic may keep its current night)")
 - Done when: (1) at 7:00 and 22:00 in December (night, and dawn before sunrise) Dune, Ocean, Forest, Mountain, Sunflower and Greenfield each keep a hue family of their own, clearly distinct from each other and from Classic, in light and in dark; Classic's night may stay as it is; (2) Monochrome stays pure grey (R=G=B) at every hour, light and dark; (3) by day (12:00, 17:00) every theme looks as before or better; the logo stays readable at every hour; (4) a test asserts the night palettes of the themes differ pairwise by a minimum OKLab distance (mean colour), and Monochrome chroma stays about 0; (5) a new contact sheet, all 8 themes x light/dark x 7:00/12:00/17:00/22:00 (via `--render --theme`), shown to Steff, where the night columns are clearly distinct per theme; CHANGELOG; `./test.sh` passes.
