@@ -13,6 +13,7 @@ last_groomed: 2026-12-15
 - Notes: after B-055. Press mails go out 2027-01-20.
 - Promoted: 2026-12-22 · by: 261222-keen-rose · confirmed: 2026-12-22 (Steff, in session)
 - Sprint: lead 261222-silent-vista · sprint session 261222-nimble-zinc (lane A) · worker: 261222-silver-spring · attempt: 1 · model: claude-opus-5-6 · branch b-059
+- Held: 2026-12-22 · ready to merge on branch b-059 at 9d18477 (worker 261222-silver-spring, attempt 1, claude-opus-5-6; lane checks pass, Studio texts passed by orchestrator 261222-jade-gecko with the town sentence removed and the version generated). Not merged: any deploy publishes all of website/, and Steff's answers are pending on (1) the press photo from coachsteff.live/en/about, (2) the photo outside CC BY-SA, (3) a press contact link. Merge and deploy by the lead after her answers.
 
 ## Ready
 
