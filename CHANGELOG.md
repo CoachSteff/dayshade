@@ -6,6 +6,8 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-22
+
 ### Changed
 
 - Every Settings pane now lays out each setting as its name on the left and its control on the right, with all controls in a card ending on one edge and explanations under their row: segmented and pop-up pickers, sliders, the name field and tint well no longer sit straight after their label; sliders line up in one column with their value at the end; Add, Import, Export and Export Current Frame sit on the right (B-044)
@@ -173,7 +175,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/CoachSteff/dayshade/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/CoachSteff/dayshade/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/CoachSteff/dayshade/compare/v1.7.0...v1.9.0
 [1.8.0]: https://github.com/CoachSteff/dayshade/commits/4ad5279
