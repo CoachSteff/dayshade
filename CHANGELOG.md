@@ -6,9 +6,19 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+## [1.11.1] - 2026-12-22
+
+### Added
+
+- Website: a 37-second demo video recorded from the app on a clean Mac, right under the hero, and a looping GIF near the top of the README (B-055)
+- Website and README: questions and answers on contributions, the Windows version, CPU and battery, the network and how Dayshade was built (B-058)
+- Website: "How it was built", from THOC Wall to Dayshade, with the release history, the AI coding agents, backlog and sprints, the tests and the notarized download (B-056)
+- Website: a press kit page at /press/ with the icon, five screenshots, the demo video, the facts and a single zip; `tools/press-kit.sh` keeps the zip in step and `./test.sh` checks it (B-059)
+
 ### Fixed
 
 - *Send Feedback…* opens the Dayshade bug form with the app already chosen (B-065)
+- `brew uninstall --cask dayshade` quits a running Dayshade instead of leaving it open; installs from before this version get it after `brew upgrade` or `brew reinstall` (B-066)
 
 ## [1.11.0] - 2026-12-22
 
@@ -200,7 +210,8 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 
 - Live mesh gradient wallpaper with The House of Coaching logo, colours following the sun and light or dark mode.
 
-[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/dayshade/compare/v1.11.1...HEAD
+[1.11.1]: https://github.com/CoachSteff/dayshade/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/CoachSteff/dayshade/compare/v1.10.1...v1.11.0
 [1.10.1]: https://github.com/CoachSteff/dayshade/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/CoachSteff/dayshade/compare/v1.9.0...v1.10.0
