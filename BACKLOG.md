@@ -7,14 +7,6 @@ last_groomed: 2026-12-15
 
 ## Doing
 
-### B-069 Keep accent controls in light page snapshots when another app is in front  `P3`
-- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-025 worker
-- Done when: `-snapshotSettings` of a light page with another app frontmost draws toggles and accent buttons in the accent colour, byte-equal to the frontmost picture; dark output unchanged; `./test.sh` passes.
-- Notes: B-025 limited its becomeMain/becomeKey step to dark pages so light output stayed byte-equal; dropping that dark check should fix light too (untested). Today's workaround (project memory): bring the snapshot app to the front via System Events.
-- Checked: 2026-12-22
-- Sprint: lead 261222-silent-vista (night round, orchestrator 22:46) · worker: 261222-bold-eddy · attempt: 1 · model: claude-opus-5-6 · branch b-069
-
-
 ## Ready
 
 ## Open
@@ -43,6 +35,15 @@ last_groomed: 2026-12-15
 - Night round 2026-12-22 (worker 261222-neat-creek): 13 more candidates checked, 7 skipped with reasons in listings.md, 6 opened under CoachSteff, all open (lead checked state and author): https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427, https://github.com/gendotnew/macos-apps/pull/401, https://github.com/jeffreyjackson/mac-apps/pull/202, https://github.com/onmyway133/awesome-swiftui/pull/136, https://github.com/abordage/awesome-mac/pull/122, https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165. Still blocked on the five sign-in directories (Steff) and open-source-mac-os-apps (5 stars).
 
 ## Done
+
+### B-069 Keep accent controls in light page snapshots when another app is in front  `P3`
+- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-025 worker
+- Done when: `-snapshotSettings` of a light page with another app frontmost draws toggles and accent buttons in the accent colour, byte-equal to the frontmost picture; dark output unchanged; `./test.sh` passes.
+- Notes: B-025 limited its becomeMain/becomeKey step to dark pages so light output stayed byte-equal; dropping that dark check should fix light too (untested). Today's workaround (project memory): bring the snapshot app to the front via System Events.
+- Checked: 2026-12-22
+- Sprint: lead 261222-silent-vista (night round, orchestrator 22:46) · worker: 261222-bold-eddy · attempt: 1 · model: claude-opus-5-6 · branch b-069
+- Done: 2026-12-22 · evidence: Sources/App.swift:39-44 makes the Settings window main and key before every snapshot (dark-only and no-sidebar conditions removed). Worker's byte comparisons: every light page with Finder in front equals the frontmost picture; every dark page byte-equal before and after; the sidebar, grey when inactive before, now equals the frontmost picture in light and dark. Lead reviewed the general page triptych (Opus): before-inactive grey, after-inactive and after-frontmost violet and identical. `./build.sh` ok, `./test.sh` 775 passed at the merge. Changelog line widened (B-025, B-069). Worker 261222-bold-eddy, attempt 1, claude-opus-5-6.
+
 
 ### B-025 Draw vibrant controls in dark page snapshots  `P3`
 - Added: 2026-12-21 · source: sprint 261221-sharp-gem, B-012 worker
