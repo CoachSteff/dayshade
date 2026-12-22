@@ -6,13 +6,14 @@ last_groomed: 2026-12-15
 ---
 
 ## Doing
-## Ready
 ### B-045 Give each theme its own night colours so it stays recognisable after dark  `P1`
 - Added: 2026-12-22 · source: Steff (via coordinator 261221-ready-leaf, 10:20: "tune the night colours per theme so each theme stays recognisable after dark (Classic may keep its current night)")
 - Done when: (1) at 7:00 and 22:00 in December (night, and dawn before sunrise) Dune, Ocean, Forest, Mountain, Sunflower and Greenfield each keep a hue family of their own, clearly distinct from each other and from Classic, in light and in dark; Classic's night may stay as it is; (2) Monochrome stays pure grey (R=G=B) at every hour, light and dark; (3) by day (12:00, 17:00) every theme looks as before or better; the logo stays readable at every hour; (4) a test asserts the night palettes of the themes differ pairwise by a minimum OKLab distance (mean colour), and Monochrome chroma stays about 0; (5) a new contact sheet, all 8 themes x light/dark x 7:00/12:00/17:00/22:00 (via `--render --theme`), shown to Steff, where the night columns are clearly distinct per theme; CHANGELOG; `./test.sh` passes.
 - Notes: B-043 sheet (sprint session data `b-043/themes-contact-sheet.png`) shows Dune, Sunflower, Greenfield and Classic converging on blue-violet at night. Look at the themes' night/dawn schemes in `Sources/Themes.swift` and any shared night shading in `Sources/Palette.swift` (paletteForSun, deepened); `website/hero.js` ports Palette.swift, keep it in step if shared code changes.
 - Promoted: 2026-12-22 · by: session 261221-strong-cherry · confirmed: 2026-12-22 (Steff, via coordinator)
+- Sprint: 261221-strong-cherry · worker: 261222-new-sand · attempt: 1 · model: claude-opus-5-5 · branch b-045
 
+## Ready
 ### B-044 Right-align the controls in every Settings pane for a clean, consistent look  `P2`
 - Added: 2026-12-21 · source: Steff (screenshot of General: "controls aligned on the right as much as possible, instead of inline")
 - Done when: (1) in all five panes (Colours, Logos, Bars, General, About) every setting row is label on the left, control on the right, with all controls ending on the same trailing edge of their card (±1 pt, measured in `-snapshotSettings` output); segmented pickers (e.g. General › Frame rate), pop-up pickers, sliders and steppers no longer sit inline after their label; (2) explanatory text sits under its row, left-aligned, in the secondary style, with the same spacing in every card; controls that cannot sensibly go right (the colour grid, the scheme list, the logo/bar placement grids) are named in the commit with why; (3) before and after `-snapshotSettings` pictures of all five panes, light and dark (`-snapshotScale 2`), saved in the session data and shown to Steff, who approves the look; (4) no setting lost or changed in behaviour, `./test.sh` passes; README screenshots refreshed if they show a changed pane.
