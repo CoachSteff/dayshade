@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Fixed
+
+- Dark Settings snapshots (`-snapshotSettings`) draw toggles and accent buttons in the accent colour even when another app stays in front, instead of grey (B-025)
+
 ## [1.11.1] - 2026-12-22
 
 ### Added
