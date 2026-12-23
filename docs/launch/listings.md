@@ -21,7 +21,7 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | Mac App Supply | Stopped | Sign-in or sign-up |
 | MacNative | Stopped | Sign-in |
 
-No directory form was filled in or sent. No account was created anywhere. The Yab browser was not reachable from this session, so the pages were read in a browser that is not signed in anywhere. Whether Yab is already signed in to one of these places is therefore unknown.
+No directory form was filled in or sent. On 23 December 2026 Steff made accounts at MacNative, MacUpdate, Mac App Supply, AlternativeTo and MacBase; the submissions wait for the Yab browser to connect to the lead session. Product Hunt is not submitted: the launch is 29 January 2027, draft in [product-hunt-draft.md](product-hunt-draft.md). No account was created anywhere. The Yab browser was not reachable from this session, so the pages were read in a browser that is not signed in anywhere. Whether Yab is already signed in to one of these places is therefore unknown.
 
 ## Lists that take a pull request or issue (second round)
 
@@ -52,11 +52,11 @@ Rules read and pull requests opened on 22 December 2026. Every submission says t
 
 Checked against [README.md](../../README.md), https://dayshade.coachsteff.live, the GitHub release list and the Homebrew cask.
 
-- Name: Dayshade, version 1.11.0, free, AGPL-3.0-or-later (documentation and images CC BY-SA 4.0)
+- Name: Dayshade, version 1.11.1, free, AGPL-3.0-or-later (documentation and images CC BY-SA 4.0)
 - macOS 15 or later, Apple silicon, Swift and SwiftUI, signed and notarized
 - Website: https://dayshade.coachsteff.live
 - Repository: https://github.com/CoachSteff/dayshade
-- Download: https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg (answers 200, serves v1.11.0)
+- Download: https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg (answers 200, serves v1.11.1 since 22 December 2026)
 - Homebrew: `brew install --cask coachsteff/tap/dayshade`
 - Developer: Steff Vanhaverbeke (CoachSteff)
 - Price: free. No in-app purchases.
