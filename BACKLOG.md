@@ -7,20 +7,6 @@ last_groomed: 2026-12-15
 
 ## Doing
 
-### B-079 PRODUCT.md: what Dayshade is, for whom, and how it is doing  `P1`
-- Added: 2026-12-23 · source: Steff (15:19) via orchestrator 261223-steady-tulip, the product line (`product` skill); Product Hunt launch 29 January 2027
-- Done when: (1) `PRODUCT.md` in the repo root from `product/PRODUCT.template.md`, under two screens, English; (2) one-liner equals the website hero tagline; audience and problem from the demo film (trainers, coaches, facilitators and speakers who share a screen with a room; "You switch screens or start sharing, and the whole room sees a cluttered desktop, instead of your brand."); three proof points visible in the film; accent colour 9B5DE5; (3) facts drawn from README, website and docs; open fields marked `<Steff>`; (4) AGENTS.md points to it.
-- Draft: 2026-12-23 · developer agent 261223-wise-seal; committed locally. Open for Steff: the three metric targets and whether a "Made with" list of forks appears on the site.
-
-### B-080 Community model: open source, single author, open to input  `P1`
-- Added: 2026-12-23 · source: Steff's briefing "Briefing dev agents community model for Agentshade and Dayshade" (23 Dec 2026) via orchestrator 261223-steady-tulip; `product-launch/community-model.md`
-- Done when: the briefing's outcome for this repo: (1) badges `feedback: bugs and ideas welcome` and `authorship: single author` replace `purpose` and `contributions` in `tools/badges.swift`, README and site regenerated; (2) `CONTRIBUTING.md`, README "Take part", `docs/faq.md` "How can you take part?" and the website FAQ in the briefing's copy, saying the same thing, with one link to `scheme-dayshade.yml` in the site's Open source section; (3) `.github/PULL_REQUEST_TEMPLATE.md`; (4) one CHANGELOG line under Unreleased and the credit format from then on; (5) `docs/colour-scheme-files.md` closes with "Share a scheme"; (6) the briefing's grep hits only history in CHANGELOG.md and BACKLOG.md; badges --check, press kit and `./test.sh` pass; (7) deployed and `--check` passes after Steff's grant, reads well in light and dark. The feedback repo side (templates, labels, README) is Agentshade's agent (261223-pearl-crystal).
-- Notes: grant checkbox (CC0 1.0 text as written) confirmed by Steff on 23 Dec 2026. History in CHANGELOG.md and BACKLOG.md left as written.
-
-### B-081 Demo film on the site without an embedded subtitle stream  `P2`
-- Added: 2026-12-23 · source: Steff via orchestrator 261223-steady-tulip; `product-demo-video` (site default sound on, captions off)
-- Done when: (1) `website/media/dayshade-demo.mp4` is the release file with sha1 25ad5fc6…, video and audio only (the mp4 muxer flags any subtitle stream as default, so Safari could show captions anyway); (2) Steff's site settings stay (sound on, captions off until chosen, `preload="metadata"`, the `.vtt` track); (3) press page and press kit carry the same file; (4) `./test.sh` passes; deployed and checked after Steff's grant.
-
 ## Ready
 
 ## Open
@@ -44,6 +30,23 @@ last_groomed: 2026-12-15
 - Night round 2026-12-22 (worker 261222-neat-creek): 13 more candidates checked, 7 skipped with reasons in listings.md, 6 opened under CoachSteff, all open (lead checked state and author): https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427, https://github.com/gendotnew/macos-apps/pull/401, https://github.com/jeffreyjackson/mac-apps/pull/202, https://github.com/onmyway133/awesome-swiftui/pull/136, https://github.com/abordage/awesome-mac/pull/122, https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165. Still blocked on the five sign-in directories (Steff) and open-source-mac-os-apps (5 stars).
 
 ## Done
+
+### B-079 PRODUCT.md: what Dayshade is, for whom, and how it is doing  `P1`
+- Added: 2026-12-23 · source: Steff (15:19) via orchestrator 261223-steady-tulip, the product line (`product` skill); Product Hunt launch 29 January 2027
+- Done when: (1) `PRODUCT.md` in the repo root from `product/PRODUCT.template.md`, under two screens, English; (2) one-liner equals the website hero tagline; audience and problem from the demo film (trainers, coaches, facilitators and speakers who share a screen with a room; "You switch screens or start sharing, and the whole room sees a cluttered desktop, instead of your brand."); three proof points visible in the film; accent colour 9B5DE5; (3) facts drawn from README, website and docs; open fields marked `<Steff>`; (4) AGENTS.md points to it.
+- Draft: 2026-12-23 · developer agent 261223-wise-seal; committed locally. Open for Steff: the three metric targets and whether a "Made with" list of forks appears on the site.
+- Done: 2026-12-23 · evidence: drafted, then completed with Steff's answers of 15:34 (targets 100 downloads, 3 schemes, 10 bug reports and ideas per month, review after day 30; no "Made with" list yet; launch channels and listing status under Launches); no `<Steff>` fields left; pushed.
+
+### B-080 Community model: open source, single author, open to input  `P1`
+- Added: 2026-12-23 · source: Steff's briefing "Briefing dev agents community model for Agentshade and Dayshade" (23 Dec 2026) via orchestrator 261223-steady-tulip; `product-launch/community-model.md`
+- Done when: the briefing's outcome for this repo: (1) badges `feedback: bugs and ideas welcome` and `authorship: single author` replace `purpose` and `contributions` in `tools/badges.swift`, README and site regenerated; (2) `CONTRIBUTING.md`, README "Take part", `docs/faq.md` "How can you take part?" and the website FAQ in the briefing's copy, saying the same thing, with one link to `scheme-dayshade.yml` in the site's Open source section; (3) `.github/PULL_REQUEST_TEMPLATE.md`; (4) one CHANGELOG line under Unreleased and the credit format from then on; (5) `docs/colour-scheme-files.md` closes with "Share a scheme"; (6) the briefing's grep hits only history in CHANGELOG.md and BACKLOG.md; badges --check, press kit and `./test.sh` pass; (7) deployed and `--check` passes after Steff's grant, reads well in light and dark. The feedback repo side (templates, labels, README) is Agentshade's agent (261223-pearl-crystal).
+- Notes: grant checkbox (CC0 1.0 text as written) confirmed by Steff on 23 Dec 2026. History in CHANGELOG.md and BACKLOG.md left as written.
+- Done: 2026-12-23 · evidence: pushed and deployed under Steff's grant (15:34); `--check` passed; `./test.sh` 775 passed, badges in step, press kit rebuilt; the briefing's grep hits only CHANGELOG history. Live in Chrome and Playwright WebKit at 1440 and 390 px, light and dark: pills feedback "bugs and ideas welcome" and authorship "single author", no overflow; links 200 (feedback repo, Discussions, CONTRIBUTING.md, PR template), and bug, idea and scheme-dayshade.yml all exist in CoachSteff/feedback (scheme template published by 261223-pearl-crystal, CC0 checkbox as written; labels scheme, shipped, dayshade).
+
+### B-081 Demo film on the site without an embedded subtitle stream  `P2`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-steady-tulip; `product-demo-video` (site default sound on, captions off)
+- Done when: (1) `website/media/dayshade-demo.mp4` is the release file with sha1 25ad5fc6…, video and audio only (the mp4 muxer flags any subtitle stream as default, so Safari could show captions anyway); (2) Steff's site settings stay (sound on, captions off until chosen, `preload="metadata"`, the `.vtt` track); (3) press page and press kit carry the same file; (4) `./test.sh` passes; deployed and checked after Steff's grant.
+- Done: 2026-12-23 · evidence: sha1 25ad5fc6 deployed, h264 + aac only; live in Chrome and WebKit, both widths and schemes: plays with sound (muted false), preload metadata, no caption track showing; press kit rebuilt with the same file.
 
 ### B-070 Re-film the Dayshade demo for the brand story, in dark mode  `P2`
 - Added: 2026-12-23 · source: Studio orchestrator 261223-steady-tulip (creator), Steff approved the split and the new story on 2026-12-23; developer agent 261223-wise-seal
