@@ -18,7 +18,7 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | AlternativeTo | Submitted, pending review | https://alternativeto.net/software/dayshade/ (visible only to Steff until approved) |
 | MacUpdate | Submitted, pending review | No public URL yet; e-mail on approval |
 | MacBase | Submitted, pending review | https://macbase.app/submit/cmxzunzd300000z4l9reottio |
-| Mac App Supply | Filled in, not sent: waits for an upload approval in Yab | https://macapp.supply/submit |
+| Mac App Supply | Submitted, pending review | No public URL yet; e-mail on approval |
 | MacNative | Parked: no app Steff uses among this week's launches | Retry from 28 December, https://macnative.io/submit |
 
 The directory submissions of 23 December 2026 are recorded under [Directory submissions](#directory-submissions-23-december-2026). Product Hunt is not submitted: the launch is 29 January 2027, draft in [product-hunt-draft.md](product-hunt-draft.md). No account was created by an agent.
@@ -283,11 +283,12 @@ Sent from Steff's own accounts in Yab, free plans only, with the listing texts a
 - Pictures: icon (the form had first filled in a wrong one, replaced) and screenshots 1 to 5
 - Notice shown: "Each listing is checked before it goes live, and you'll hear back by email within a day." Their badge is optional and was not added
 
-### Mac App Supply: filled in, not sent yet
+### Mac App Supply: submitted, pending review
 
 - Category Utility, pricing "Open source", short description the tagline, long description the description text
-- To add: cover (screenshot 1 cut to 1200x630), icon, screenshots 1, 3 and 4. Yab is asking Steff to allow the upload
-- Reviews take 1 to 2 weeks according to the form. Featured placement ($100) not chosen
+- Website https://dayshade.coachsteff.live. Pictures: cover (screenshot 1 cut to 1200x630), icon, gallery screenshots 1, 3 and 4
+- Notice shown: "Your app is in the review queue", e-mail once approved. No public URL yet
+- Reviews take 1 to 2 weeks according to the form. Featured placement ($100) declined with "No thanks, submit normally"
 
 ### MacNative: parked
 
