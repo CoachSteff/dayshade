@@ -8,6 +8,7 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ### Changed
 
+- Dayshade is open source with a single author, open to input: bug reports, ideas and colour schemes go to the [feedback channel](https://github.com/CoachSteff/feedback) and are credited here when they ship; pull requests are not merged ([CONTRIBUTING.md](CONTRIBUTING.md)). From this release on, lines credit people as "(reported by @handle, feedback #N)" or "(idea by @handle, feedback #N)" (B-080)
 - The README is a short introduction with the minimum requirements; settings, privacy, command line, building and the FAQ moved to `docs/`, with [docs/README.md](docs/README.md) as the index (B-071, B-072, B-074, B-075, B-076, B-078)
 
 ### Fixed

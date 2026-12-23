@@ -1,8 +1,8 @@
 # FAQ
 
-## Why are contributions not accepted?
+## How can you take part?
 
-Dayshade is a working example, published so people can learn from it. Changes come only from Steff's own [backlog](../BACKLOG.md), so pull requests are closed without review. You may fork it, copy parts and adapt them under the licences, without the CoachSteff brand ([brand notes](../TRADEMARKS.md)). Bug reports and ideas are welcome: [report a bug](https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml) or [suggest an idea](https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml).
+Report a bug, suggest an idea or share a colour scheme in the [feedback channel](https://github.com/CoachSteff/feedback). What ships is credited in the changelog. Dayshade has a single author, so pull requests are not merged. You may fork the code and adapt it under its licences, without the CoachSteff brand. The details are in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## What does it cost in CPU and battery?
 

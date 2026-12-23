@@ -14,8 +14,8 @@
   <a href="LICENSE"><img alt="Code licence: AGPL-3.0-or-later" src="https://img.shields.io/badge/code-AGPL--3.0--or--later-blue"></a>
   <a href="LICENSE-DOCS"><img alt="Docs licence: CC BY-SA 4.0" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey"></a>
   <a href="TRADEMARKS.md"><img alt="Brand: all rights reserved" src="https://img.shields.io/badge/brand-all%20rights%20reserved-393939"></a>
-  <a href="CONTRIBUTING.md"><img alt="Purpose: educational example" src="https://img.shields.io/badge/purpose-educational%20example-393939"></a>
-  <a href="CONTRIBUTING.md"><img alt="Contributions: not accepted" src="https://img.shields.io/badge/contributions-not%20accepted-393939"></a>
+  <a href="https://github.com/CoachSteff/feedback"><img alt="Feedback: bugs and ideas welcome" src="https://img.shields.io/badge/feedback-bugs%20and%20ideas%20welcome-393939"></a>
+  <a href="CONTRIBUTING.md"><img alt="Authorship: single author" src="https://img.shields.io/badge/authorship-single%20author-393939"></a>
   <br>
   <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white">
   <img alt="Swift and SwiftUI" src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white">
@@ -102,7 +102,7 @@ If you hide the menu bar icon, open Dayshade again from Applications to get back
 - [Settings](docs/settings.md): the menu and every option
 - [Colour scheme files](docs/colour-scheme-files.md): share your own schemes
 - [Privacy](docs/privacy.md): what is read, stored and sent
-- [FAQ](docs/faq.md): contributions, CPU and battery, how it was built
+- [FAQ](docs/faq.md): taking part, CPU and battery, how it was built
 - [Building](docs/building.md): build, test and release
 - [Command line](docs/command-line.md): render pictures and test the app
 - [Architecture](docs/ARCHITECTURE.md): how the code fits together
@@ -110,9 +110,9 @@ If you hide the menu bar icon, open Dayshade again from Applications to get back
 - [Launch notes and test reports](docs/README.md#launch)
 - [Changelog](CHANGELOG.md): what changed in each version
 
-## Feedback
+## Take part
 
-[Report a bug](https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml) or [suggest an idea](https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml). The code is here to read, copy and adapt, without the CoachSteff brand ([brand notes](TRADEMARKS.md)). Pull requests are not accepted ([why](CONTRIBUTING.md)).
+[Report a bug](https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml), [suggest an idea](https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml) or [share a colour scheme](https://github.com/CoachSteff/feedback/issues/new?template=scheme-dayshade.yml). Dayshade is open source with a single author: the code is here to read, copy and adapt, and pull requests are not merged ([how to take part](CONTRIBUTING.md)).
 
 ## Licence
 
