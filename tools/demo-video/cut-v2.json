@@ -1,0 +1,9 @@
+[
+ {"shot": 1, "take": "A2", "in": 1.0, "out": 9.6, "note": "crowded desktop, pointer heads for the menu bar"},
+ {"shot": 2, "take": "A2", "in": 9.6, "out": 15.5, "note": "menu opens 9.8, Hide Desktop Icons clicked 12.5, files vanish"},
+ {"shot": 3, "take": "A2", "in": 15.5, "out": 23.5, "note": "calm wallpaper with the Northwind Learning logo"},
+ {"shot": 4, "take": "B1", "in": 3.0, "out": 18.0, "note": "Logos: Northwind dragged 4.8-6.9, Studio Lumen on 10.3, selected 12.6, dragged 14.6-16.5"},
+ {"shot": 5, "take": "C1", "in": 9.0, "out": 16.5, "note": "Import: file picked 9.5, Open 11.4, brand scheme and its nine colours appear"},
+ {"shot": 5, "take": "C1", "in": 23.5, "out": 83.5, "speed": 10, "note": "Preview a Whole Day with the brand scheme kept, 10x"},
+ {"shot": 6, "take": "D1", "in": 2.0, "out": 26.0, "note": "clean desktop in the brand colours with the logo; last 12 s for closing lines and end screen"}
+]

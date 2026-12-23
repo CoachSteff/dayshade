@@ -1,0 +1,30 @@
+# Shot 4. Settings > Logos (window prepared by settings.prep). The grid's cells are about 23.35 x 19.75 points,
+# column 0 centred at x 779, row 0 at y 676. Northwind Learning moves from the centre to the lower left,
+# then Studio Lumen is switched on, selected and dragged up to the top right.
+wait 2.5
+move 1047 824 1.3
+wait .4
+down
+wait .2
+move 907 923 1.6
+wait .3
+up
+wait 1.5
+move 1273 482 1.3
+wait .3
+click
+wait 1.2
+move 1000 482 .8
+wait .2
+click
+wait 1.0
+move 1211 903 1.2
+wait .4
+down
+wait .2
+move 1211 725 1.4
+wait .3
+up
+wait 1.5
+move 1600 960 1.2
+wait 5

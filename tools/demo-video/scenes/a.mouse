@@ -1,0 +1,15 @@
+# Shots 1 to 3. The crowded desktop, the pointer wanders and heads for the menu bar, Dayshade's menu,
+# Hide Desktop Icons, then the calm wallpaper with the Northwind Learning logo, the pointer parked at the right edge.
+wait 3.5
+move 1250 470 2.2
+wait 1.0
+move 1692 12 2.0
+wait .5
+click
+wait 1.0
+move 1721 151 .9
+wait .6
+click
+wait 1.0
+move 1919 640 1.6
+wait 16

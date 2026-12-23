@@ -1,0 +1,13 @@
+# Before recording a Settings scene (b, c): activate the window, lift it to under the menu bar, make it taller,
+# so the whole logo list and the placement grid fit on screen. Points on the 1920x1080 desktop.
+move 1150 112 .3
+down
+move 1150 44 .4
+up
+wait .3
+move 1050 791 .3
+wait .2
+down
+move 1050 1070 .5
+up
+wait .5

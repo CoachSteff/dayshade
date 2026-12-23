@@ -1,0 +1,12 @@
+# Alternative for shot 5. Preview a Whole Day with the Ocean theme's Day cycle, close to the brand's teal and navy.
+wait 2
+move 1692 12 1.5
+wait .4
+click
+wait .9
+move 1748 250 .8
+wait .4
+click
+wait .3
+move 1919 640 1.2
+wait 62

@@ -1,11 +1,17 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 70
+next_id: 71
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+### B-070 Re-film the Dayshade demo for the brand story, in dark mode  `P2`
+- Added: 2026-12-23 · source: Studio orchestrator 261223-steady-tulip (creator), Steff approved the split and the new story on 2026-12-23; developer agent 261223-wise-seal
+- Done when: (1) clean takes (no titles, captions or end card) of the public Dayshade release in a fresh macOS 15 Tart clone in dark mode, with only dummy files, two made-up brands (Northwind Learning, Studio Lumen; SVGs made for the film) and the neutral app, no user or machine name, no notifications; (2) shots in order: crowded desktop with the pointer heading for the menu bar, Hide Desktop Icons, the calm wallpaper with a logo, Settings › Logos with one brand placed and the other switched on and placed, a brand colour scheme imported (README format) and the day preview, the clean desktop again; (3) a draft cut without titles, `shots.json` (film second, take, take second) and a contact sheet of one frame per second, every frame looked at; (4) the recording tooling kept in `tools/demo-video/` so the film can be rebuilt; (5) everything delivered to the orchestrator's `data/takes/dayshade/`; nothing pushed, released or deployed until the voiced film comes back.
+- Notes: replaces the B-055 story (hiding icons) with "your brand on every screen you share" for trainers, coaches, facilitators and speakers. The B-055 recorder lived only in session 261222-nimble-zinc; this item brings it into the repo, modelled on Agentshade's `tools/demo-video/`. The later step (replacing the site video, deploy) follows the orchestrator's message under Steff's grant of 2026-12-23.
+- Takes delivered: 2026-12-23 · evidence: fresh Tart clone `dayshade-b070` (macOS 15.7.7, random MAC, dark mode, machine name "Mac", Lisbon), public Dayshade 1.11.1 from the release DMG (spctl: Notarized Developer ID); takes A2 (shots 1 to 3), B1 (shot 4), C1 (shot 5), D1 (shot 6) and E1 (alternative shot 5 with the Ocean theme's Day cycle), 3840x2160 HEVC; draft 75.0 s (1920x1080, 60 fps, no audio) cut by `tools/demo-video/cut.py tools/demo-video/cut-v2.json`, `shots.json` and a one-frame-per-second sheet, all 75 frames viewed (Opus): only dummy files, the two made-up brands and the app; the purple macOS screen-recording indicator is in the menu bar, as in B-055. Clone deleted, lock released. Files in the orchestrator's `data/takes/dayshade/`. Finding: a kept colour scheme hardly changes through a previewed day in dark mode (it only dims), hence take E1.
+- Still open: replace `website/media/dayshade-demo.mp4` with the voiced film, deploy and check, once the orchestrator sends it.
 
 ## Ready
 

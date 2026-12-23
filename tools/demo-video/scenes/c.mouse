@@ -1,0 +1,34 @@
+# Shot 5. Settings > Colours (window prepared by settings.prep): Import..., Documents > Brands >
+# Northwind Learning.json, Open. One scheme is added, picked and shown with its nine colours. Then Settings
+# closes and the menu's Preview a Whole Day plays 24 hours in a minute, with the brand scheme kept all day.
+wait 2.5
+move 1188 710 1.3
+wait .3
+click
+wait 1.3
+move 770 256 1.0
+wait .3
+click
+wait .8
+move 1050 256 .7
+wait .3
+click
+wait .6
+move 1303 594 .8
+wait .3
+click
+wait 4
+move 544 44 1.4
+wait .3
+click
+wait 1.5
+move 1692 12 1.2
+wait .4
+click
+wait .9
+move 1748 250 .8
+wait .4
+click
+wait .3
+move 1919 640 1.2
+wait 63
