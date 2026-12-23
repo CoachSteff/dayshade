@@ -121,4 +121,4 @@ The documentation, website and images are licensed under [CC BY-SA 4.0](LICENSE-
 
 ## Author
 
-© 2026 Steff Vanhaverbeke. Designed by CoachSteff, [coachsteff.live](https://coachsteff.live).
+Made by Steff Vanhaverbeke, [CoachSteff.live](https://coachsteff.live), who also makes [Agentshade](https://github.com/CoachSteff/agentshade).
