@@ -2,7 +2,7 @@
 
 *The one page that says what this product is, for whom, and how it is doing. Skill: `product`.
 Film, website, README and launch posts are written from this file. Last reviewed: 23 December 2026
-(draft by the developer agent; fields marked <Steff> are hers to fill).*
+(drafted by the developer agent, completed with Steff's answers).*
 
 ## In one line
 
@@ -42,15 +42,17 @@ You switch screens or start sharing, and the whole room sees a cluttered desktop
   <https://github.com/CoachSteff/feedback/issues/new?template=scheme-dayshade.yml>
 - Grant on contributed material: confirmed by Steff on 23 December 2026, the CC0 1.0 checkbox as
   written in the briefing
-- "Made with" list of forks on the website: <Steff>
+- "Made with" list of forks on the website: not yet, only once there are forks worth showing (Steff, 23 December 2026)
 
 ## Metrics
 
 | Metric | Source | Target |
 |---|---|---|
-| Downloads per month | `tools/launch-stats.sh` | <Steff> |
-| Colour schemes sent in | feedback repo, label `scheme` | <Steff> |
-| Bug reports and ideas | feedback repo, Dayshade templates | <Steff> |
+| Downloads per month | `tools/launch-stats.sh` | 100 |
+| Colour schemes sent in per month | feedback repo, label `scheme` | 3 |
+| Bug reports and ideas per month, together | feedback repo, Dayshade templates | 10 |
+
+Targets set by Steff on 23 December 2026; review them after day 30 of the launch.
 
 ## Media
 
@@ -60,4 +62,13 @@ You switch screens or start sharing, and the whole room sees a cluttered desktop
 
 ## Launches
 
-None yet. Product Hunt is planned for 29 January 2027.
+### Launch plan and status on 23 December 2026
+
+- Channels: Product Hunt on 29 January 2027, plus free Mac app directories and curated GitHub
+  lists. Free plans only, never paid featured placements.
+- Directories: AlternativeTo submitted; MacUpdate submitted; MacBase in review; Mac App Supply
+  submitted (the $100 featured placement declined); MacNative automatic retry on Monday
+  28 December 2026 at 10:00 (id d3a80f).
+- GitHub lists: awesome-mac, macos-apps and Menubar Megalist under review.
+- 11 listings accepted or under review in total. Each joins the website's "Listed on" row once it
+  is public.
