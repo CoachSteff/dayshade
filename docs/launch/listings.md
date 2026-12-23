@@ -21,7 +21,7 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | Mac App Supply | Submitted, pending review | No public URL yet; e-mail on approval |
 | MacNative | Parked: no app Steff uses among this week's launches | Retry from 28 December, https://macnative.io/submit |
 
-The directory submissions of 23 December 2026 are recorded under [Directory submissions](#directory-submissions-23-december-2026). Product Hunt is not submitted: the launch is 29 January 2027, draft in [product-hunt-draft.md](product-hunt-draft.md). No account was created by an agent.
+The directory submissions of 23 December 2026 are recorded under [Directory submissions](#directory-submissions-23-december-2026). Product Hunt is not submitted: the launch is 29 January 2027, draft in [product-hunt-draft.md](product-hunt-draft.md). No new accounts were created.
 
 ## Listed on (website footer)
 
