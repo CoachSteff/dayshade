@@ -25,7 +25,7 @@ logo, and one click hides the files on your desktop. Eight themes, every display
 
 **Media:**
 
-1. The 10 s loop `website/media/dayshade-loop.mp4`, or the 37 s demo `website/media/dayshade-demo.mp4`
+1. The 10 s loop `website/media/dayshade-loop.mp4`, or the 46 s demo with voice-over `website/media/dayshade-demo.mp4`
 2. `website/press/dayshade-2-midday.jpg`
 3. `website/press/dayshade-1-dawn.jpg`
 4. `website/press/dayshade-4-night.jpg`
