@@ -335,6 +335,8 @@ Copyright © 2026 Steff Vanhaverbeke. Dayshade for macOS, the app in this reposi
 - **The code** is released under the **GNU Affero General Public License, version 3 or later**. You may use, study, share and change it, as long as anything you distribute, or offer to others over a network, stays under the same licence and keeps its source open. See [LICENSE](LICENSE).
 - **The documentation, the website and the images** (this README, everything in `docs/` and `website/`, the renders and the app icon) are released under **Creative Commons Attribution-ShareAlike 4.0 International**. You may share and adapt them, as long as you credit Steff Vanhaverbeke and share your version under the same licence. See [LICENSE-DOCS](LICENSE-DOCS).
 
+Not covered: the CoachSteff brand and the photo of Steff in the press kit, `website/press/steff-vanhaverbeke-portrait.jpg` (press may use it only for stories about Dayshade or about her). See [TRADEMARKS.md](TRADEMARKS.md).
+
 A Windows version of Dayshade is planned. Only the macOS version is open source: the Windows version will not be, and it is not part of this repository.
 
 Versions up to and including 1.2.0 were released under the GNU GPL, version 3 or later.

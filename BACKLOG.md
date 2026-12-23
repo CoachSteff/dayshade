@@ -10,17 +10,11 @@ last_groomed: 2026-12-15
 ## Ready
 
 ## Open
-### B-068 Add Steff's press photo, location and contact to the press kit once she decides  `P2`
-- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-059 (night round: shipped without them)
-- Done when: per Steff's answers to (1) which photo, (2) whether the photo stays outside CC BY-SA (then README Licence and TRADEMARKS.md name the file as all rights reserved, press use only), (3) a contact link, and (4) whether the bio names her town: the press page and zip follow them, `tools/press-kit.sh --check` and `./test.sh` pass, live after `tools/deploy-website.sh`.
-- Notes: the earlier photo from coachsteff.live/en/about is in git history at 72088ea:website/press/steff-vanhaverbeke.jpg (branch b-059 on GitHub). The orchestrator noted its background lettering looks AI-edited.
-- Checked: 2026-12-22
-
 ### B-061 Submit Dayshade to the official Homebrew cask  `P3`
 - Added: 2026-12-22 · source: Steff (session 261222-keen-rose), from "Lanceerplan Agentshade en Dayshade" (2026-12-22)
-- Done when: (not yet defined)
-- Notes: Homebrew requires 75 stars (225 when self-submitted) and a repo older than 30 days; goal for after the launch. Own tap already works.
-- Checked: 2026-12-22
+- Done when: (1) the gates hold on the day of submitting: CoachSteff/dayshade is older than 30 days and has at least 75 stars (225 if Steff opens the pull request herself, Homebrew's rule for self-submitted casks), checked with `gh repo view CoachSteff/dayshade --json createdAt,stargazerCount`; (2) `brew audit --new --cask dayshade` and `brew style` pass on the cask; (3) a pull request to Homebrew/homebrew-cask is open, and after it merges `brew install --cask dayshade` (without the tap) gives the latest version in a clean macOS 15 VM; (4) README, website and press kit name the official command, and the own tap stays or says how to move.
+- Notes: Steff 2026-12-23 08:14 ("7a"): a next round, after the launch. Repo created 2026-11-27, so the age gate opens on 2026-12-27; on 2026-12-23 it has 0 stars, so the star gate decides. Earliest date to try: after the Product Hunt launch of 2027-01-29, once 75 stars are reached. Own tap already works.
+- Checked: 2026-12-23
 
 ## Blocked
 
@@ -35,6 +29,12 @@ last_groomed: 2026-12-15
 - Night round 2026-12-22 (worker 261222-neat-creek): 13 more candidates checked, 7 skipped with reasons in listings.md, 6 opened under CoachSteff, all open (lead checked state and author): https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427, https://github.com/gendotnew/macos-apps/pull/401, https://github.com/jeffreyjackson/mac-apps/pull/202, https://github.com/onmyway133/awesome-swiftui/pull/136, https://github.com/abordage/awesome-mac/pull/122, https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165. Still blocked on the five sign-in directories (Steff) and open-source-mac-os-apps (5 stars).
 
 ## Done
+
+### B-068 Add Steff's press photo, location and contact to the press kit once she decides  `P2`
+- Added: 2026-12-22 · source: sprint 261222-silent-vista, B-059 (night round: shipped without them)
+- Done when: per Steff's answers to (1) which photo, (2) whether the photo stays outside CC BY-SA (then README Licence and TRADEMARKS.md name the file as all rights reserved, press use only), (3) a contact link, and (4) whether the bio names her town: the press page and zip follow them, `tools/press-kit.sh --check` and `./test.sh` pass, live after `tools/deploy-website.sh`.
+- Notes: Steff's answers 2026-12-23 08:14 via orchestrator 261222-jade-gecko: (1) her real portrait from Google Drive (CoachSteff - Pictures/Steff-VanHaverbeke.jpeg); (2) "a", outside CC BY-SA, only for stories about Dayshade or about her; (3) "a", https://coachsteff.live/en/contact; (4) yes, her town in her own words; (6) the earlier AI-edited photo must not stay public.
+- Done: 2026-12-23 · evidence: (1) `website/press/steff-vanhaverbeke-portrait.jpg` 1200 x 1600, re-encoded with all metadata dropped (only a JFIF header left, no EXIF, GPS or comment), shown beside the bio with a download link and in the zip (9 files, 13.8 MB); (2) "Using the pictures" says the photo is not under the licence and is only for stories about Dayshade or about her; TRADEMARKS.md and README Licence name the file; (3) "For interviews and questions, contact Steff" links to coachsteff.live/en/contact, also in the zip text; (4) bio ends with her town sentence. Old photo: branch b-059 (fully merged into main, nothing unmerged) deleted on GitHub and locally; the file is in no tree of main and not live (404), but stays in main's history at 72088ea (removing it needs a force-push of main, not done). Texts: voice check rhythm warnings only (English: gate decides), gate PASS 81 0 high, brand-voice clean. `./test.sh` 775 passed. Lead viewed the section at 1440 light and 390 dark.
 
 ### B-069 Keep accent controls in light page snapshots when another app is in front  `P3`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-025 worker

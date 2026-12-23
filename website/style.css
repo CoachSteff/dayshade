@@ -506,4 +506,8 @@ a.pill:hover .pill-value { color: var(--accent-text); }
 .press-shots { grid-template-columns: 1fr; gap: 32px; align-items: start; }
 @media (min-width: 768px) { .press-shots { grid-template-columns: repeat(2, 1fr); } }
 .press-shots .portrait img { max-width: min(100%, 380px); }
+.press-bio { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 768px) { .press-bio { grid-template-columns: 280px 1fr; } }
+.press-bio img { display: block; width: 100%; max-width: 280px; height: auto; border-radius: var(--radius); box-shadow: var(--shot-shadow); }
+.press-bio p:first-child { margin-top: 0; }
 .press-video { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shot-shadow); background: #000; }
