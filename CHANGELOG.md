@@ -6,6 +6,10 @@ Each line since 1.4.0 ends with its backlog item. Entries before that predate th
 
 ## [Unreleased]
 
+### Changed
+
+- The README is a short introduction with the minimum requirements; settings, privacy, command line, building and the FAQ moved to `docs/`, with [docs/README.md](docs/README.md) as the index (B-071, B-072, B-074, B-075, B-076, B-078)
+
 ### Fixed
 
 - Settings snapshots (`-snapshotSettings`) draw toggles and accent buttons in the accent colour even when another app stays in front, instead of grey, in dark (B-025) and light; the sidebar snapshot (`-snapshotSidebar YES`) likewise keeps its blue selected row and full-strength labels (B-069)
@@ -177,7 +181,7 @@ First tagged version. It carries what had been merged since 1.2.0 and was not ye
 ### Changed
 
 - New licences: the code moves from the GNU GPL to the GNU Affero GPL, version 3 or later; the documentation, website
-  and images are now under CC BY-SA 4.0.
+  and images are now under CC BY-SA 4.0. Versions up to and including 1.2.0 were released under the GNU GPL, version 3 or later.
 - The menu bar icon is now a sun on the horizon instead of the figure from The House of Coaching logo.
 - The CoachSteff logo is the default logo for new installs. The House of Coaching logo stays available under
   Logos › Add, and existing settings keep the logos they have.

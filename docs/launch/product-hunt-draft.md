@@ -45,7 +45,7 @@ logo on it, and hides the files on your desktop with one click. When the screen 
 it, it draws nothing.
 
 I built it with AI agents, and the whole story, the backlog and the code are public on GitHub. The macOS app is free
-and open source (AGPL). A Windows version is planned.
+and open source (AGPL).
 
 I'd love to hear what you would put on your own desktop when you share it.
 
