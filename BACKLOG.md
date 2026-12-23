@@ -1,11 +1,45 @@
 ---
 title: Backlog — dayshade
 project: dayshade
-next_id: 70
+next_id: 79
 last_groomed: 2026-12-15
 ---
 
 ## Doing
+
+### B-071 Make the README a short shop window  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: (1) README.md follows the App Docs skill section 1 order: tagline, badges, demo GIF and video (existing paths docs/images/dayshade-demo.gif and website/media/dayshade-demo.mp4, not renamed or re-recorded), screenshots, what it does, minimum requirements (B-074), install, basic use with the main Settings in a few lines, privacy in at most five plain bullets, a Documentation list linking every docs/ page, the two feedback forms (bug-report-dayshade.yml, idea-dayshade.yml), licence, author; (2) every fact is stated once (no fact repeated between sections), checked by reading; (3) no FAQ section: the full FAQ is docs/faq.md, linked from the Documentation list; (4) Licence is two lines: the code in this repository is AGPL-3.0-or-later; the documentation, website and images CC BY-SA 4.0; the "up to and including 1.2.0 under the GNU GPL" line moves to docs/ or CHANGELOG, not lost; (5) line count before (344) and after reported; (6) English, short paragraphs, active sentences, no em dashes, no emoji, never "No account needed", nothing saying feedback is handled by AI agents.
+- Notes: Reference Agentshade README.md (github.com/CoachSteff/agentshade, its B-053). The demo media are being re-recorded by the Creator agent elsewhere: link them, do not touch them.
+
+### B-072 Move the technical material into docs/ with an index  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: (1) docs/README.md is an index with headings, listing at least settings.md, privacy.md (full text, with headings), command-line.md (including "Checking the running app without a mouse" and its never-capture-the-full-screen rule), building.md (build, tests, release, website deploy, badges, cask, press kit), faq.md, ARCHITECTURE.md and testing/, and docs/launch/ under its own heading; docs/launch/ files stay where they are; (2) a diff of the old README (cdf617f) against README plus docs/ shows nothing useful lost, each old section mapped to its new home in the hand-back; (3) AGENTS.md pointers point at the new docs pages instead of README sections; (4) building.md describes release signing only through DAYSHADE_SIGN_IDENTITY, DAYSHADE_NOTARY_PROFILE and the git-ignored .release.env (B-073 seam), with no identity name, Team ID or profile name.
+
+### B-073 Keep private signing details out of tracked files  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: (1) `git grep -nI -e D285U6J897 -e "Developer ID Application" -e cs-workx-notary -e "CS Workx (BE)"` returns nothing at HEAD (README, build.sh, BACKLOG, CHANGELOG, docs/, website/, CONTRIBUTING, tools/), and no text says the app is signed with Steff's or CS Workx's identity; (2) build.sh release reads DAYSHADE_SIGN_IDENTITY and DAYSHADE_NOTARY_PROFILE from the environment, else sources a git-ignored .release.env in the repo root, and stops with exit 1 and a message naming the missing variable and pointing to docs/building.md; plain ./build.sh needs neither; (3) .release.env is in .gitignore and exists on this Mac in the main checkout with the current values; (4) a real notarized `./build.sh release` works from .release.env (notarytool Accepted, stapler validate, `spctl -a -vv` accepted, Notarized Developer ID) with DAYSHADE_TAP_DIR set to a throwaway clone of homebrew-tap that is deleted after, nothing pushed or published; (5) the same command without .release.env and without the variables fails with that message before any build work; (6) git history is not rewritten; the orchestrator is told the two App Docs section 4.5 notes (Team ID readable with codesign -dv; old README versions stay in history).
+
+### B-074 State the minimum requirements in README and website  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: a short list, each value from the build or measured, appears in the README and in the website Install section (like Agentshade's #requirements): macOS 15 Sequoia or later (LSMinimumSystemVersion 15.0, swiftc target arm64-apple-macos15); Apple silicon only (lipo -archs on the public v1.11.1 binary: arm64); disk space about 3.3 MB (du -sh of the public v1.11.1 Dayshade.app; DMG 1.9 MB); Location permission, optional (NSLocationWhenInUseUsageDescription, entitlement personal-information.location); internet only for optional features (update check off by default, place search, feedback links), as verified in B-075. Values measured by the lead 2026-12-23 from the public v1.11.1 DMG.
+
+### B-075 Check every public claim against the code  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: every privacy and behaviour claim in README, docs/ and website/ is traced to code with a file:line in the hand-back: update check off by default (Sources/Settings.swift:122), location use, place search (CLGeocoder), feedback links (what they carry), anything else that reaches the network; any mismatch is fixed in the text; a code change is not made but raised to the orchestrator; never claims the update check is the only network call; the website's privacy lines match docs/privacy.md in substance.
+
+### B-076 Drop other-platform text from repo docs and open-source lines about Windows from the website  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: (1) `git grep -nIi windows -- README.md docs CONTRIBUTING.md` finds no mention of Windows or another platform or its licence (Mac window/Windows-as-UI words excepted, listed in the hand-back), including docs/launch/product-hunt-draft.md, and no badge alt text names one; (2) the website keeps its "Download for Windows" coming-soon buttons and "a Windows version is coming soon" lines but has no sentence about which version is open source: the Open source paragraph loses "the Windows version, when it comes, will not be open source", and the FAQ question "Why is the Windows version closed?" is gone from the website and README.
+
+### B-077 Documentation button and links on the website  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: (1) a "Documentation" button is first in the brand bar, before "Report a bug" and "Suggest an idea", same style, linking https://github.com/CoachSteff/dayshade/tree/main/docs; (2) below about 600 px the three show "Docs", "Bug", "Idea" on one row, screen readers keep the full names (Steff approved for Agentshade 23 Dec 07:55); (3) the same link in the Open source section and the footer; (4) `html { scroll-padding-top }` set to the measured sticky bar height plus a margin so anchors land below the bar; (5) checked at 1440, 768, 600, 390 and 320 px, light and dark, no horizontal overflow (scrollWidth equals clientWidth), screenshots named; (6) markup and CSS follow Agentshade's where it fits; (7) deployed with tools/deploy-website.sh and `--check` passes (lead).
+
+### B-078 Links, render and tests pass after the docs split  `P1`
+- Added: 2026-12-23 · source: Steff via orchestrator 261223-zesty-frost (sprint lead 261223-lean-cloud kickoff), goal "Dayshade's README is a short shop window; technical material in docs/; nothing private in tracked files; the website links the documentation"
+- Done when: (1) every relative link and image in README.md and docs/**/*.md resolves (count reported, none broken); (2) the GitHub render of README and each docs page looked at after push, no broken images; (3) ./test.sh passes on the merged result, including badges, website pill and press-kit checks (tools/press-kit.sh rerun if website/press changes); (4) no release branch is waiting, or the changes are merged into it.
+
 
 ## Ready
 
@@ -522,8 +556,8 @@ last_groomed: 2026-12-15
 
 ### B-014 Ship Dayshade signed with Developer ID and notarized  `P2`
 - Added: 2026-12-21 · source: Steff
-- Done: 2026-12-21 · evidence: (1) `./build.sh release` signs with "Developer ID Application: CS Workx (BE) (D285U6J897)", flags=0x10000(runtime), secure timestamp, location entitlement; `codesign --verify --deep --strict` passes; (2) notarytool submissions 790a5d23… and the install build both "Accepted", log has no issues; `stapler validate` passes; (3) `spctl` "accepted, source=Notarized Developer ID"; (4) quarantined copy of the zip opened through Launch Services shows only the standard "Apple checked it for malicious software and none was detected" confirmation, launches, and switching to "Use my location" brings up the location prompt with the app's text; (5) README "Release build", AGENTS.md pointer, plain `./build.sh` still ad hoc, `./test.sh` 134/134 · commit a86ea14
-- Notes: notary credentials are the keychain profile `cs-workx-notary`, made from the App Store Connect API key superslide already uses. Attaching the zip to a GitHub release is the release skill's step.
+- Done: 2026-12-21 · evidence: (1) `./build.sh release` signs with the Developer ID identity set for releases, flags=0x10000(runtime), secure timestamp, location entitlement; `codesign --verify --deep --strict` passes; (2) notarytool submissions 790a5d23… and the install build both "Accepted", log has no issues; `stapler validate` passes; (3) `spctl` "accepted, source=Notarized Developer ID"; (4) quarantined copy of the zip opened through Launch Services shows only the standard "Apple checked it for malicious software and none was detected" confirmation, launches, and switching to "Use my location" brings up the location prompt with the app's text; (5) README "Release build", AGENTS.md pointer, plain `./build.sh` still ad hoc, `./test.sh` 134/134 · commit a86ea14
+- Notes: notary credentials are a notarytool keychain profile made from an App Store Connect API key. Attaching the zip to a GitHub release is the release skill's step.
 
 - Released: v1.6.0
 ### B-013 Bring the website up to date with v1.5.0 and fully light/dark  `P2`
