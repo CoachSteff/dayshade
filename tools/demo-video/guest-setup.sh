@@ -16,4 +16,4 @@ defaults write com.apple.finder DesktopViewSettings -dict IconViewSettings '{ ar
 defaults write com.apple.controlcenter "NSStatusItem Visible WiFi" -bool false
 defaults write -g AppleKeyboardUIMode -int 0   # the image turns keyboard navigation on, which draws a focus ring on buttons
 rm -rf ~/Desktop/*(N); tar xzf /tmp/desk.tgz -C ~/Desktop; ls ~/Desktop | wc -l
-mkdir -p ~/Documents/Brands; cp ~/demo/northwind-learning.json "$HOME/Documents/Brands/Northwind Learning.json"
+mkdir -p ~/Documents/Brands; cp ~/demo/northwind-learning.json "$HOME/Documents/Brands/Northwind Learning.json"; cp ~/demo/northwind-learning.svg "$HOME/Documents/Brands/Northwind Learning.svg"

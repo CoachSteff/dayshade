@@ -1,0 +1,22 @@
+# Before recording a Settings scene (b, c): activate the window, lift it to under the menu bar, make it taller,
+# so the whole logo list and the placement grid fit on screen. Points on the 1920x1080 desktop.
+move 1150 112 .3
+down
+move 1150 44 .4
+up
+wait .3
+move 1050 791 .3
+wait .2
+down
+move 1050 1070 .5
+up
+wait .5
+# warm-up: the first open panel after launch takes about 5 s, so open it once and cancel before recording
+move 1188 710 .4
+wait .3
+click
+wait 6
+move 1223 594 .4
+wait .3
+click
+wait 1.5

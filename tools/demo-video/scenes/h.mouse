@@ -1,0 +1,32 @@
+# Version 2, shot E. As scene c, with Your Logo and Northwind Learning on the desktop.
+wait 2.5
+move 1188 710 1.3
+wait .3
+click
+wait 1.3
+move 770 256 1.0
+wait .3
+click
+wait .8
+move 1050 256 .7
+wait .3
+click
+wait .6
+move 1303 594 .8
+wait .3
+click
+wait 4
+move 544 44 1.4
+wait .3
+click
+wait 1.5
+move 1692 12 1.2
+wait .4
+click
+wait .9
+move 1748 250 .8
+wait .4
+click
+wait .3
+move 1919 640 1.2
+wait 63

@@ -1,5 +1,5 @@
 #!/bin/bash
-# record.sh <scene a|b|c|d|e> <take name>: records the running app at Retina, 60 fps, into $WORK/takes, while
+# record.sh <scene a to i> <take name>: records the running app at Retina, 60 fps, into $WORK/takes, while
 # scenes/<scene>.mouse drives the pointer over VNC (boot.sh keeps the client connected).
 . "$(dirname "$0")/common.sh"; set -e
 scene=$1; take=$2
@@ -9,9 +9,13 @@ case $scene in
   c) secs=98; state=colours; open="-presenting YES -openSettings YES -settingsPane colors";; # shot 5
   d) secs=28; state=brand;   open="-presenting YES";;                                   # shot 6
   e) secs=72; state=ocean;   open="-presenting YES";;                                   # shot 5, alternative
+  f) secs=38; state=hidden;  open="-presenting NO";;                                    # v2 shots A to C
+  g) secs=34; state=yours;   open="-presenting YES -openSettings YES -settingsPane logos";;  # v2 shot D
+  h) secs=98; state=two;     open="-presenting YES -openSettings YES -settingsPane colors";; # v2 shot E
+  i) secs=24; state=twobrand; open="-presenting YES";;                                  # v2 shot F
 esac
-case $scene in b|c) prep="$HERE/scenes/settings.prep";; *) prep=;; esac
-case $scene in a|b) START="${START:-1100 640}";; *) START="${START:-1919 640}";; esac
+case $scene in b|c|g) prep="$HERE/scenes/settings.prep";; h) prep="$HERE/scenes/h.prep";; *) prep=;; esac
+case $scene in a|b|f|g) START="${START:-1100 640}";; *) START="${START:-1919 640}";; esac
 g put "$HERE/guest-config.sh"
 g run "for p in \$(pgrep -x Dayshade) \$(pgrep -x Stage); do kill \$p; done; sleep 1; zsh /tmp/guest-config.sh $state
   echo version \$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/Dayshade.app/Contents/Info.plist)
