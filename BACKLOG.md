@@ -30,6 +30,7 @@ last_groomed: 2026-12-15
 
 ## Done
 
+- Update 2026-12-23: Steff made the five directory accounts ("1a"), answered MacNative (upvote only apps she uses, badge yes) and asked for a "Listed on" footer row (live, 7c8b83e: the four merged GitHub lists). Worker 261223-clear-glacier (sonnet, Yab via a stdio client because the harness's yab-browser connection fails): AlternativeTo, MacUpdate and MacBase submitted on free plans, pending review; Mac App Supply filled in, waits for Steff to allow Yab's upload prompts; MacNative parked (none of 21 to 27 Dec launches is an app she uses), retry from 2026-12-28. Details in `docs/launch/listings.md` (merged f921375). Still open: awesome-mac 6467, gendotnew 401, Megalist issue 165, open-source-mac-os-apps at 5 stars. Add each live listing to the footer row (checklist in listings.md).
 ### B-068 Add Steff's press photo, location and contact to the press kit once she decides  `P2`
 - Added: 2026-12-22 · source: sprint 261222-silent-vista, B-059 (night round: shipped without them)
 - Done when: per Steff's answers to (1) which photo, (2) whether the photo stays outside CC BY-SA (then README Licence and TRADEMARKS.md name the file as all rights reserved, press use only), (3) a contact link, and (4) whether the bio names her town: the press page and zip follow them, `tools/press-kit.sh --check` and `./test.sh` pass, live after `tools/deploy-website.sh`.
