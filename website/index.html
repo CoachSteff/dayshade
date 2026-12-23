@@ -36,9 +36,10 @@
           <img src="img/coachsteff-ink.svg" width="1601" height="762" alt="CoachSteff.live">
         </picture>
       </a>
-      <nav class="feedback-nav" aria-label="Feedback">
-        <a class="button" href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml">Report a bug</a>
-        <a class="button" href="https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml">Suggest an idea</a>
+      <nav class="feedback-nav" aria-label="Documentation and feedback">
+        <a class="button" href="https://github.com/CoachSteff/dayshade/tree/main/docs"><span class="full">Documentation</span><span class="brief" aria-hidden="true">Docs</span></a>
+        <a class="button" href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml"><span class="full">Report a bug</span><span class="brief" aria-hidden="true">Bug</span></a>
+        <a class="button" href="https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml"><span class="full">Suggest an idea</span><span class="brief" aria-hidden="true">Idea</span></a>
       </nav>
     </div>
   </div>
@@ -249,7 +250,7 @@
 
       <div class="platform" id="mac" aria-labelledby="mac-title">
         <h3 class="platform-title" id="mac-title">macOS</h3>
-        <p class="platform-req">macOS 15 Sequoia or later, on a Mac with Apple silicon. Signed and notarized by Apple.</p>
+        <p class="platform-req">Signed and notarized by Apple.</p>
 
         <div class="install part" id="download">
           <div>
@@ -257,6 +258,14 @@
             <p><a class="button primary" href="https://github.com/CoachSteff/dayshade/releases/latest/download/Dayshade.dmg">Download for Mac</a></p>
             <p class="note">Always the latest version, as a disk image. Older versions and the changelog are on <a href="https://github.com/CoachSteff/dayshade/releases">GitHub</a>.</p>
             <p class="note">Update checks are off by default. You can opt in under Settings › General, and Dayshade then asks GitHub once a day whether a newer version is out. It never downloads or installs anything by itself.</p>
+            <h4 id="requirements">Minimum requirements</h4>
+            <ul class="checklist">
+              <li>macOS 15 Sequoia or later</li>
+              <li>A Mac with Apple silicon. Intel Macs are not supported.</li>
+              <li>About 3.3 MB of disk space</li>
+              <li>Location permission is optional. Dayshade asks only if you choose to use your location.</li>
+              <li>An internet connection only for optional features: the update check (off by default), place search, the name of your location, and links you open, such as <em>Send Feedback…</em></li>
+            </ul>
           </div>
           <div>
             <h4>Then</h4>
@@ -288,7 +297,7 @@
         <div class="install part build" id="build">
           <div>
             <h4>Build it yourself</h4>
-            <p class="note">The macOS version is open source. For developers who want to read or change the code. You need:</p>
+            <p class="note">For developers who want to read or change the code. You need:</p>
             <ul class="checklist">
               <li>macOS 15 Sequoia or later</li>
               <li>A Mac with Apple silicon</li>
@@ -318,7 +327,7 @@
 
     <section class="wrap narrow" aria-labelledby="oss-title">
       <h2 id="oss-title">Open source</h2>
-      <p>Dayshade for macOS is free software; the Windows version, when it comes, will not be open source. The macOS code is released under the GNU Affero General Public License, version 3 or later, and the documentation, this website and the images under Creative Commons Attribution-ShareAlike 4.0. You may use it, study it, share it and change it, as long as what you share stays open under the same terms. It is plain Swift and SwiftUI, with no dependencies to download. Read the code on <a href="https://github.com/CoachSteff/dayshade">GitHub</a>, or start with <a href="https://github.com/CoachSteff/dayshade/blob/main/docs/ARCHITECTURE.md">how the pieces fit together</a>. Found a bug or have an idea? <a href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml">Report a bug</a> or <a href="https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml">suggest an idea</a>.</p>
+      <p>The code in the Dayshade repository is free software, released under the GNU Affero General Public License, version 3 or later. The documentation, this website and the images are under Creative Commons Attribution-ShareAlike 4.0. You may use it, study it, share it and change it, as long as what you share stays open under the same terms. It is plain Swift and SwiftUI, with no dependencies to download. Read the code on <a href="https://github.com/CoachSteff/dayshade">GitHub</a>, or start with <a href="https://github.com/CoachSteff/dayshade/blob/main/docs/ARCHITECTURE.md">how the pieces fit together</a>. Settings, privacy, the command line and building are all in the <a href="https://github.com/CoachSteff/dayshade/tree/main/docs">Documentation</a>. Found a bug or have an idea? <a href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml">Report a bug</a> or <a href="https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml">suggest an idea</a>.</p>
     </section>
 
     <section class="wrap narrow" id="faq" aria-labelledby="faq-title">
@@ -326,9 +335,6 @@
 
       <h3>Why are contributions not accepted?</h3>
       <p>Dayshade is a working example, published so people can learn from it. Changes come only from Steff’s own <a href="https://github.com/CoachSteff/dayshade/blob/main/BACKLOG.md">backlog</a>, so pull requests are closed without review. You may fork it, copy parts and adapt them under the licences, without the CoachSteff brand (<a href="https://github.com/CoachSteff/dayshade/blob/main/TRADEMARKS.md">trademarks</a>). Bug reports and ideas are welcome: <a href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml">report a bug</a> or <a href="https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml">suggest an idea</a>.</p>
-
-      <h3>Why is the Windows version closed?</h3>
-      <p>The open part is the macOS code, released under the AGPL as a learning example you may copy. The Windows version is a separate product and will be closed source. It is coming soon.</p>
 
       <h3>What does it cost in CPU and battery?</h3>
       <p>It used about 5% of one CPU core in a measurement of version 1.11.0. That was on a Mac with an M2 Max chip and two displays, at the default 30 frames per second. It is the average over two minutes, for the Dayshade process alone. <a href="https://github.com/CoachSteff/dayshade/blob/main/BACKLOG.md">The method is in the backlog</a>, item B-058. The extra work it gives the macOS window server was not measured. Battery life has not been measured, so there is no figure for it. Dayshade stops drawing while the screen sleeps or a full-screen app covers it. In Low Power Mode it draws at most 10 frames per second. In Settings you can choose 30, 20 or 10 frames per second, or pause the animation.</p>
@@ -352,13 +358,13 @@
       <p>Dayshade started on 27 November 2026 as THOC Wall, a wallpaper Steff made for her own talks and workshops. Soft gradients drifted behind the desktop icons and followed the sun. The same day it was renamed to Dayshade, and it became Steff’s own tool under the CoachSteff brand. Since version 1.11.0 the only built-in logo is a neutral Your Logo placeholder, ready to be replaced by yours.</p>
 
       <h3>Release by release</h3>
-      <p>The <a href="https://github.com/CoachSteff/dayshade/blob/main/CHANGELOG.md">changelog</a> lists 14 versions, and 10 of them have a <a href="https://github.com/CoachSteff/dayshade/releases">release on GitHub</a>. Version 1.3.0 brought Hide Desktop Icons. Version 1.6.0 was the first with a ready-made download. Then 1.9.0 added Homebrew and your own keyboard shortcuts. And 1.10.0 added eight themes for the day.</p>
+      <p>The <a href="https://github.com/CoachSteff/dayshade/blob/main/CHANGELOG.md">changelog</a> lists every version, and most of them have a <a href="https://github.com/CoachSteff/dayshade/releases">release on GitHub</a>. Version 1.3.0 brought Hide Desktop Icons. Version 1.6.0 was the first with a ready-made download. Then 1.9.0 added Homebrew and your own keyboard shortcuts. And 1.10.0 added eight themes for the day.</p>
 
       <h3>AI coding agents, backlog and sprints</h3>
-      <p>Steff built Dayshade with AI coding agents. On 22 December 2026 the main branch held 230 commits. Of those, 190 carry a co-author line that names Claude or Craft Agent. The work starts in a written <a href="https://github.com/CoachSteff/dayshade/blob/main/BACKLOG.md">backlog</a> of 65 items. Each item lists what must be true before it is done. Items are grouped into sprints, where agents work on separate branches. <a href="https://github.com/CoachSteff/dayshade/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> shows how the pieces fit together.</p>
+      <p>Steff built Dayshade with AI coding agents. On 22 December 2026 the main branch held 230 commits. Of those, 190 carry a co-author line that names Claude or Craft Agent. The work starts in a written <a href="https://github.com/CoachSteff/dayshade/blob/main/BACKLOG.md">backlog</a>. Each item lists what must be true before it is done. Items are grouped into sprints, where agents work on separate branches. <a href="https://github.com/CoachSteff/dayshade/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> shows how the pieces fit together.</p>
 
       <h3>Checks before it reaches you</h3>
-      <p>The test run (<code>./test.sh</code>) holds 772 checks. Since version 1.6.0 the download is signed with a Developer ID and notarized by Apple. There is no telemetry, and every network call is listed in the <a href="#faq">questions above</a>.</p>
+      <p>The test run (<code>./test.sh</code>) holds more than 750 checks. Since version 1.6.0 the download is signed with a Developer ID and notarized by Apple. There is no telemetry, and every network call is listed in the <a href="#faq">questions above</a>.</p>
 
       <h3>Content and launch</h3>
       <p>Content, the launch campaign and social media planning for Dayshade are made with AI in the <a href="https://coachsteff.live">CoachSteff.live Studio</a>.</p>
@@ -378,7 +384,7 @@
   </main>
 
   <footer class="wrap footer">
-    <p>© 2026 Steff Vanhaverbeke · <a href="https://github.com/CoachSteff/dayshade">GitHub</a> · <a href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml">Report a bug</a> · <a href="https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml">Suggest an idea</a> · <a href="press/">Press kit</a> · macOS code <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE">AGPL-3.0-or-later</a> · Docs and images <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE-DOCS">CC BY-SA 4.0</a></p>
+    <p>© 2026 Steff Vanhaverbeke · <a href="https://github.com/CoachSteff/dayshade">GitHub</a> · <a href="https://github.com/CoachSteff/dayshade/tree/main/docs">Documentation</a> · <a href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-dayshade.yml">Report a bug</a> · <a href="https://github.com/CoachSteff/feedback/issues/new?template=idea-dayshade.yml">Suggest an idea</a> · <a href="press/">Press kit</a> · Code <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE">AGPL-3.0-or-later</a> · Docs and images <a href="https://github.com/CoachSteff/dayshade/blob/main/LICENSE-DOCS">CC BY-SA 4.0</a></p>
     <p class="listed-on">Listed on <a href="https://github.com/onmyway133/awesome-swiftui">awesome-swiftui</a> · <a href="https://github.com/jaywcjlove/awesome-swift-macos-apps">Awesome Swift macOS Apps</a> · <a href="https://github.com/jeffreyjackson/mac-apps">mac-apps</a> · <a href="https://github.com/abordage/awesome-mac">abordage/awesome-mac</a></p>
     <p><a href="https://coachsteff.live/en/account">Sign in</a> · <a href="https://coachsteff.live/en/account?register">Start free</a></p>
     <a class="designed-by" href="https://design.coachsteff.live" target="_blank" rel="noopener">

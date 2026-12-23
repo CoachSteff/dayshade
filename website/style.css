@@ -384,7 +384,6 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 
 /* ---------- FAQ and How it was built ---------- */
 
-#faq, #how-it-was-built { scroll-margin-top: 96px; }   /* clear the sticky brand bar */
 #faq h3, #how-it-was-built h3 { margin-top: 32px; }
 #faq li { margin-bottom: 10px; }
 #faq ul { padding-left: 1.3em; }
@@ -445,6 +444,8 @@ kbd { font-family: var(--mono); font-size: 0.85em; padding: 1px 6px; border: 1px
 
 /* ---------- CoachSteff.live brand bar, matching the main site's header ---------- */
 
+/* Anchor links (#install, #requirements, #demo, #faq and the rest) land below the sticky brand bar (73 px high at every width). */
+html { scroll-padding-top: 88px; }
 .brandbar {
   position: sticky; top: 0; z-index: 20;
   background: color-mix(in srgb, var(--bg) 94%, transparent);
@@ -457,6 +458,13 @@ kbd { font-family: var(--mono); font-size: 0.85em; padding: 1px 6px; border: 1px
 /* Feedback buttons on the right of the bar */
 .feedback-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
 .feedback-nav .button { padding: 6px 16px; font-size: 0.85rem; white-space: nowrap; }
+/* On a phone the three buttons get short labels (Docs, Bug, Idea), so they stay on one line beside the logo;
+   the full label stays for screen readers. */
+.feedback-nav .brief { display: none; }
+@media (max-width: 599px) {
+  .feedback-nav .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .feedback-nav .brief { display: inline; }
+}
 @media (max-width: 420px) {
   .brand img { height: 40px; }
   .brandbar-inner { gap: 12px; }
