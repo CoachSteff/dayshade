@@ -5,7 +5,8 @@
 #   ./build.sh release install   both
 # A release also records its version and DMG checksum in the Homebrew tap checkout (../homebrew-tap, or
 # DAYSHADE_TAP_DIR) and commits it there; it never pushes. See tools/update-tap.sh.
-# Release needs the Developer ID identity in the keychain and a notarytool profile (see README, "Release build").
+# Release needs DAYSHADE_SIGN_IDENTITY and DAYSHADE_NOTARY_PROFILE, from the environment or from .release.env
+# (see docs/building.md, "Release build").
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -17,8 +18,21 @@ for arg in "$@"; do
     *) echo "Unknown argument: $arg (use release and/or install)" >&2; exit 2 ;;
   esac
 done
-SIGN_IDENTITY="${DAYSHADE_SIGN_IDENTITY:-Developer ID Application: CS Workx (BE) (D285U6J897)}"
-NOTARY_PROFILE="${DAYSHADE_NOTARY_PROFILE:-cs-workx-notary}"
+if [[ $RELEASE == 1 ]]; then
+  # The environment wins over .release.env, a git-ignored file that sets the same two variables.
+  SIGN_IDENTITY="${DAYSHADE_SIGN_IDENTITY:-}"
+  NOTARY_PROFILE="${DAYSHADE_NOTARY_PROFILE:-}"
+  if [[ -z "$SIGN_IDENTITY" || -z "$NOTARY_PROFILE" ]] && [[ -f .release.env ]]; then source ./.release.env; fi
+  SIGN_IDENTITY="${SIGN_IDENTITY:-${DAYSHADE_SIGN_IDENTITY:-}}"
+  NOTARY_PROFILE="${NOTARY_PROFILE:-${DAYSHADE_NOTARY_PROFILE:-}}"
+  MISSING=""
+  [[ -n "$SIGN_IDENTITY" ]] || MISSING=" DAYSHADE_SIGN_IDENTITY"
+  [[ -n "$NOTARY_PROFILE" ]] || MISSING="${MISSING:+$MISSING and} DAYSHADE_NOTARY_PROFILE"
+  if [[ -n "$MISSING" ]]; then
+    echo "A release build needs$MISSING, set in the environment or in .release.env (see docs/building.md, \"Release build\")." >&2
+    exit 1
+  fi
+fi
 
 VERSION="1.11.1"
 # Fail before the slow signing and notarization when the tap checkout is not there.
