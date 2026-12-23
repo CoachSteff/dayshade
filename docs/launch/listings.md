@@ -15,13 +15,13 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | Mac-Menubar-Megalist | Issue opened | https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165 |
 | awesome-macOS (iCHAIT) | Refused by GitHub | Only collaborators can open pull requests |
 | open-source-mac-os-apps | Not opened: not eligible today | Needs 5 stars on the repository (0 today) |
-| AlternativeTo | Stopped | Cloudflare bot check, then account with e-mail verification |
-| MacUpdate | Stopped | Sign-in or new account |
-| MacBase | Stopped | Sign-in; the first sign-in creates an account |
-| Mac App Supply | Stopped | Sign-in or sign-up |
-| MacNative | Stopped | Sign-in |
+| AlternativeTo | Submitted, pending review | https://alternativeto.net/software/dayshade/ (visible only to Steff until approved) |
+| MacUpdate | Submitted, pending review | No public URL yet; e-mail on approval |
+| MacBase | Submitted, pending review | https://macbase.app/submit/cmxzunzd300000z4l9reottio |
+| Mac App Supply | Filled in, not sent: waits for an upload approval in Yab | https://macapp.supply/submit |
+| MacNative | Parked: no app Steff uses among this week's launches | Retry from 28 December, https://macnative.io/submit |
 
-No directory form was filled in or sent. On 23 December 2026 Steff made accounts at MacNative, MacUpdate, Mac App Supply, AlternativeTo and MacBase; the submissions wait for the Yab browser to connect to the lead session. Product Hunt is not submitted: the launch is 29 January 2027, draft in [product-hunt-draft.md](product-hunt-draft.md). No account was created anywhere. The Yab browser was not reachable from this session, so the pages were read in a browser that is not signed in anywhere. Whether Yab is already signed in to one of these places is therefore unknown.
+The directory submissions of 23 December 2026 are recorded under [Directory submissions](#directory-submissions-23-december-2026). Product Hunt is not submitted: the launch is 29 January 2027, draft in [product-hunt-draft.md](product-hunt-draft.md). No account was created by an agent.
 
 ## Listed on (website footer)
 
@@ -217,7 +217,7 @@ It gives people who present or share their screen a tidy desktop, and its Swift 
 - Eligibility: not confirmed from the page itself.
 - Duplicate check: a web search found no Dayshade listing; the site's own search could not be opened.
 - Listing: the texts above. Screenshots 1 to 5 and the icon.
-- Status: **stopped.** Exact step: open https://alternativeto.net/faq/ in your own browser, pass the Cloudflare check, sign in or create an account, confirm the e-mail address, then choose "Suggest new application".
+- Status: see [Directory submissions](#directory-submissions-23-december-2026) (the sign-in wall of 22 December is gone).
 
 ## MacUpdate
 
@@ -225,7 +225,7 @@ It gives people who present or share their screen a tidy desktop, and its Swift 
 - Eligibility: Mac software; no other submission rule visible without signing in.
 - Duplicate check: a web search found no Dayshade listing; the site's search did not keep the query in a signed-out browser, so it is not confirmed on the site.
 - Listing: the texts above. Screenshots 1 to 5 and the icon.
-- Status: **stopped.** Exact step: https://www.macupdate.com/content/submit goes to the sign-in page ("Continue with Google", e-mail link or password). Sign in or create an account, then submit.
+- Status: see [Directory submissions](#directory-submissions-23-december-2026) (the sign-in wall of 22 December is gone).
 
 ## MacBase
 
@@ -233,7 +233,7 @@ It gives people who present or share their screen a tidy desktop, and its Swift 
 - Eligibility: eligible on the face of it: a Mac app, downloadable from the developer's site, open source. Listing is free. Each listing is reviewed (AI model and person) before it goes live.
 - Duplicate check: https://macbase.app/apps/dayshade does not exist (404).
 - Listing: the texts above. The form starts from a website or GitHub link and fills in a draft; use the repository link, then correct the draft.
-- Status: **stopped.** Exact step: https://macbase.app/submit goes to sign-in (GitHub, Google or e-mail code). The first sign-in creates an account.
+- Status: see [Directory submissions](#directory-submissions-23-december-2026) (the sign-in wall of 22 December is gone).
 
 ## Mac App Supply
 
@@ -241,7 +241,7 @@ It gives people who present or share their screen a tidy desktop, and its Swift 
 - Eligibility: eligible on the face of it: a native macOS app with a working public URL. Curated by hand, inclusion not guaranteed. Only the owner or someone with permission may submit.
 - Duplicate check: https://macapp.supply/apps/dayshade does not exist (404).
 - Listing: the texts above; the icon and screenshots 1, 3 and 4.
-- Status: **stopped.** Exact step: https://macapp.supply/submit goes to sign-in (e-mail and password) or "Sign up".
+- Status: see [Directory submissions](#directory-submissions-23-december-2026) (the sign-in wall of 22 December is gone).
 
 ## MacNative
 
@@ -249,4 +249,47 @@ It gives people who present or share their screen a tidy desktop, and its Swift 
 - Eligibility: eligible on the face of it: native Swift and SwiftUI, menu bar, light and dark mode, keyboard shortcuts, downloadable and maintained. Needs a square icon and at least one real screenshot, and one honest sentence. Reviewed by hand; the free queue had 185 apps waiting.
 - Duplicate check: https://macnative.io/apps/dayshade does not exist (404).
 - Listing: the one sentence above plus "What makes it native"; the icon and screenshots 1, 3 and 4.
-- Status: **stopped.** Exact step: https://macnative.io/submit shows "Sign in to submit an app". Sign in, then submit on the Free plan (the paid plans are not needed).
+- Status: see [Directory submissions](#directory-submissions-23-december-2026) (the sign-in wall of 22 December is gone).
+
+## Directory submissions (23 December 2026)
+
+Sent from Steff's own accounts in Yab, free plans only, with the listing texts above. Nothing paid. Product Hunt was not touched. No apps were upvoted anywhere.
+
+### AlternativeTo: submitted, pending review
+
+- URL: https://alternativeto.net/software/dayshade/ (only Steff can see it until it is approved; do not share it yet)
+- Short description: the one sentence. Full description: the description text. Licence AGPL-3.0, source URL the repository, price Free, platform Mac, release date 21 December 2026, Homebrew cask `coachsteff/tap/dayshade`
+- Tags: wallpapers, live-wallpaper, menu-bar-app, hide-desktop-icons, presentation, open-source. "screen sharing" left out: the site's tag adds a screen-sharing feature that Dayshade does not have
+- Features ticked: Live Wallpapers, No registration required, Support for Themes, Dark Mode, Support for Multiple Monitors
+- Alternative to: Plash, 24 Hour Wallpaper
+- Pictures: icon and screenshots 1 to 5 (by their raw GitHub URLs)
+- Note to reviewers: "I am the developer of Dayshade."
+- Notice shown: the normal queue holds several thousand apps, "most apps in it will not be looked at for a very long time". Priority review ($25) not bought
+
+### MacUpdate: submitted, pending review
+
+- No public URL yet. Confirmation page: "Received today, in review queue, standard review, in order received"; e-mail on approval
+- Version 1.11.1, developer "Steff Vanhaverbeke (CoachSteff)", support URL the GitHub issues, price field blank (their rule for free apps), system requirements "macOS 15 or later, Apple silicon". The form has no category or tags
+- Short description: the tagline. Description: the description text as HTML, with "Free and" cut (their rule: no pricing information)
+- Pictures: icon and screenshots 1 to 5 (the two Settings pictures as PNG)
+- Note to reviewers: "I am the developer of Dayshade. It is free and open source (AGPL-3.0-or-later)."
+- Notice shown: more than 1,700 submissions a month, no set review date. Fast track ($10 first year) not bought
+
+### MacBase: submitted, in review
+
+- URL: https://macbase.app/submit/cmxzunzd300000z4l9reottio (the owner's page; the public one comes after approval)
+- Tagline, description, developer "Steff Vanhaverbeke (CoachSteff)", Free, macOS 15, Apple silicon, open source, notarized, website, download and source links
+- Categories: Customization (main), Menu Bar & Notch. Alternative to: Plash (24 Hour Wallpaper is not in their list)
+- Pictures: icon (the form had first filled in a wrong one, replaced) and screenshots 1 to 5
+- Notice shown: "Each listing is checked before it goes live, and you'll hear back by email within a day." Their badge is optional and was not added
+
+### Mac App Supply: filled in, not sent yet
+
+- Category Utility, pricing "Open source", short description the tagline, long description the description text
+- To add: cover (screenshot 1 cut to 1200x630), icon, screenshots 1, 3 and 4. Yab is asking Steff to allow the upload
+- Reviews take 1 to 2 weeks according to the form. Featured placement ($100) not chosen
+
+### MacNative: parked
+
+- The form opens only after upvoting 3 of the week's launches, and the free plan requires their badge on the website. Steff allows upvotes only for apps she uses; none of the launches of 21 to 27 December is one. Nothing was upvoted or sent
+- Next step: look again from 28 December
