@@ -7,11 +7,11 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | Place | Status | Link or next step |
 |---|---|---|
 | awesome-mac | Pull request opened | https://github.com/jaywcjlove/awesome-mac/pull/6467 |
-| awesome-swift-macos-apps | Pull request opened | https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427 |
+| awesome-swift-macos-apps | Merged (listed) | https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/427 |
 | macos-apps (gendotnew) | Pull request opened | https://github.com/gendotnew/macos-apps/pull/401 |
-| mac-apps (jeffreyjackson) | Pull request opened | https://github.com/jeffreyjackson/mac-apps/pull/202 |
-| awesome-swiftui | Pull request opened | https://github.com/onmyway133/awesome-swiftui/pull/136 |
-| awesome-mac (abordage) | Pull request opened | https://github.com/abordage/awesome-mac/pull/122 |
+| mac-apps (jeffreyjackson) | Merged (listed) | https://github.com/jeffreyjackson/mac-apps/pull/202 |
+| awesome-swiftui | Merged (listed) | https://github.com/onmyway133/awesome-swiftui/pull/136 |
+| awesome-mac (abordage) | Merged (listed) | https://github.com/abordage/awesome-mac/pull/122 |
 | Mac-Menubar-Megalist | Issue opened | https://github.com/SKaplanOfficial/Mac-Menubar-Megalist/issues/165 |
 | awesome-macOS (iCHAIT) | Refused by GitHub | Only collaborators can open pull requests |
 | open-source-mac-os-apps | Not opened: not eligible today | Needs 5 stars on the repository (0 today) |
@@ -22,6 +22,14 @@ All rules were read on 22 December 2026 from the place itself, unless a line say
 | MacNative | Stopped | Sign-in |
 
 No directory form was filled in or sent. On 23 December 2026 Steff made accounts at MacNative, MacUpdate, Mac App Supply, AlternativeTo and MacBase; the submissions wait for the Yab browser to connect to the lead session. Product Hunt is not submitted: the launch is 29 January 2027, draft in [product-hunt-draft.md](product-hunt-draft.md). No account was created anywhere. The Yab browser was not reachable from this session, so the pages were read in a browser that is not signed in anywhere. Whether Yab is already signed in to one of these places is therefore unknown.
+
+## Listed on (website footer)
+
+The footer of `website/index.html` and `website/press/index.html` has a "Listed on" row that names every place where Dayshade is actually listed. Steff, 23 December 2026: "mention all platforms that list the apps".
+
+- [ ] Each time a listing goes live (pull request merged, directory listing approved), add it to the row on both pages: the place's official badge where it offers one, saved into `website/img/` so the site still loads nothing from other sites, otherwise a plain text link. Then `tools/deploy-website.sh` and `--check`.
+- Listed since 23 December 2026: awesome-swiftui (merged 22 December), Awesome Swift macOS Apps, mac-apps (jeffreyjackson), abordage/awesome-mac (all merged 23 December).
+- Not yet: awesome-mac (jaywcjlove) PR 6467, gendotnew/macos-apps PR 401, Mac-Menubar-Megalist issue 165, the directories.
 
 ## Lists that take a pull request or issue (second round)
 

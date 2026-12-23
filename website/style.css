@@ -432,6 +432,9 @@ figcaption time { color: var(--text); font-weight: 600; font-variant-numeric: ta
 .designed-by:hover { color: var(--text); }
 .designed-by svg { width: 16px; height: 16px; flex-shrink: 0; }
 .footer .designed-by { flex-basis: 100%; }
+/* Listed on: every list or directory where Dayshade is live (docs/launch/listings.md) */
+.footer .listed-on { flex-basis: 100%; order: 1; font-size: 0.85rem; }
+.footer .designed-by { order: 2; }
 
 /* ---------- Tip (presenter messaging, 28 Nov 2026) ---------- */
 
