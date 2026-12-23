@@ -1,0 +1,22 @@
+# Version 2, shots A to C. Your Logo is the only logo and Show Logos and Bars is off, so the crowded desktop shows
+# no logo. Dayshade's menu: Hide Desktop Icons (the files vanish), straight back into the menu and Show Logos and
+# Bars (Your Logo appears) about a second later; no single menu item does both. Then the calm wallpaper, held.
+wait 3.5
+move 1250 470 2.2
+wait 1.0
+move 1692 12 2.0
+wait .5
+click
+wait 1.0
+move 1721 151 .9
+wait .6
+click
+wait .2
+move 1692 12 .25
+click
+wait .35
+move 1727 228 .25
+click
+wait .5
+move 1919 640 1.4
+wait 17

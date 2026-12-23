@@ -7,7 +7,7 @@ try() { for n in 1 2 3 4 5 6 7 8; do ip=$(tart ip "$VM" --wait 90); "$@"; r=$?; 
 sh_() { sshpass -p admin ssh $o admin@$ip "$1"; }
 put_() { sshpass -p admin scp $o "$@" admin@$ip:/tmp/; }
 get_() { sshpass -p admin scp $o "admin@$ip:$1" "$2"; }
-if [ "$m" = adopt ]; then uuidgen > "$WORK/vm-token"; try sh_ "[ -e /etc/dayshade-demo-vm ] || echo $(cat "$WORK/vm-token") | sudo tee /etc/dayshade-demo-vm >/dev/null"; exit; fi
+if [ "$m" = adopt ]; then t=$(uuidgen); try sh_ "[ -e /etc/dayshade-demo-vm ] || echo $t | sudo tee /etc/dayshade-demo-vm >/dev/null; cat /etc/dayshade-demo-vm" > "$WORK/vm-token.new" && [ -s "$WORK/vm-token.new" ] && mv "$WORK/vm-token.new" "$WORK/vm-token"; cat "$WORK/vm-token"; exit; fi  # keeps the guest's token if a retry already wrote one
 mine="grep -qx '$token' /etc/dayshade-demo-vm || { echo 'NOT THE DEMO VM' >&2; exit 97; }"
 [ -n "$token" ] || { echo "no vm-token: run g.sh adopt" >&2; exit 97; }
 case $m in

@@ -1,0 +1,31 @@
+# Version 2, shot D. Settings > Logos (window prepared by settings.prep) with Your Logo as the only logo.
+# Add Logo..., Documents > Brands > Northwind Learning.svg, Open: it is added as the second logo, selected, at the
+# bottom right. Then it is dragged on the grid to the bottom left (cells about 23.35 x 19.75 points, column 0 at
+# x 779, row 0 at y 676 once the list holds two logos).
+wait 2.0
+move 1275 463 1.2
+wait .3
+click
+wait 1.3
+move 770 256 1.0
+wait .3
+click
+wait .8
+move 1055 278 .7
+wait .3
+click
+wait .6
+move 1303 594 .8
+wait .3
+click
+wait 1.5
+move 1258 943 1.2
+wait .4
+down
+wait .2
+move 837 943 1.8
+wait .3
+up
+wait 1.5
+move 1600 700 1.0
+wait 6

@@ -1,0 +1,9 @@
+[
+ {"shot": "A", "take": "F2", "in": 1.5, "out": 9.4, "note": "crowded desktop, no logo anywhere; pointer heads for the menu bar from 6.7"},
+ {"shot": "B", "take": "F2", "in": 9.4, "out": 15.0, "note": "menu opens 9.61; Hide Desktop Icons 12.28, files vanish; Show Logos and Bars 13.68, Your Logo appears"},
+ {"shot": "C", "take": "F2", "in": 15.0, "out": 21.5, "note": "calm wallpaper with only Your Logo"},
+ {"shot": "D", "take": "G1", "in": 3.0, "out": 18.0, "note": "Logos: Your Logo first in the list; Add Logo... 4.14, Brands 6.92, svg 8.89, Open 10.77 (Northwind added bottom right), drag 14.05-16.36 to bottom left"},
+ {"shot": "E", "take": "H3", "in": 8.8, "out": 16.5, "note": "Import: Brands 7.38, json picked 9.36, Open 11.23, Northwind scheme and its nine colours appear"},
+ {"shot": "E", "take": "H3", "in": 23.5, "out": 83.5, "speed": 10, "note": "Preview a Whole Day (clicked 22.66) with the Northwind scheme, 10x"},
+ {"shot": "F", "take": "I2", "in": 2.0, "out": 23.0, "note": "calm desktop in the Northwind colours with Your Logo and Northwind"}
+]
