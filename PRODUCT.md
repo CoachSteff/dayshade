@@ -19,7 +19,7 @@ You switch screens or start sharing, and the whole room sees a cluttered desktop
 
 ## What it does (proof points)
 
-1. Two clicks in the menu bar: the files on the desktop disappear and your logo appears on a calm gradient.
+1. One click in the menu bar: the files on the desktop disappear and your logo appears on a calm gradient.
 2. Your own brand logos, added in Settings and placed where you want them on a grid.
 3. Your brand colours as a scheme, imported from a file, softly following the time of day.
 
